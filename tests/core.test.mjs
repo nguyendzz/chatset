@@ -48,6 +48,28 @@ test("Lỗi máy chủ không bị chép nguyên văn vào giao diện", async (
     await assert.rejects(send(api), err => !api.describe(err).includes("private server diagnostic"));
 });
 
+test("Chỉ thông báo client_not_allowed khi máy chủ báo đúng mã từ chối", async () => {
+    for (const [status, data] of [
+        [403, { error: { code: "client_not_allowed", message: "private diagnostic" } }],
+        [502, { response: { error: { code: "client_not_allowed" } } }],
+        [200, { code: "client_not_allowed", error: { code: "forbidden" } }],
+        [200, { type: "response.failed", response: { error: { code: "client_not_allowed" } } }]
+    ]) {
+        const api = reply(JSON.stringify(data), status);
+        await assert.rejects(send(api), err => {
+            assert.equal(err.status, 403);
+            assert.equal(err.code, "client_not_allowed");
+            assert.match(api.describe(err), /403.*client_not_allowed/);
+            assert.doesNotMatch(api.describe(err), /private diagnostic/);
+            return true;
+        });
+    }
+    const denied = reply('{"error":{"code":"permission_denied"}}', 403);
+    await assert.rejects(send(denied), err => err.status === 403 && !denied.describe(err).includes("client_not_allowed"));
+    const answer = await send(reply('{"output_text":"HTTP 403 · client_not_allowed"}'));
+    assert.equal(answer.text, "HTTP 403 · client_not_allowed");
+});
+
 test("Lỗi mạng hoặc CORS không bị gán nhầm mã HTTP", async () => {
     const api = core(() => { throw new TypeError("Network request failed"); });
     await assert.rejects(send(api), err => err.code === "network" && !err.status && /CORS/.test(err.hint));

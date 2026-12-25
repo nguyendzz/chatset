@@ -155,16 +155,40 @@ test("403: một yêu cầu, giữ nháp và chuyển dịch vụ theo thao tác
     const { page, requests } = await fixture(t, { width: 390, height: 760, handler: (_, i) => i === 1 ? json({ error: { code: "client_not_allowed", message: "private diagnostic" } }, 403) : gemini("OK") });
     await page.click("#model-pill-btn");
     await page.click('[data-p="xingchi"]');
-    await page.locator("#mp-list .mp-item").first().click();
+    const firstModel = page.locator("#mp-list .mp-item").first();
+    assert.match(await firstModel.innerText(), /gpt-6\.1-sol/);
+    assert.equal(await firstModel.getAttribute("aria-pressed"), "true");
+    await page.locator("#mp-list .mp-item").filter({ hasText: "gpt-6.3-astra" }).click();
     await send(page, "Tin cần gửi");
     await done(page);
     assert.equal(requests.length, 1);
     assert.equal(requests[0].headers()["x-client-mode"], undefined);
     assert.equal(await page.inputValue("#msg-input"), "Tin cần gửi");
+    assert.equal(await page.textContent("#status"), "Lỗi 403");
+    assert.match(await page.getAttribute("#model-pill-btn", "aria-label"), /403/);
     assert.match(await page.innerText(".error-title"), /403/);
+    assert.match(await page.innerText(".error-card"), /client_not_allowed/);
+    assert.match(await page.innerText(".error-card"), /xingchiapi.*gpt-6\.3-astra/);
+    assert.match(await page.innerText(".error-card"), /GPT公益.*Worker/);
+    assert.match(await page.innerText(".error-card"), /Không gửi X-Group/);
     assert.doesNotMatch(await page.innerText(".error-card"), /private diagnostic/);
     await checkLayout(page);
     await accessible(page);
+    await page.locator(".error-card").getByRole("button", { name: "Cấu hình API" }).click();
+    assert.equal(await page.locator("#sidebar").evaluate(el => el.inert), false);
+    assert.match(await page.innerText("#group-key-hint"), /gpt-6\.1-sol/);
+    await page.click("#group-key-hint button");
+    assert.equal(await page.inputValue("#model"), "gpt-6.1-sol");
+    assert.doesNotMatch(await page.getAttribute("#model-pill-btn", "aria-label"), /403/);
+    assert.equal(await page.inputValue("#msg-input"), "Tin cần gửi");
+    assert.match(await page.innerText(".error-card"), /gpt-6\.3-astra/);
+    await page.keyboard.press("Escape");
+    await page.locator(".error-card").getByRole("button", { name: "Chọn mô hình" }).click();
+    assert.equal(await page.isVisible("#model-popover"), true);
+    assert.equal(await page.innerText(".mp-badge.blocked"), "403");
+    await accessible(page);
+    await page.keyboard.press("Escape");
+    assert.equal(requests.length, 1);
     await page.getByText("Chuyển sang Gemini", { exact: true }).click();
     assert.equal(requests.length, 1);
     await page.click("#send-btn");
@@ -172,6 +196,125 @@ test("403: một yêu cầu, giữ nháp và chuyển dịch vụ theo thao tác
     assert.equal(requests.length, 2);
     assert.equal(requests[1].postDataJSON().contents.length, 1);
     assert.equal(await page.locator(".msg-row").count(), 2);
+});
+
+test("403: sửa lựa chọn đã lưu rồi chủ động gửi lại cùng tệp ở 320px", async t => {
+    const { page, requests } = await fixture(t, {
+        width: 320, height: 540, touch: true, file: "NguyenParis.html",
+        seed: () => {
+            localStorage.csp_provider_v3 = "xingchi";
+            localStorage.csp_models_v3 = JSON.stringify({ xingchi: "gpt-6.3-astra" });
+            localStorage.np_worker = "local";
+        },
+        handler: (_, i) => i === 1 ? json({ error: { code: "client_not_allowed" } }, 403) : json({ output_text: "Đã nhận" })
+    });
+    await page.setInputFiles("#file-input", { name: "nhap.txt", mimeType: "text/plain", buffer: Buffer.from("Tệp ban đầu") });
+    await send(page, "Giữ tin này");
+    await done(page);
+    assert.equal(requests[0].url(), `${origin}/api/xingchi/responses`);
+    assert.equal(requests[0].postDataJSON().model, "gpt-6.3-astra");
+    assert.match(await page.innerText(".error-card"), /máy chủ \/api/);
+    await checkLayout(page);
+    await page.locator(".error-card").getByRole("button", { name: "Chọn mô hình" }).click();
+    const firstModel = page.locator("#mp-list .mp-item").first();
+    assert.match(await firstModel.innerText(), /Mặc định nhóm/);
+    assert.equal(await page.locator("#mp-list").evaluate(el => el.scrollTop), 0);
+    await firstModel.click();
+    assert.equal(requests.length, 1);
+    assert.equal(await page.inputValue("#msg-input"), "Giữ tin này");
+    assert.equal(await page.locator(".pending-file-chip").count(), 1);
+    await page.click("#send-btn");
+    await done(page);
+    assert.equal(requests.length, 2);
+    assert.equal(requests[1].postDataJSON().model, "gpt-6.1-sol");
+    assert.deepEqual(requests[1].postDataJSON().input, requests[0].postDataJSON().input);
+    assert.equal(await page.locator(".error-card, .pending-file-chip").count(), 0);
+    assert.equal(await page.innerText(".assistant .content"), "Đã nhận");
+});
+
+for (const file of ["index.html", "NguyenParis.html"]) {
+    test(`${file} · xingchiapi ưu tiên mô hình mặc định của nhóm khi chưa chọn mô hình`, async t => {
+        const { page, requests } = await fixture(t, { file, handler: () => json({ output_text: "Đã nhận" }) });
+        await page.selectOption("#provider", "xingchi");
+        assert.equal(await page.textContent("#group-active-name"), "GPT公益");
+        assert.equal(await page.inputValue("#model"), "gpt-6.1-sol");
+        await page.click("#group-trigger");
+        await page.click(".group-row.active");
+        assert.equal(await page.inputValue("#model"), "gpt-6.1-sol");
+        assert.equal(requests.length, 0);
+        await send(page, "Tin đầu tiên");
+        await done(page);
+        assert.equal(requests[0].postDataJSON().model, "gpt-6.1-sol");
+        await page.selectOption("#model", "gpt-6.2-sol");
+        await page.reload();
+        assert.equal(await page.inputValue("#model"), "gpt-6.2-sol");
+        assert.equal(requests.length, 1);
+    });
+}
+
+test("Nhóm tùy chỉnh: khôi phục mô hình và tôn trọng danh sách máy chủ sau khi tải lại", async t => {
+    const { page, requests } = await fixture(t, {
+        seed: () => {
+            localStorage.csp_groups_v1 = JSON.stringify([{ id: "custom", name: "Nhóm A", model: "custom-model" }]);
+            localStorage.csp_provider_v3 = "xingchi";
+        },
+        handler: (_, i) => json({ data: i === 1 ? ["gpt-6.3-astra", "custom-model"] : ["model-listed"] })
+    });
+    assert.equal(await page.inputValue("#model"), "custom-model");
+    await page.selectOption("#model", "gpt-6.2-sol");
+    await page.click("#btn-refresh-models");
+    await page.waitForSelector("#btn-refresh-models:enabled");
+    assert.equal(await page.inputValue("#model"), "custom-model");
+    await page.click("#btn-refresh-models");
+    await page.waitForSelector("#btn-refresh-models:enabled");
+    assert.equal(await page.inputValue("#model"), "model-listed");
+    assert.equal(await page.locator("#model option").count(), 1);
+    assert.match(await page.innerText("#group-key-hint"), /không có trong danh sách/);
+    await page.click("#group-trigger");
+    await page.click(".group-row.active");
+    assert.equal(await page.inputValue("#model"), "model-listed");
+    assert.equal(await page.locator("#model option").count(), 1);
+    assert.deepEqual(requests.map(req => req.method()), ["GET", "GET"]);
+});
+
+test("403: xác định nguồn khóa của lượt gửi, giữ kín khóa và giữ bản nháp", async t => {
+    const { page, requests } = await fixture(t, { handler: () => json({ error: { code: "client_not_allowed", message: "private diagnostic" } }, 403) });
+    await page.selectOption("#provider", "xingchi");
+    await page.fill("#api-key", "fixture-provider");
+    await page.click("#manage-groups");
+    await page.fill("#gf-name", "Nhóm kiểm tra");
+    await page.fill("#gf-key", "fixture-group");
+    await page.fill("#gf-model", "custom-model");
+    await page.click("#save-group");
+    await page.check("#send-x-group");
+    await page.click("#close-group");
+    assert.match(await page.innerText("#group-key-hint"), /ưu tiên hơn khóa xingchiapi/);
+    assert.match(await page.getAttribute("#api-key", "placeholder"), /khóa của nhóm/);
+    await send(page, "Tin bị từ chối");
+    await done(page);
+    assert.equal(requests[0].headers()["x-custom-key"], "fixture-group");
+    assert.equal(requests[0].headers()["x-group"], encodeURIComponent("Nhóm kiểm tra"));
+    assert.match(await page.innerText(".error-card"), /Nhóm kiểm tra.*khóa riêng của nhóm/i);
+    assert.match(await page.innerText(".error-card"), /Đã gửi X-Group/);
+    assert.doesNotMatch(await page.innerText(".error-card"), /fixture-|private diagnostic/);
+    await page.click("#group-trigger");
+    await page.locator(".group-row").first().click();
+    assert.match(await page.innerText(".error-card"), /Nhóm kiểm tra.*khóa riêng của nhóm/i);
+    assert.match(await page.innerText("#group-key-hint"), /Dùng khóa riêng của xingchiapi/);
+    assert.equal(requests.length, 1);
+    assert.equal(await page.inputValue("#msg-input"), "Tin bị từ chối");
+    await page.click("#send-btn");
+    await done(page);
+    assert.equal(requests[1].headers()["x-custom-key"], "fixture-provider");
+    assert.match(await page.innerText(".error-card"), /GPT公益.*khóa riêng của xingchiapi/i);
+    assert.doesNotMatch(await page.innerText(".error-card"), /fixture-|private diagnostic/);
+    await page.selectOption("#model", "gpt-6.2-sol");
+    assert.match(await page.innerText("#group-key-hint"), /gpt-6\.1-sol.*403/);
+    assert.equal(await page.locator("#group-key-hint button").count(), 0);
+    await page.fill("#api-key", "fixture-replacement");
+    assert.equal(await page.locator("#group-key-hint button").count(), 1);
+    assert.equal(await page.evaluate(() => JSON.stringify(localStorage).includes("fixture-")), false);
+    assert.equal(requests.length, 2);
 });
 
 test("CodeCraft: chỉ bỏ stream_options khi máy chủ báo không hỗ trợ", async t => {
@@ -199,12 +342,18 @@ test("CodeCraft: chỉ bỏ stream_options khi máy chủ báo không hỗ trợ
     }
 });
 
-test("Không tự gửi lại khi gặp 402, 1042, HTML hoặc lỗi mạng", async t => {
-    const replies = [json({ error: { code: "billing" } }, 402), { status: 502, body: "Error 1042" }, { contentType: "text/html", body: "<p>Đang bảo trì</p>" }, null];
+test("Không tự gửi lại khi gặp 402, 403, 1042, HTML hoặc lỗi mạng", async t => {
+    const replies = [
+        json({ error: { code: "billing" } }, 402),
+        json({ response: { error: { code: "client_not_allowed" } } }, 502),
+        { status: 502, body: "Error 1042" },
+        { contentType: "text/html", body: "<p>Đang bảo trì</p>" },
+        null
+    ];
     const { page, requests } = await fixture(t, { handler: (_, i) => replies[i - 1] });
     await page.click(".advanced summary");
     await page.check("#auto-fallback");
-    for (const [idx, title] of [/402/, /1042/, /không hợp lệ/, /CORS/].entries()) {
+    for (const [idx, title] of [/402/, /403.*client_not_allowed/, /1042/, /không hợp lệ/, /CORS/].entries()) {
         await send(page, `Lần ${idx}`);
         await done(page);
         assert.match(await page.innerText(".error-card"), title);
@@ -792,6 +941,7 @@ test("Responses: đúng đầu vào, nội dung và chi phí sau hai lượt", a
         { type: "response.completed", response: { output_text: "Xong", usage: { input_tokens: 10, output_tokens: 2, input_tokens_details: { cached_tokens: 4 } } } }
     ) });
     await page.selectOption("#provider", "xingchi");
+    await page.selectOption("#model", "gpt-6.3-astra");
     await send(page, "Đầu tiên");
     await done(page);
     assert.match(requests[0].url(), /\/xingchi\/responses$/);

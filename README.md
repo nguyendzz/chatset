@@ -33,11 +33,19 @@ Trên máy tính, Enter gửi tin và Shift+Enter xuống dòng. Trên điện t
 | --- | --- |
 | 400 | Kiểm tra mô hình, dung lượng và định dạng. CodeCraft chỉ thử lại một lần khi API xác nhận không hỗ trợ `stream_options`; lần sau bỏ trường này. |
 | 402, 429 | Kiểm tra số dư hoặc giới hạn yêu cầu. Ứng dụng không tự gửi lại. |
-| 403, `client_not_allowed` | Giữ bản nháp để kiểm tra quyền hoặc chọn nhà cung cấp khác. Chuyển dịch vụ cần thao tác riêng và không gửi lại tin. |
+| 403, `client_not_allowed` | Máy chủ từ chối ứng dụng. Kiểm tra cấu hình và quyền truy cập theo hướng dẫn bên dưới. Bản nháp và tệp vẫn ở trong tab. |
 | 404 | Gemini có thể thử tuyến Google thứ hai với cùng mô hình. Nếu vẫn lỗi, tải lại danh sách hoặc kiểm tra đường dẫn. |
 | Cloudflare 1042 | Kiểm tra tuyến gọi giữa các Worker và Service Binding của Worker đích. Cập nhật CORS chỉ giúp trình duyệt đọc lỗi khi phản hồi đi qua lớp xử lý này. |
 | 502, 503 | Khi người dùng bật tùy chọn dự phòng, có thể thử thêm một mô hình cùng dịch vụ Gemini hoặc CodeCraft nếu chưa nhận phần trả lời nào. |
 | Phản hồi trống, HTML, SSE bị ngắt, hết thời gian chờ | Hiển thị lỗi tiếng Việt, giữ bản nháp và cho phép sao chép phần đã nhận. Chat chờ tối đa 60 giây khi không có dữ liệu, tối đa 5 phút mỗi yêu cầu. |
+
+### Khi xingchiapi trả về 403
+
+1. Mở **Cấu hình API** trên thẻ lỗi. Đối chiếu nhóm và mô hình của lượt vừa gửi. Với nhóm `GPT公益` có sẵn, mô hình mặc định là `gpt-6.1-sol`. Nếu trước đó bạn đã chọn mô hình khác, bấm **Chọn mặc định** để quay về mô hình của nhóm. **Tải danh sách** chỉ cho biết các mô hình máy chủ liệt kê, chưa xác nhận quyền gửi tin.
+2. Kiểm tra nguồn khóa. Web ưu tiên khóa riêng của nhóm, tiếp đến là khóa riêng của xingchiapi, sau cùng là cấu hình Worker hoặc máy chủ `/api`. Để sửa hoặc bỏ khóa của nhóm, chọn **Quản lý → Sửa**. Tên nhóm chỉ được gửi khi bật `X-Group` cho Worker có hỗ trợ. Chọn nhóm trên web không cấp thêm quyền.
+3. Nếu vẫn gặp `client_not_allowed`, hãy nhờ quản trị viên kiểm tra xem Worker hay nhà cung cấp đã từ chối yêu cầu `POST /xingchi/responses` và xác nhận tài khoản được phép dùng ứng dụng web. Có thể cung cấp thời điểm lỗi, tên mô hình và mã lỗi. Giữ kín khóa và nội dung hội thoại.
+
+Đổi cấu hình, chọn mô hình hoặc chuyển dịch vụ đều không tự gửi lại tin. Khi bạn bấm **Gửi**, dịch vụ đang chọn sẽ nhận cả lịch sử và tệp của hội thoại.
 
 ## Ghép CORS vào Worker hiện có
 

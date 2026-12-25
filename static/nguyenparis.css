@@ -22,7 +22,7 @@ html[data-theme="light"] {
     --ok-text: #047857;
     --warn: #d97706;
     --warn-soft: rgba(245, 158, 11, 0.14);
-    --warn-text: #b45309;
+    --warn-text: #954106;
     --err: #dc2626;
     --err-soft: rgba(239, 68, 68, 0.10);
     --err-text: #b91c1c;
@@ -433,6 +433,7 @@ body {
 .group-trigger:hover { background: var(--bg-hover); }
 .group-trigger svg { flex-shrink: 0; color: var(--text-muted); }
 #group-key-hint { margin-top: 3px; }
+#group-key-hint .link-btn { max-width: 100%; text-align: left; overflow-wrap: anywhere; }
 .group-trigger.open { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .group-pill-tag {
     display: inline-flex;
@@ -1054,6 +1055,8 @@ html[data-theme="dark"] .group-rate-badge.purple { background: rgba(139, 92, 246
 }
 .error-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
 .error-hint { color: var(--text-secondary); font-size: 12.5px; margin-top: 4px; }
+.error-context { color: var(--text-secondary); font-size: 12px; text-wrap: pretty; }
+.error-hint + .error-context { margin-top: 8px; color: var(--text-main); font-weight: 600; }
 
 .error-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .error-action-btn {
@@ -1666,6 +1669,8 @@ a { color: var(--accent); }
 .compact .input-shell textarea { max-height: 62px; }
 .compact .composer-dock { padding-block: 4px max(6px, env(safe-area-inset-bottom)); }
 @media (max-width: 430px) {
+    .error-actions:has(> :nth-child(4)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .error-action-btn { padding-inline: 6px; text-wrap: balance; }
     .compact .model-pill-btn { width: 42px; justify-content: center; gap: 2px; padding: 0; }
     .compact .model-pill-btn .status-dot, .compact .model-pill-label, .compact .server-chat #model-name { display: none; }
     .compact .model-pill-btn::before { content: "AI"; }

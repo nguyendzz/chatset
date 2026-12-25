@@ -188,10 +188,10 @@ const NP = (() => {
     const timeout = () => new ApiError("Hết thời gian chờ", "Kết nối đã dừng. Hãy kiểm tra mạng và thử lại khi dịch vụ sẵn sàng.", 0, "timeout");
 
     function apiError(http, data) {
-        const error = data?.error ?? data?.errors?.[0] ?? data?.data?.error ?? data;
+        const error = data?.error ?? data?.errors?.[0] ?? data?.data?.error ?? data?.response?.error ?? data;
         const rawCode = error?.code ?? data?.code ?? error?.type;
         const code = typeof rawCode === "number" ? String(rawCode) : asText(rawCode).toLowerCase();
-        const detail = [code, error?.type, error?.param, error?.status, error?.message, data?.message, data?.text, error].map(asText).filter(Boolean).join(" ").slice(0, 32000).replace(/<[^<>]{1,512}>/g, " ");
+        const detail = [code, data?.code, error?.type, error?.param, error?.status, error?.message, data?.message, data?.text, error].map(asText).filter(Boolean).join(" ").slice(0, 32000).replace(/<[^<>]{1,512}>/g, " ");
         const codes = [code, data?.code, error?.status, data?.status, error, data, detail.match(/\bHTTP\s*:?\s*([45]\d\d)\b/i)?.[1]].map(number);
         const reported = codes.find(n => [401, 402, 403, 429].includes(n)) ?? codes.find(n => Number.isInteger(n) && n >= 400 && n < 600);
         let status = http >= 400 ? http : reported || 0;
@@ -199,7 +199,7 @@ const NP = (() => {
             return new ApiError("Cloudflare 1042 · Không gọi được Worker đích", "Quản trị viên cần kiểm tra tuyến gọi giữa các Worker và cấu hình Service Binding.", status, "1042");
         }
         if (/\bclient_not_allowed\b/i.test(detail)) {
-            return new ApiError("Ứng dụng web chưa được phép dùng mô hình này (HTTP 403)", "Hãy kiểm tra quyền truy cập với nhà cung cấp hoặc chọn dịch vụ khác. Tin nhắn chưa được gửi lại.", 403, "client_not_allowed");
+            return new ApiError("HTTP 403 · client_not_allowed", "Máy chủ từ chối ứng dụng này. Hãy kiểm tra quyền truy cập với quản trị viên Worker hoặc nhà cung cấp.", 403, "client_not_allowed");
         }
         if (!status || status >= 500) {
             if ([401, 402, 403, 429].includes(reported)) status = reported;
@@ -243,7 +243,7 @@ const NP = (() => {
             const n = number(v);
             return n === 1042 || (Number.isInteger(n) && n >= 400 && n < 600);
         });
-        if (status >= 400 || reported || data?.error || data?.errors?.length || data?.data?.error || data?.ok === false || data?.success === false || data?.type === "error" || data?.status === "failed") {
+        if (status >= 400 || reported || data?.error || data?.errors?.length || data?.data?.error || data?.response?.error || data?.ok === false || data?.success === false || data?.type === "error" || data?.status === "failed") {
             throw apiError(status, data);
         }
         if (typeof data?.code === "string" || (data?.message && !data.type && !data.choices && !data.candidates && !data.output && !data.output_text)) {

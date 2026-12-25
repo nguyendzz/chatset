@@ -169,8 +169,8 @@ const names = Object.keys(PROVIDERS);
 const groupIcons = { green: "◎", amber: "✳", blue: "✦", purple: "◈" };
 const savedKeys = Object.create(null);
 const savedModels = Object.create(null);
-const providerModels = Object.fromEntries(names.map(p => [p, [...PROVIDERS[p].defaultModels]]));
-const providerModelMeta = Object.fromEntries(names.map(p => [p, Object.create(null)]));
+const providerModels = Object.create(null);
+const providerModelMeta = Object.create(null);
 const modelStatusMap = Object.create(null);
 const operations = new Map();
 const drafts = new Map();
@@ -371,10 +371,7 @@ function persistGroups() {
 function restoreSettings() {
     const models = loadJson("csp_models_v3");
     for (const p of names) {
-        if (validModel(models?.[p])) {
-            savedModels[p] = models[p];
-            if (!providerModels[p].includes(models[p])) providerModels[p].unshift(models[p]);
-        }
+        if (validModel(models?.[p])) savedModels[p] = models[p];
     }
     const old = loadJson("csp_groups_v1");
     const ids = new Set();
@@ -390,6 +387,7 @@ function restoreSettings() {
     if (!groups.length) groups = DEFAULT_GROUPS.map(g => ({ ...g }));
     activeGroupId = load("csp_active_group_v1");
     if (!groups.some(g => g.id === activeGroupId)) activeGroupId = groups[0].id;
+    for (const p of names) setModelList(p);
     if (load("csp_keys_v4") != null || (Array.isArray(old) && old.some(g => g?.apiKey))) {
         store("csp_keys_v4", null);
         store("csp_groups_v1", null);
@@ -518,7 +516,6 @@ function updateGroupUi() {
     document.getElementById("group-active-rate").textContent = `${g.rate}x`;
     document.getElementById("hg-icon").textContent = g.icon || "✦";
     document.getElementById("hg-name").textContent = g.name;
-    updateGroupKeyHint();
 }
 
 function renderGroupPopover() {
@@ -651,12 +648,14 @@ function toggleGroupPopover() {
 function updateModelPill() {
     const p = document.getElementById("provider").value;
     const m = document.getElementById("model").value || "Model";
-    document.getElementById("model-pill-label").textContent = m;
-    $("model-pill-btn").setAttribute("aria-label", `Chọn mô hình: ${m}`);
-    $("model-pill-btn").title = m;
     const st = modelStatusMap[`${p}:${m}`];
+    const label = st?.blocked ? `${m} · Lần gửi trước bị từ chối (403)` : m;
+    document.getElementById("model-pill-label").textContent = m;
+    $("model-pill-btn").setAttribute("aria-label", `Chọn mô hình: ${label}`);
+    $("model-pill-btn").title = label;
     const dot = document.getElementById("pill-status-dot");
     dot.className = "status-dot " + (st ? (st.ok ? "" : st.blocked ? "warn" : "err") : "idle");
+    updateGroupKeyHint();
 }
 
 function switchProviderFromPopover(p) {
@@ -691,6 +690,7 @@ function pickerItem(title, subtitle, selected, select, blocked = false) {
 function renderModelPopover() {
     const p = $("provider").value;
     const cur = $("model").value;
+    const groupModel = p === "xingchi" && getActiveGroup().model;
     document.querySelectorAll(".mp-prov-tab").forEach(b => {
         b.classList.toggle("active", b.dataset.p === p);
         b.setAttribute("aria-pressed", String(b.dataset.p === p));
@@ -705,11 +705,13 @@ function renderModelPopover() {
         const item = pickerItem(hint.title, sub, m === cur, () => pickModelFromUi(p, m), st?.blocked);
         if (st?.ok) item.append(node("span", "mp-badge live", `${st.seconds}s`));
         else if (st?.blocked) item.append(node("span", "mp-badge blocked", "403"));
+        else if (m === groupModel) item.append(node("span", "mp-badge", "Mặc định nhóm"));
         else if (hint.tag) item.append(node("span", "mp-badge", hint.tag));
         fragment.append(item);
     }
     if (!fragment.childElementCount) fragment.append(node("p", "empty-list", "Không tìm thấy mô hình."));
     $("mp-list").replaceChildren(fragment);
+    $("mp-list").scrollTop = 0;
     updateEffortUi();
     positionModelPicker();
 }
@@ -831,21 +833,59 @@ function getActiveGroup() {
     return groups.find(g => g.id === activeGroupId) ?? groups[0];
 }
 
-function updateGroupKeyHint() {
-    $("group-key-hint").textContent = getActiveGroup().apiKey ? "Dùng khóa riêng của nhóm trong tab này." : savedKeys.xingchi ? "Dùng khóa riêng của xingchiapi." : "Dùng khóa trên Worker.";
+function getAccess(p) {
+    const group = p === "xingchi" ? getActiveGroup() : null;
+    const local = $("worker-url").value === "local";
+    const key = group?.apiKey || $("api-key").value.trim();
+    let source = local ? "cấu hình máy chủ /api" : "cấu hình Worker";
+    if (group?.apiKey) source = "khóa riêng của nhóm";
+    else if (key) source = `khóa riêng của ${PROVIDERS[p].short}`;
+    return { group, local, key, source };
 }
 
-function selectGroup(id) {
+function updateGroupKeyHint() {
+    const { group, local, source } = getAccess($("provider").value);
+    const field = $("api-key");
+    const hint = $("group-key-hint");
+    field.placeholder = group?.apiKey ? "Đang dùng khóa của nhóm" : local ? "Để trống để dùng cấu hình /api" : "Để trống để dùng khóa Worker";
+    if (!group) {
+        field.removeAttribute("aria-describedby");
+        hint.replaceChildren();
+        return;
+    }
+    field.setAttribute("aria-describedby", "group-key-hint");
+    hint.textContent = group.apiKey && field.value.trim() ? "Khóa riêng của nhóm được ưu tiên hơn khóa xingchiapi bên dưới." : `Dùng ${source}.`;
+    const { model } = group;
+    if (!model) return;
+    if (!providerModels.xingchi.includes(model)) {
+        hint.append(` Mô hình mặc định ${model} không có trong danh sách vừa tải.`);
+    } else if (modelStatusMap[`xingchi:${model}`]?.blocked) {
+        hint.append(` Lần gửi trước đến ${model} bị từ chối (403).`);
+    } else if (model === $("model").value) {
+        hint.append(` Mặc định: ${model}.`);
+    } else {
+        hint.append(" ", button(`Chọn mặc định: ${model}`, "link-btn", () => {
+            pickModelFromUi("xingchi", model);
+            $("model").focus({ preventScroll: true });
+        }));
+    }
+}
+
+function selectGroup(id, edited = false) {
     const group = groups.find(g => g.id === id);
     if (!group) return;
+    $("multiplier").value = group.rate;
+    savePrefs();
+    closeAllPopovers();
+    if (!edited && activeGroupId === id) {
+        if (group.model) pickModelFromUi("xingchi", group.model);
+        return;
+    }
     activeGroupId = id;
     persistGroups();
-    $("multiplier").value = group.rate;
     if (group.model) savedModels.xingchi = group.model;
     store("csp_models_v3", savedModels);
-    savePrefs();
     invalidateSettings();
-    closeAllPopovers();
     updateGroupUi();
     if (!activeJob) setStatus("Đã chọn nhóm");
 }
@@ -880,7 +920,7 @@ function saveGroupForm() {
     const index = groups.findIndex(g => g.id === id);
     if (index === -1) groups.push(group);
     else groups[index] = group;
-    if (index === -1 || activeGroupId === id) selectGroup(id);
+    if (index === -1 || activeGroupId === id) selectGroup(id, true);
     else persistGroups();
     renderModalGroupList();
     resetGroupForm();
@@ -900,22 +940,21 @@ function getSettings() {
     const p = $("provider").value;
     const model = $("model").value;
     if (!names.includes(p) || !validModel(model)) throw new ApiError("Hãy chọn mô hình hợp lệ.");
-    const local = $("worker-url").value === "local";
+    const { group, local, key, source } = getAccess(p);
     if (local && !/^https?:$/.test(location.protocol)) throw new ApiError("Cần mở trang qua HTTP hoặc HTTPS để dùng /api.");
-    const group = getActiveGroup();
-    const key = (p === "xingchi" && group.apiKey) || $("api-key").value.trim();
     if (!validKey(key)) throw new ApiError("Khóa API không hợp lệ", "Khóa không được chứa khoảng trắng hoặc ký tự ngoài ASCII.");
     if (key && !isSecureContext) throw new ApiError("Cần HTTPS để gửi khóa API riêng.");
     const headers = { Accept: "application/json, text/event-stream" };
     if (key) headers["X-Custom-Key"] = key;
-    if (p === "xingchi" && $("send-x-group").checked) {
+    if (group && $("send-x-group").checked) {
         try {
             headers["X-Group"] = encodeURIComponent(group.name);
         } catch {
             throw new ApiError("Tên nhóm chứa ký tự không hợp lệ.");
         }
     }
-    return { p, model, base: local ? "/api" : DEFAULT_WORKER, headers };
+    const access = group ? `Nhóm ${group.name} · ${source} · ${headers["X-Group"] ? "Đã gửi" : "Không gửi"} X-Group` : `Dùng ${source}`;
+    return { p, model, base: local ? "/api" : DEFAULT_WORKER, headers, access };
 }
 
 function cancelOperation(type) {
@@ -982,14 +1021,24 @@ function invalidateSettings() {
     cancelChatForSettings();
     settingsVersion++;
     cancelSettingsRequests();
-    for (const p of names) {
-        providerModels[p] = [...PROVIDERS[p].defaultModels];
-        if (savedModels[p] && !providerModels[p].includes(savedModels[p])) providerModels[p].unshift(savedModels[p]);
-        providerModelMeta[p] = Object.create(null);
-    }
+    for (const p of names) setModelList(p);
     for (const k of Object.keys(modelStatusMap)) delete modelStatusMap[k];
     resetBalance();
     populateModelSelect();
+}
+
+function setModelList(p, found, meta = Object.create(null)) {
+    const defaults = PROVIDERS[p].defaultModels;
+    const groupModel = p === "xingchi" && getActiveGroup().model;
+    const list = new Set();
+    if (groupModel && (!found || found.has(groupModel))) list.add(groupModel);
+    if (!found && savedModels[p] && !defaults.includes(savedModels[p])) list.add(savedModels[p]);
+    for (const model of defaults) if (!found || found.has(model)) list.add(model);
+    if (found) {
+        for (const model of found) list.add(model);
+    }
+    providerModels[p] = [...list];
+    providerModelMeta[p] = meta;
 }
 
 function populateModelSelect() {
@@ -1081,9 +1130,7 @@ async function refreshModels() {
         }
         if (!found.size) throw new ApiError("Không có mô hình trò chuyện hợp lệ", "Đang giữ danh sách hiện tại.");
         return () => {
-            const priority = PROVIDERS[p].defaultModels.filter(m => found.has(m));
-            providerModels[p] = [...new Set([...priority, ...found])];
-            providerModelMeta[p] = meta;
+            setModelList(p, found, meta);
             populateModelSelect();
             store("csp_models_v3", savedModels);
             box.textContent = `Đã tải ${found.size} mô hình từ ${PROVIDERS[p].short}.`;
@@ -1520,12 +1567,15 @@ async function deleteChat(id) {
     });
 }
 
-function addErrorActions(err, parent, provider) {
+function addErrorActions(err, parent, { p: provider, model, access }) {
     const card = NP.errorCard(err);
     const actions = node("div", "error-actions");
+    if (err.status === 403) {
+        card.append(node("div", "error-context", `${PROVIDERS[provider].short} · ${model}`), node("div", "error-context", access));
+    }
     if (err.status === 402 || err.status === 429) actions.append(button("Xem hạn mức", "error-action-btn", () => openPanel("stats-panel")));
-    if (err.status === 404 || err.status === 400) actions.append(button("Chọn mô hình", "error-action-btn", toggleModelPopover));
-    if (err.code !== "client_not_allowed") actions.append(button("Cấu hình API", "error-action-btn", () => openPanel("api-settings")));
+    if ([400, 403, 404].includes(err.status)) actions.append(button("Chọn mô hình", "error-action-btn", toggleModelPopover));
+    actions.append(button("Cấu hình API", "error-action-btn", () => openPanel("api-settings")));
     for (const p of ["gemini", "codecraft"]) {
         if (p === provider) continue;
         actions.append(button(`Chuyển sang ${PROVIDERS[p].short}`, "error-action-btn", () => {
@@ -1672,14 +1722,15 @@ async function sendMessage() {
             const received = aiRow.querySelector(".content").textContent;
             if (received) addCopyButtons(aiRow, received);
             if (stopped) aiRow.querySelector(".meta").textContent = "Đã dừng. Bản nháp đã được khôi phục.";
-            else addErrorActions(err, aiRow.querySelector(".assistant-body"), cfg.p);
+            else addErrorActions(err, aiRow.querySelector(".assistant-body"), cfg);
             $("reset-chat").hidden = false;
         } else if (!stopped) showNote(NP.describe(err));
-        if (cfg && err.status === 403 && job.settingsVersion === settingsVersion) {
+        if (cfg && !stopped && err.status === 403 && job.settingsVersion === settingsVersion) {
             modelStatusMap[`${cfg.p}:${cfg.model}`] = { blocked: true };
             updateModelPill();
         }
-        setStatus(stopped ? "Đã dừng" : "Chưa gửi xong", stopped ? "idle" : "err");
+        if (stopped) setStatus("Đã dừng", "idle");
+        else setStatus(err.status === 403 ? "Lỗi 403" : "Chưa gửi xong", "err");
     } finally {
         clearInterval(timer);
         thinking?.remove();
@@ -1758,7 +1809,6 @@ function bindEvents() {
     $("api-key").addEventListener("input", () => {
         savedKeys[$("provider").value] = $("api-key").value.trim();
         invalidateSettings();
-        updateGroupKeyHint();
     });
     $("worker-url").addEventListener("change", () => {
         store("np_worker", $("worker-url").value);
@@ -1766,7 +1816,6 @@ function bindEvents() {
         for (const group of groups) group.apiKey = "";
         $("api-key").value = "";
         invalidateSettings();
-        updateGroupKeyHint();
         $("conn-log").textContent = "Đã đổi Worker và xóa khóa riêng khỏi tab.";
     });
     $("stats-panel").addEventListener("toggle", () => { if ($("stats-panel").open) renderStatsTab(); });
