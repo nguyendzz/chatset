@@ -54,20 +54,34 @@
     .center { display: grid; place-items: center; }
     .scenery, .scenery::after, #snow, #gestures, #gate { position: fixed; inset: 0; width: 100%; height: 100%; }
     .scenery, #snow, #gestures, .cursor { pointer-events: none; user-select: none; }
-    .scenery { overflow: hidden; background: radial-gradient(ellipse at 52% 34%, #514963, #171627 46%, #0c0b17); transform-origin: 50% 50%; transition: transform .65s var(--ease); }
+    .scenery { overflow: hidden; background: linear-gradient(#101126, #484367 48%, #816174 68%, #0c0b17); transform-origin: 50.2% 57%; transition: transform .65s var(--ease); }
+    .locked .scenery, .departing .scenery { will-change: transform; }
     #landscape, #branches { position: absolute; width: 104%; height: 104%; inset: -2%; transform-origin: 50% 40%; }
     #landscape canvas { position: absolute; left: 0; width: 100%; }
     #sky { top: 0; height: 62%; }
+    #landscape canvas:where(#moonlight) { left: 50.2%; translate: -50% -50%; transition: transform .7s var(--ease); }
+    .opening #moonlight { transform: translateY(var(--rise)); transition: transform var(--hold-time) cubic-bezier(.38,.09,.44,1); }
+    .entered #moonlight { transform: none; transition: transform 1.88s cubic-bezier(.24,.76,.23,1) .24s; }
     #landscape .clouds { top: 0; width: 200%; height: 58%; will-change: transform; opacity: 0; transition: opacity 1.2s ease; }
     #landscape .clouds.ready { opacity: 1; }
     #landscape::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 28% 41% at 50% 28%, var(--glow, #ffafc714), transparent 98%); }
-    #landscape.custom::after, #landscape.custom canvas:not(#terrain) { display: none; }
-    #water { bottom: 0; height: 31.2%; background: #343144; }
+    #landscape.custom::after, #landscape.custom > :not(#terrain) { display: none; }
+    #water { bottom: 0; height: 31.2%; background: linear-gradient(#514063, #17162d); }
     #terrain { top: 0; height: 100%; }
-    #branches { filter: url(#sakura-tone); animation: breeze 16s ease-in-out infinite; transition: scale .72s var(--ease); }
+    #torii { position: absolute; left: 50.2%; top: 80.968%; translate: -50% -50%; transform: scale(var(--approach, 1)); transition: transform .65s var(--ease); }
+    #torii-ink { top: 0; height: 50%; }
+    #torii-water { top: 0; height: 100%; }
+    #torii::before, #torii::after { content: ''; position: absolute; pointer-events: none; }
+    #torii::before { inset: -8% 0 18%; opacity: .46; transition: opacity .62s, transform .8s var(--ease); background: radial-gradient(ellipse 31% 43% at 50% 57%, #fffbe6, #ffcade70 34%, #ec9be633 62%, transparent); }
+    #torii::after { inset: 41% 6%; opacity: .4; background: radial-gradient(ellipse 50% 6%, #fff5ec, #ffbfda70 52%, transparent), radial-gradient(ellipse 27% 43%, #ffcad4ad, transparent); transform: scaleX(.5); transition: opacity .52s, transform .6s; }
+    .opening #torii { transform: scale(var(--near, 1)); transition: transform var(--hold-time) cubic-bezier(.36,.05,.42,1); }
+    .opening #torii::before, .opening #torii::after { opacity: 1; transform: scale(1.24); transition-duration: var(--hold-time); }
+    .entered #torii { transform: scale(1); transition: transform 1.92s cubic-bezier(.28,.81,.23,1) .24s; }
+    .entered #torii::before, .entered #torii::after { opacity: 0; transition-duration: 1.35s; transition-delay: .24s; }
+    #branches { filter: url(#sakura-tone); animation: breeze 16s ease-in-out infinite; transition: scale .72s var(--ease); will-change: transform; }
     .opening .scenery { transform: scale(1.29); transition: transform var(--hold-time) cubic-bezier(.38,.09,.44,1); }
     .opening #branches { scale: 1.14; transition: scale var(--hold-time) cubic-bezier(.34,.05,.41,1); }
-    .entered .scenery, .entered #branches { transition-duration: 1.8s; transition-delay: .37s; transition-timing-function: cubic-bezier(.18,.79,.24,1); }
+    .entered .scenery, .entered #branches { transition-duration: 1.88s; transition-delay: .24s; transition-timing-function: cubic-bezier(.24,.76,.23,1); }
     .scenery::after {
       content: ''; position: absolute;
       background: linear-gradient(180deg, transparent 18%, #08081420 49%, #07070e07 72%, #07070b75 100%), radial-gradient(ellipse 72% 79% at 50% 43%, transparent 43%, #05050a3d 100%);
@@ -76,17 +90,20 @@
     #gate {
       z-index: 20; display: grid; place-items: center; overflow: hidden; isolation: isolate;
       touch-action: pinch-zoom; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
-      background: radial-gradient(ellipse at center, #0d0a1b87, #100c1d28 45%, #04041038);
+      background: radial-gradient(ellipse 38% 29% at 50% 46%, #0a081c8a, #0e0b254a 42%, #07072707 90%);
       transition: opacity .86s var(--ease), transform 1s var(--ease);
     }
     #gate:focus-visible { outline-offset: -8px; }
+    #visit-notice { position: fixed; z-index: 21; left: 50%; translate: -50% 0; bottom: max(12px, env(safe-area-inset-bottom)); display: flex; gap: 10px; align-items: center; width: max-content; max-width: min(92vw, 420px); min-height: 44px; padding: 9px 15px; border: 1px solid var(--edge); border-radius: 16px; background: #0e0c1ed9; color: #faedf7; font-size: 12px; line-height: 1.45; cursor: pointer; }
+    #visit-consent { flex: none; width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
     #gate.charged::after {
-      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      content: ''; position: absolute; inset: -23% 0; pointer-events: none; opacity: 0;
       background: radial-gradient(ellipse 36% 2% at center, #fff 2%, #ffedf988 30%, transparent 100%),
         radial-gradient(ellipse 74% 84% at center, #fffefc 2%, #ffeaf6f5 17%, #ffcce8ad 42%, #cbb4ff52 64%, transparent 91%);
       animation: sunrise 1.24s ease-in-out both;
     }
-    .invitation { display: flex; flex-direction: column; align-items: center; gap: clamp(16px, 2.65vh, 25px); margin-bottom: 1.5vh; padding-bottom: 29px; pointer-events: none; transition: transform .75s var(--ease), opacity .65s var(--ease); }
+    .invitation { --rest: -4.5vh; display: flex; flex-direction: column; align-items: center; gap: clamp(16px, 2.65vh, 25px); margin-bottom: 1.5vh; padding-bottom: 29px; pointer-events: none; transform: translateY(var(--rest)); transition: transform .75s var(--ease), opacity .65s var(--ease); }
+    .opening .invitation, .charged .invitation { transform: translateY(-12vh); transition-duration: var(--hold-time); transition-timing-function: cubic-bezier(.36,.05,.42,1); }
     .gate-emblem { position: relative; display: grid; place-items: center; width: 72px; height: 68px; color: var(--accent); filter: drop-shadow(0 0 14px #ffabc970); animation: float 5s ease-in-out infinite; transition: scale .65s var(--ease), filter .6s, color .6s; }
     .gate-emblem .blossom { width: 59px; height: 59px; transform: rotate(-12deg); }
     .gate-emblem .star { position: absolute; top: -5%; right: -10%; width: 14px; animation: shine 2.35s infinite; }
@@ -94,6 +111,15 @@
     .gate-label { position: relative; padding-left: .16em; font-size: clamp(14px, 4.05vw, 20px); font-weight: 400; letter-spacing: .16em; white-space: nowrap; color: #fff8fc; text-shadow: 0 1px 7px #271a3b, 0 0 16px #ffdfeb88; animation: breathe 3.6s ease-in-out infinite; }
     .gate-label::before, .gate-label::after { content: ''; position: absolute; top: 50%; right: calc(100% + 1em); width: clamp(16px, 5vw, 76px); height: 1px; background: linear-gradient(90deg, transparent, #ffcadaad); transform-origin: right; transition: scale .56s var(--ease); }
     .gate-label::after { left: calc(100% + 1em); transform-origin: left; background: linear-gradient(90deg, #ffcadaad, transparent); }
+    @media (max-height: 530px) {
+      .invitation { --rest: -7vh; gap: 10px; padding-bottom: 14px; }
+      .opening .invitation, .charged .invitation { transform: translateY(-15vh); }
+      .gate-emblem { width: 48px; height: 38px; }
+      .gate-emblem .blossom { width: 35px; height: 35px; }
+      .gate-label { font-size: 15px; }
+      .gate-readout { margin-top: -5px; }
+      .gate-label::before, .gate-label::after { width: 4vw; }
+    }
     .gate-meter {
       --charge: 0%; --spectrum: #ff6685, #ffa45b 13%, #ffe682 25%, #68f6a5 39%, #52e6ff 52%, #669aff 65%, #aa7cff 77%, #ff83e5 90%, #ff6685;
       position: relative; width: 96%; height: 6px; border-radius: 20px; margin-top: -3px; background: #19162c85;
@@ -124,9 +150,9 @@
     :is(.opening, .charged) .gate-label::before, :is(.opening, .charged) .gate-label::after { scale: .5 1; transition-duration: var(--hold-time); }
     :is(.opening, .charged) .gate-label { animation: none; }
     body.entered #gate { opacity: 0; transform: scale(1.065); pointer-events: none; }
-    body.entered .invitation { opacity: 0; transform: scale(1.15); }
+    body.entered .invitation { opacity: 0; scale: 1.15; transition: scale .75s var(--ease), opacity .65s var(--ease); }
     body.entered #gate.charged { transition-delay: .46s, .26s; }
-    body.entered .charged .invitation { transition-delay: .26s; }
+    body.entered .charged .invitation { transition-delay: .24s; }
     #page { position: relative; isolation: isolate; }
     #page[inert] { visibility: hidden; }
     .hero { display: grid; align-items: center; position: relative; min-height: 100vh; min-height: 100svh; padding: 96px 0 102px; }
@@ -181,7 +207,19 @@
     .sparks .star:nth-child(4) { width: .24em; right: 0; top: 53%; color: white; animation-delay: -2.8s; }
     .sparks .star:nth-child(5) { width: .26em; left: 68%; top: 88%; animation-delay: -.6s; }
     .sparks .star:nth-child(6) { width: .16em; left: 20%; top: 82%; color: white; animation-delay: -3.3s; }
-    #tagline { margin-top: .3em; color: #ece8f1; font-size: clamp(14px, 1.09vw, 16px); letter-spacing: .004em; line-height: 1.55; text-shadow: 0 1px 6px #080809, 0 1px 12px #08080b; }
+    @font-face {
+      font-family: Chill;
+      font-display: swap;
+      src: url('data:font/woff;base64,d09GRk9UVE8AAAP4AAkAAAAACDQAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABDRkYgAAAA4AAAARwAAAPF9mPrZk9TLzIAAAH8AAAASAAAAGBqGWRLY21hcAAAAkQAAABJAAAAbAGWAkdoZWFkAAACkAAAADQAAAA2L7aCSmhoZWEAAALEAAAAGwAAACQDIgGaaG10eAAAAuAAAAAdAAAAJBGUAABtYXhwAAADAAAAAAYAAAAGAAlQAG5hbWUAAAMIAAAA5AAAAlsSu9+1cG9zdAAAA+wAAAAMAAAAIAADAAB42mNkYGFkYGRk5HXOyMzJCUpNL81JLAIJaPyQZvghw/RDlvmHHEv375ifW368YZVlYGBo5geRUwS7ZRkYmI8KMfAwMvJIyqlqaevo6ukbGIalFhVn5ucpGOgZgo1UgJqJbH5xQWJyanJGZk56aSUDAwNjN2MPYy9jH2M/4wTGiYyTGDiZGBgZWBjYGbwZ7jJqMjYycTO1Mkv/eMP3Q4Xvx5v3PzpEf6h0s3ars/5R6WZV7xZ9D+aod7N242C/70bWwffjTffPAJy6kFT+UEGS+qPyHsGhrgzf9xhUF6kT9hMuNt/3A/h8RxL7PbK5GCH//QA1wwA1jlDM/n2gW/T7ATDv9wGwS36o/OigS8xgpJwBshlveAAAe3hfs3jaY2BmfMH4hYGVgYGpi2k3AwNDD4RmvM9gyMjEgAoYkTkRERERDA4MCgyVzAr/LRgYmPYwnICpYfzCtIdBgUGBgQEAkEsNJ3jabcyxDUUAAEXRI5QKhQGMJlEg0Sr+FD/RicJsJnkSLbc8xUWhVKBW6dFqlCp0BqPJbLH6JXxrrpw5c+TIni3/5/fqBg8wF88AAAB42mNgZGBgYGRgKPE+fDee3+YrAzPzCwYGBobnofN3I+j/FoxfmPYwMDAwMzCBRAFxfQ0KeNpjYGRgYFb4b8HAwBTBAAGMDKiAEwAxpwHAAHjaY4pgYGCcwMDAFAHBDCcYGBh1EHwQBgBIgAOjAAAAAABQAAAJAAB42nXOPWvCUBTG8f81iTGv6iLiUC7SpYuY1Y4Z3Rx0dggauBiIuPRT+Anar1pMT8sR7RkuP7gP5zzA3Hxi+BnDm9gQdO9teoQMxR5DrmKfjFdxQEIj7pOyFodq50A5Uo6VE+VUOVPOlUeq57jr6WH8qGv9LjbEBOIeOROxxwtfYp8ZhThgwoe4z5SdOFQ7B8qRcqycKKfKmXKuPFI9x7ee5bF2jpIjNQ63qQ4Xt2/ZUHHggmNP22Xs79dfFvsk9pi6y2yr9lw3J7tcFGypaDlT03DCsmRBYVf31yyr/y9+A6hTOTl42mNgZsALAAB9AAQ=') format('woff');
+    }
+    #tagline { position: relative; display: inline-flex; align-items: center; gap: .5em; margin-top: .3em; color: #f9eff6; font-size: clamp(14px, 1.09vw, 16px); line-height: 1.55; text-shadow: 0 2px 0 #150f26, 0 1px 8px #09091b; transform-origin: left center; transition: transform .45s var(--spring), text-shadow .32s; }
+    #tagline.pixel { font: 20px/1.25 Chill, monospace; letter-spacing: .04em; margin-top: 4px; }
+    #tagline::after { content: ''; width: .72em; height: .64em; background: var(--accent); clip-path: polygon(0 17%,14% 17%,14% 0,43% 0,43% 17%,57% 17%,57% 0,86% 0,86% 17%,100% 17%,100% 50%,86% 50%,86% 67%,72% 67%,72% 83%,57% 83%,57% 100%,43% 100%,43% 83%,28% 83%,28% 67%,14% 67%,14% 50%,0 50%); }
+    #tagline::before { content: ''; position: absolute; top: 43%; left: calc(100% - .46em); width: 4px; height: 4px; opacity: 0; box-shadow: -9px -8px #ffbad7, 4px -11px #fff, 11px -3px #cbb4ff, 9px 6px #a8d8ff, -2px 9px #fff4d5, -12px 5px #ffafc7; pointer-events: none; }
+    #tagline:is(:hover,:active) { transform: scale(1.23); text-shadow: 0 2px 0 #542841, 0 0 9px var(--accent); }
+    #tagline:is(:hover,:active)::before { animation: pixelPop .94s steps(7) infinite; }
+    #tagline:is(:hover,:active)::after { animation: pixelBeat .94s steps(4) infinite; }
+    .scene-paused #tagline:is(:hover,:active)::before, .scene-paused #tagline:is(:hover,:active)::after { animation-play-state: paused; }
     .socials { display: flex; align-items: center; gap: clamp(12px, 1.14vw, 17px); margin-top: clamp(25px, 2.3vw, 35px); }
     .round { display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .2); width: clamp(45px, 3.65vw, 54px); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(145deg, #ffffff13, #ffffff04), #100f16a8; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 1px 1px #fff1, 0 4px 14px #05050635; }
     .round .i { width: 47%; height: 47%; }
@@ -346,9 +384,19 @@
     .tile-wave { position: absolute; z-index: -1; pointer-events: none; border-radius: 50%; translate: -50% -50%; background: radial-gradient(circle, #fff1, color-mix(in srgb, var(--brand, white) 22%, transparent) 54%, #ffffff6b 66%, #fff4 68%, transparent 71%); }
     .contact { display: flex; align-items: center; gap: 34px; border-top: 1px solid var(--edge); padding: 54px 0 74px; }
     .contact h2 { margin-right: auto; font: italic 500 clamp(27px, 3.25vw, 50px)/1.32 Lora, Georgia, serif; color: var(--accent); letter-spacing: -.04em; text-wrap: balance; }
-    .copy-links { display: flex; gap: 32px; flex-wrap: wrap; align-items: center; }
+    .copy-links { display: flex; gap: 10px 25px; flex-wrap: wrap; align-items: center; }
     .copy-links button { display: flex; gap: 9px; align-items: center; font-size: 15px; padding-block: 10px; }
     .copy-links .i { width: 16px; opacity: .7; }
+    .email { display: flex; align-items: stretch; border-radius: 15px; border: 1px solid #ffffff36; background: linear-gradient(120deg, #f4d3fb10, #afd2ff08), #110f1eb8; box-shadow: inset 0 1px 0 #ffffff1c; font-size: 14px; }
+    .email a { padding: 12px 11px 12px 14px; display: flex; align-items: center; gap: 9px; overflow-wrap: anywhere; }
+    .email a .i { width: 18px; height: 18px; color: var(--accent); opacity: 1; }
+    .email a:hover, .email:focus-within { color: var(--accent); }
+    .email button { justify-content: center; width: 42px; flex-shrink: 0; border-left: 1px solid #ffffff29; }
+    .email button .i { height: 16px; }
+    @media (min-width: 760px) {
+      .copy-links { display: grid; grid-template-columns: auto auto; justify-items: start; column-gap: 22px; }
+      .email { grid-column: 1 / -1; }
+    }
     .back-top { width: 44px; flex: none; }
     .back-top .i { transform: rotate(180deg); }
     #toast { position: fixed; z-index: 35; display: flex; align-items: center; gap: 12px; right: var(--gutter); bottom: max(27px, env(safe-area-inset-bottom)); padding: 14px 19px; max-width: calc(100% - 36px); border: 1px solid var(--edge); border-radius: 30px; background: #19161dda; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 10px 28px #0003; font-size: 13px; pointer-events: none; transform: translateY(15px) scale(.96); opacity: 0; transition: opacity .34s, transform .45s var(--ease); }
@@ -396,14 +444,16 @@
     @keyframes breathe { 0%, 100% { opacity: .74; } 50% { opacity: 1; } }
     @keyframes spectrum { to { transform: translate3d(-50%,0,0); } }
     @keyframes sunrise {
-      0%, 16% { opacity: 0; transform: scale(.12); }
-      39% { opacity: .94; transform: scale(1); }
-      100% { opacity: 0; transform: scale(1.65); }
+      0%, 16% { opacity: 0; transform: translateY(14%) scale(.12); }
+      39% { opacity: .94; transform: translateY(8%) scale(1); }
+      100% { opacity: 0; transform: translateY(0) scale(1.36); }
     }
     @keyframes glint { 0%, 58% { transform: translate3d(-52%,0,0); } 97%, 100% { transform: translate3d(52%,0,0); } }
     @keyframes moonbeam { 0%, 12% { background-position: 100% center; } 70%, 100% { background-position: 0% center; } }
     @keyframes breeze { 0%, 100% { rotate: 0deg; } 23% { rotate: .23deg; } 41% { rotate: .08deg; } 68% { rotate: -.19deg; } 84% { rotate: -.08deg; } }
     @keyframes nudge { 50% { opacity: .58; transform: translateY(5px); } }
+    @keyframes pixelPop { 0% { opacity: 0; transform: scale(.6); } 20%, 55% { opacity: 1; } 100% { opacity: 0; transform: scale(1.6); } }
+    @keyframes pixelBeat { 0%, 60%, 100% { transform: scale(1); } 29% { transform: scale(1.36); } }
     @keyframes marquee { 0%, 14% { transform: translateX(0); } 100% { transform: translateX(calc(-1 * var(--distance))); } }
     @media (max-width: 1180px) {
       :root { --wrap: min(85vw, 980px); --card-pad: 20px; --gap: 16px; }
@@ -439,6 +489,7 @@
       .date-line { font-size: 18.5px; }
       h1 { font-size: 2.96vw; }
       #tagline { font-size: 13px; }
+      #tagline.pixel { font-size: 17px; }
       .avatar { width: 60px; }
       .round, #mute { width: 42px; }
       .glass { border-radius: 20px; }
@@ -467,7 +518,11 @@
     }
     @media (max-width: 759.98px) {
       :root { --wrap: min(89vw, 475px); --gutter: 23px; --card-pad: 19px; --gap: 14px; }
+      .locked #moonlight { --rest: var(--moon-offset); }
+      .locked body:not(.opening) #moonlight { transform: translateY(var(--rest)); }
       .opening .scenery { transform: scale(1.22); }
+      #gate { background: radial-gradient(ellipse 62% 26% at 50% 46%, #09082496, #0e0b255c 48%, #0707270a 90%); }
+      .gate-label::before, .gate-label::after { width: min(4vw, 32px); }
       .hero { padding: 90px 0 116px; }
       .dashboard { grid-template-columns: minmax(0, 1fr); gap: 36px; }
       .hero-left { justify-self: center; width: fit-content; max-width: 100%; }
@@ -507,6 +562,7 @@
       .identity { gap: 13px; }
       .avatar { width: 60px; padding: 2px; }
       #tagline { font-size: 13px; margin-top: 2px; }
+      #tagline.pixel { font-size: 17px; margin-top: 2px; }
       .socials { gap: 14px; margin-top: 19px; }
       .socials .round { width: 42px; }
       .glass { border-radius: 20px; }
@@ -549,10 +605,13 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition-duration: .001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
       .opening .scenery, .opening #branches, :is(.opening, .charged) .gate-emblem, :is(.opening, .charged) .gate-label::before, :is(.opening, .charged) .gate-label::after { transform: none; scale: 1; }
+      .opening #torii { transform: scale(var(--approach, 1)); }
+      .opening .invitation, .charged .invitation, .opening #moonlight { transform: translateY(var(--rest, 0%)); }
       .highlight:is(:active, :focus-visible), .highlight:focus-visible .tile-art, .highlight:focus-visible .tile-badge, .highlight:hover:not(.pressing) .arrow, .socials .round:hover .i { transform: none; scale: 1; }
       .custom-pointer, .custom-pointer * { cursor: revert !important; }
       .cursor, #snow { display: none; }
       .dashboard, [data-reveal], .tile-content > *, .copy-links > * { opacity: 1 !important; transform: none !important; }
+      #tagline:is(:hover,:active) { transform: none; }
       .track-window.long { white-space: normal; mask-image: none; overflow-wrap: anywhere; }
       .track-window.long .track-title { text-shadow: none; }
     }
@@ -614,6 +673,7 @@
       <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.8C9.3 18.6 2 14.3 2 8.58 2 3.22 8.66 1.05 12 5.95 15.34 1.05 22 3.22 22 8.58c0 5.72-7.3 10.02-10 12.22Z"/></symbol>
       <symbol id="location" viewBox="0 0 24 24"><path d="M20 10c0 5.3-8 12-8 12s-8-6.7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
       <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8A3 3 0 0 0 2.5 5.5v8A1.5 1.5 0 0 0 4 15h1"/></symbol>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
       <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
       <symbol id="next" viewBox="0 0 24 24"><path d="M3.7 5.4c0-1.37 1.27-2.1 2.47-1.4l10.3 6.45c1.13.7 1.13 2.4 0 3.1L6.17 20c-1.2.7-2.47-.03-2.47-1.4Z"/><rect x="17.8" y="3.3" width="3.1" height="17.4" rx="1.55"/></symbol>
@@ -647,10 +707,15 @@
   <div class="scenery" aria-hidden="true">
     <div id="landscape">
       <canvas id="sky"></canvas>
+      <canvas id="moonlight"></canvas>
       <canvas class="clouds"></canvas>
       <canvas class="clouds"></canvas>
       <canvas id="water"></canvas>
       <canvas id="terrain"></canvas>
+      <div id="torii">
+        <canvas id="torii-ink"></canvas>
+        <canvas id="torii-water"></canvas>
+      </div>
     </div>
     <canvas id="branches"></canvas>
     <div id="shade"></div>
@@ -672,6 +737,7 @@
     </span>
   </button>
   <span class="sr-only" id="gate-help">Nhấn giữ chuột, chạm giữ hoặc giữ phím Enter hay Space trong 2 giây để vào và phát nhạc. Thả sớm để hủy. Nhấn Escape để vào trong im lặng.</span>
+  <label id="visit-notice" hidden><input id="visit-consent" type="checkbox">Đồng ý cho chủ trang lưu địa chỉ IP và giờ truy cập trong 7 ngày để bảo vệ trang. Bạn có thể bỏ qua.</label>
   <main id="page" inert>
     <section class="hero" id="home" aria-label="Trang cá nhân">
       <div class="volume-box" data-intro>
@@ -705,7 +771,7 @@
                   <svg class="star"><use href="#spark"/></svg><svg class="star"><use href="#spark"/></svg><svg class="star"><use href="#spark"/></svg>
                 </span>
               </h1>
-              <p id="tagline"></p>
+              <p id="tagline" lang="en"></p>
             </div>
           </div>
           <nav class="socials" data-intro aria-label="Mạng xã hội"></nav>
@@ -774,16 +840,17 @@
   <script>
     const PROFILE_CONFIG = {
       name: 'Phan Lâm Nguyên',
-      tagline: 'building clean things at night.',
+      tagline: 'chill guy',
       location: 'TP. Hồ Chí Minh',
       timezone: 'Asia/Ho_Chi_Minh',
       website: 'https://nguyenparis.id.vn',
-      email: '',
+      email: 'nguyendz290@gmail.com',
+      visitEndpoint: '',
       images: { background: '', avatar: '', logo: '', discordBanner: '' },
       social: {
         discord: 'https://discord.com/users/616194434765291540',
         locket: 'https://locket.cam/nguyendzvcut',
-        github: 'https://github.com/nguyendz290',
+        github: 'https://github.com/nguyendzz/',
         instagram: 'https://www.instagram.com/lwzngyn/',
         facebook: 'https://www.facebook.com/nguyenphwn/'
       },
@@ -912,6 +979,13 @@
       const gatePercent = $('.gate-percent');
       const gateIdle = gateStage.textContent;
       const gateDuration = 2000;
+      const visitConsent = $('#visit-consent');
+      const visitNotice = $('#visit-notice');
+      const canLogVisit = () => location.origin === 'https://nguyenparis.id.vn' &&
+        /^https:\/\/nguyenparis-visits\.[a-z0-9-]+\.workers\.dev\/visit$/.test(config.visitEndpoint) &&
+        !navigator.globalPrivacyControl && navigator.doNotTrack !== '1';
+      visitConsent.checked = false;
+      visitNotice.hidden = !canLogVisit();
       document.body.style.setProperty('--hold-time', gateDuration + 'ms');
       const clock = $('#clock');
       const nameNode = $('#display-name');
@@ -933,7 +1007,10 @@
       function populate() {
         $('#full-name').textContent = config.name;
         nameNode.textContent = config.name;
-        $('#tagline').textContent = config.tagline;
+        const tagline = $('#tagline');
+        tagline.textContent = config.tagline;
+        tagline.classList.toggle('pixel', config.tagline === 'chill guy');
+        tagline.hidden = !config.tagline;
         $('#city').textContent = config.location;
         $('#handle').textContent = config.discord.tag;
         $('.handle').setAttribute('aria-label', 'Sao chép tên Discord ' + config.discord.tag);
@@ -980,19 +1057,28 @@
           picture(view, item.image);
         });
         const website = absoluteURL(config.website);
-        const contacts = [[new URL(website, document.baseURI).hostname, website], ['GitHub', absoluteURL(config.social.github)]];
-        if (config.email) contacts.push([config.email, config.email]);
-        contacts.forEach(([label, value]) => {
-          if (!value) return;
-          const button = el('button', '', label);
+        const contacts = $('.copy-links');
+        function copyButton(label, value, compact = false) {
+          const button = el('button', '', compact ? '' : label);
           button.type = 'button';
           button.setAttribute('aria-label', 'Sao chép ' + label);
           button.dataset.press = '';
           button.dataset.cursor = 'COPY';
           button.append(icon('copy', 'i'));
           button.addEventListener('click', () => copyText(value, label));
-          $('.copy-links').append(button);
-        });
+          return button;
+        }
+        if (website) contacts.append(copyButton(new URL(website, document.baseURI).hostname, website));
+        if (config.social.github) contacts.append(copyButton('GitHub', absoluteURL(config.social.github)));
+        if (config.email) {
+          const box = el('div', 'email');
+          const mail = el('a');
+          mail.href = 'mailto:' + config.email;
+          mail.dataset.cursor = 'MAIL';
+          mail.append(icon('mail', 'i'), config.email);
+          box.append(mail, copyButton('email', config.email, true));
+          contacts.append(box);
+        }
       }
 
       function seededRandom(seed) {
@@ -1080,27 +1166,34 @@
         }
         c.restore();
       }
+      const lunarMaps = new Map();
       function lunarDisc(c, x, y, radius, tint = '#fbfaff') {
         glow(c, x, y, radius * 7.6, radius * 7.6, tint, .14);
         glow(c, x, y, radius * 3.5, radius * 3.5, tint, .36);
         glow(c, x, y, radius * 1.6, radius * 1.6, tint, .52);
         disc(c, x, y, radius, tint);
         const size = Math.round(radius * 3);
-        const map = el('canvas');
-        const m = paper(map, size, size);
-        const image = m.createImageData(size, size);
-        const pixels = image.data;
-        for (let ry = 0; ry < size; ry++) {
-          for (let rx = 0; rx < size; rx++) {
-            const u = rx / size - .5, v = ry / size - .5;
-            const distance = Math.hypot(u, v) * 2;
-            if (distance > 1) continue;
-            const shadow = fractal(18 + u * 7, 11 + v * 7);
-            const crater = Math.pow(clamp((shadow + .33) * 1.3, 0, 1), 1.8);
-            pixels[(ry * size + rx) * 4 + 3] = (crater * 52 + 7 * distance) * clamp(8 - distance * 8, 0, 1);
+        let map = lunarMaps.get(size);
+        if (!map) {
+          map = el('canvas');
+          const m = paper(map, size, size);
+          const image = m.createImageData(size, size);
+          const pixels = image.data;
+          for (let ry = 0; ry < size; ry++) {
+            const v = ry / size - .5;
+            for (let rx = 0; rx < size; rx++) {
+              const u = rx / size - .5;
+              const distance = Math.sqrt(u * u + v * v) * 2;
+              if (distance > 1) continue;
+              const shadow = fractal(18 + u * 7, 11 + v * 7);
+              const crater = Math.pow(clamp((shadow + .33) * 1.3, 0, 1), 1.8);
+              pixels[(ry * size + rx) * 4 + 3] = (crater * 52 + 7 * distance) * clamp(8 - distance * 8, 0, 1);
+            }
           }
+          m.putImageData(image, 0, 0);
+          if (lunarMaps.size >= 8) lunarMaps.delete(lunarMaps.keys().next().value);
+          lunarMaps.set(size, map);
         }
-        m.putImageData(image, 0, 0);
         c.drawImage(map, x - radius, y - radius, radius * 2, radius * 2);
       }
       function clouds(w, h, cx, cy, tone, drift = false) {
@@ -1212,7 +1305,7 @@
           pine(c, x, y + h * .15, h, color, random);
         }
       }
-      function torii(c, x, y, size, ink) {
+      function torii(c, x, y, size, ink, detailed = false) {
         c.save();
         c.translate(x, y);
         c.scale(size / 120, size / 120);
@@ -1225,6 +1318,16 @@
           c.fillRect(31, -89, 11, 4);
           c.fillRect(35, -14, 10, 2);
           shape(c, [32.3, -83, 33.5, -83, 36.9, -12, 36.1, -12], '#a6a2ac50');
+          if (detailed) {
+            shape(c, [32.5, -84, 36.2, -14], '#f2bacc94', .47);
+            shape(c, [40, -85, 43.3, -14], '#7d6e946e', .7);
+            for (const height of [-85, -65, -14, -9]) {
+              const mid = 40 + height * .046;
+              c.fillStyle = '#141020';
+              c.fillRect(mid - 5.5, height, 11, 1.55);
+              shape(c, [mid - 5.5, height, mid + 5.5, height], '#b38a87', .36);
+            }
+          }
           c.restore();
         }
         fillPath(c, 'M-71-101Q-42-95 0-95T71-101L66-94Q45-89 0-89T-66-94Z', ink);
@@ -1245,6 +1348,86 @@
         for (let i = -2; i <= 2; i++) {
           const dx = i * 13, dy = -60 - i * i * .68;
           shape(c, [dx, dy, dx - 1.7, dy + 3, dx, dy + 4, dx - 2.8, dy + 8], ink, 1.5);
+        }
+        if (detailed) {
+          fillPath(c, 'M-71-101Q-42-95 0-95T71-101L70-100Q42-94.2 0-94.2T-70-100Z', '#ead8ecbe');
+          fillPath(c, 'M-62-91Q-44-86 0-86T62-91L60-90Q43-85.5 0-85.5T-60-90Z', '#95516a');
+          shape(c, [-53, -71, 53, -71], '#cc98ad99', .55);
+          shape(c, [-51, -67, 51, -67], '#7c4a666e', .42);
+          c.fillStyle = '#c2957f';
+          c.fillRect(-3.55, -84, 7.1, 11.6);
+          c.fillStyle = '#211427';
+          c.fillRect(-3, -83.4, 6, 10.4);
+          c.translate(0, -78.1);
+          for (let i = 0; i < 5; i++) {
+            fillPath(c, 'M0 0Q-1.4-1.1-.4-2.1L0-1.8 .4-2.1Q1.4-1.1 0 0Z', '#ffd8bd');
+            c.rotate(tau / 5);
+          }
+        }
+        c.restore();
+      }
+      const toriiLayer = $('#torii'), toriiInk = $('#torii-ink');
+      const dustSeed = seededRandom(7228);
+      const lights = Array.from({ length: 64 }, () => ({
+        x: dustSeed(-1, 1) * dustSeed(30, 99), phase: dustSeed(0, tau),
+        speed: dustSeed(.032, .095), size: dustSeed(.27, .85)
+      }));
+      let reflectionContext, departureTime = -1;
+      function placeTorii(w, h, size) {
+        const approach = Math.min(h * .244, w * .38);
+        const close = Math.min(h * .322, w * .565);
+        toriiLayer.style.width = `${size * 224 / 120 / w * 100}%`;
+        toriiLayer.style.height = `${size * 224 / 120 / h * 100}%`;
+        toriiLayer.style.setProperty('--approach', approach / size);
+        toriiLayer.style.setProperty('--near', close / size);
+        const scale = clamp(close * innerWidth / w * devicePixelRatio / 88, 2, 5);
+        const c = paper(toriiInk, 224, 112, scale);
+        torii(c, 112, 112, 120, '#0b0916', true);
+        reflectionContext = paper($('#torii-water'), 224, 224, Math.min(scale, 2));
+        drawReflection(sceneTime);
+      }
+      function drawReflection(t) {
+        const c = reflectionContext;
+        if (!c) return;
+        const fade = entered ? clamp(1 - (t - departureTime) / 1.68, 0, 1) : 1;
+        const charge = entryHold && !reduce.matches ? clamp((performance.now() - entryHold.start) / gateDuration, 0, 1) : 0;
+        c.clearRect(0, 0, 224, 224);
+        c.save();
+        c.translate(112, 112);
+        const scale = toriiInk.height / 112;
+        for (let d = 0; d < 109; d++) {
+          const v = d / 109, k = .5 + v * 2.7;
+          const swell = Math.sin(1.24 * d - t * 2.2) + Math.sin(.4 * d + t * 1.4);
+          const breakUp = noise(d * .51, t * .89);
+          const dx = k * (swell + 3.8 * breakUp), y = d + k * (swell * .8 + 3.9 * breakUp);
+          c.globalAlpha = clamp((.87 + .47 * breakUp) * (1 - v * .87), 0, 1);
+          c.drawImage(toriiInk, 0, (110 - y) * scale, toriiInk.width, 2 * scale, dx - 112, d, 224, 1.38);
+        }
+        c.globalAlpha = 1;
+        for (const side of [-1, 1]) {
+          const x = 40 * side;
+          glow(c, x, 0, 22, 2.3, '#080617', .94);
+          for (let j = 0; j < 4; j++) {
+            const u = (t * .35 + j * .25) % 1;
+            c.beginPath();
+            c.ellipse(x, .48, 5 + u * 35, .43 + u * 6.7, 0, 0, tau);
+            c.strokeStyle = j % 2 ? '#ffd6ed' : '#c6c1ff';
+            c.lineWidth = .32 + u * .3;
+            c.globalAlpha = (.29 + charge * .45) * Math.sin(Math.PI * u);
+            c.stroke();
+          }
+          c.globalAlpha = 1;
+        }
+        if (fade > 0) {
+          for (const light of lights) {
+            const p = (t * light.speed + light.phase) % 1;
+            const y = -p * 81, x = (light.x + 5.4 * Math.sin(t * .88 + light.phase + p * 3)) * (1 - charge * .58);
+            const pulse = Math.sin(p * Math.PI) * (.56 + .42 * Math.cos(t * 2.28 + light.phase));
+            c.globalAlpha = clamp(pulse * fade * (1 + charge), 0, 1);
+            const r = light.size * (1 + charge * .6);
+            glow(c, x, y, r * 6.4, r * 6.4, '#ffb3cc', .88);
+            disc(c, x, y, r, '#fff2d0');
+          }
         }
         c.restore();
       }
@@ -1546,22 +1729,32 @@
         r.translate(0, horizon);
         r.scale(1, -1);
         r.drawImage(skyCanvas, 0, 0, w, h * .62);
+        r.drawImage(moonCanvas, moonBox.x, moonBox.y, moonBox.size, moonBox.size);
         r.drawImage(c.canvas, 0, 0, w, h);
         r.restore();
         r.fillStyle = ramp(r, 0, 0, 0, depth, ['#51456957', '#33335339', '#1518338f']);
         r.fillRect(0, 0, w, depth);
         glow(r, cx, 0, w * .24, depth * .78, '#ffbadb', .18);
-        const base = depth * .39;
-        r.save();
-        r.translate(0, base);
-        r.scale(1, -1);
-        torii(r, cx, 0, gateSize, '#0e0d20');
-        r.restore();
+        placeTorii(w, h, gateSize);
         const postOffset = gateSize * .33 / depth;
-        torii(c, cx, horizon + base, gateSize, '#0c0c18');
-        for (const side of [-1, 1]) glow(c, cx + side * postOffset * depth, horizon + base, gateSize * .24, 2.6, '#0c0b17', .86);
         if (!surface) surface = lakeRenderer();
         surface.load(reflection, postOffset);
+      }
+      const moonCanvas = $('#moonlight');
+      let moonBox;
+      function placeMoon(w, h, cx, cy, radius, scale) {
+        const size = radius * 15.2;
+        const center = size / 2;
+        moonBox = { x: cx - center, y: cy - center, size };
+        const c = paper(moonCanvas, size, size, scale);
+        glow(c, center, center, radius * 5, radius * 4.8, '#ffd3eb', .18);
+        lunarDisc(c, center, center, radius, '#fff9ed');
+        const style = moonCanvas.style;
+        style.width = `${size / w * 100}%`;
+        style.height = `${size / h * 100}%`;
+        style.top = `${cy / h * 100}%`;
+        style.setProperty('--moon-offset', `${(h * .157 - cy) / size * 100}%`);
+        style.setProperty('--rise', `${(h * .215 - cy) / size * 100}%`);
       }
       function nightScene(c, w, h, random, live = false, tile) {
         const compact = live && innerWidth < 760;
@@ -1574,11 +1767,12 @@
         glow(sky, cx, h * .54, w * .37, h * .61, live ? '#ffccc2' : '#d5d6de', live ? .32 : .18);
         starField(sky, w, h * .58, random, Math.floor(w * h / 810), 1.47, '#f5f6ff');
         const radius = compact ? Math.min(h * .032, w * .052) : clamp(h * .044, 26, w * .056);
-        if (live) glow(sky, cx, cy, radius * 5, radius * 4.8, '#ffd3eb', .18);
-        lunarDisc(sky, cx, cy, radius, live ? '#fff9ed' : '#fbfaff');
-        if (live) cloudLayers.forEach((canvas, i) => cloudBank(canvas, w, h, i));
-        else if (tile) tile.mist = clouds(w, h * .46, .502, cy / (h * .46), [196, 199, 222], true);
-        else c.drawImage(clouds(w, h * .62, .502, cy / (h * .62), [183, 184, 197]), 0, 0, w, h * .62);
+        if (live) placeMoon(w, h, cx, cy, radius, c.canvas.width / w);
+        else {
+          lunarDisc(sky, cx, cy, radius);
+          if (tile) tile.mist = clouds(w, h * .46, .502, cy / (h * .46), [196, 199, 222], true);
+          else c.drawImage(clouds(w, h * .62, .502, cy / (h * .62), [183, 184, 197]), 0, 0, w, h * .62);
+        }
         const heights = [.291, .372, .446, .508, .568, .631];
         const palettes = live
           ? [['#393856', '#c38ba3'], ['#2c2c49', '#916c88'], ['#202339', '#614f71'], ['#16192e', '#483b56'], ['#121225', '#30283f'], ['#0b0c1b', '#1a192e']]
@@ -1795,6 +1989,7 @@
       const cloudLayers = $$('.clouds');
       const branches = $('#branches');
       let backgroundImage, sceneDimensions;
+      const nextPaint = task => requestAnimationFrame(() => setTimeout(task, 0));
       function drawScenery() {
         const key = [innerWidth, innerHeight, devicePixelRatio, !!backgroundImage].join(':');
         if (key === sceneDimensions) return;
@@ -1802,19 +1997,23 @@
         const aspect = innerWidth / innerHeight;
         const w = clamp(890 * aspect, 650, 1700), h = Math.round(w / aspect);
         const scale = Math.min(1.95, Math.max(1, innerWidth * 1.07 * devicePixelRatio / w), Math.sqrt(4200000 / (w * h)));
-        const ctx = paper(terrain, w, h, scale);
-        const front = paper(branches, w, h, scale);
         landscape.classList.toggle('custom', Boolean(backgroundImage));
         if (backgroundImage) {
+          const ctx = paper(terrain, w, h, scale);
+          branches.width = 0;
           const ratio = Math.max(w / backgroundImage.width, h / backgroundImage.height);
           const width = backgroundImage.width * ratio, height = backgroundImage.height * ratio;
           ctx.drawImage(backgroundImage, (w - width) / 2, (h - height) / 2, width, height);
           ctx.fillStyle = '#07070a57';
           ctx.fillRect(0, 0, w, h);
         } else {
-          nightScene(ctx, w, h, seededRandom(2271), true);
-          frameBlossoms(front, w, h);
+          nightScene(paper(terrain, w, h, scale), w, h, seededRandom(2271), true);
           driftClouds();
+          nextPaint(() => {
+            if (sceneDimensions !== key) return;
+            frameBlossoms(paper(branches, w, h, scale), w, h);
+            cloudLayers.forEach((canvas, i) => cloudBank(canvas, w, h, i));
+          });
         }
       }
       function driftClouds() {
@@ -2062,6 +2261,16 @@
         glow(c, 0, .59, .74, .85, '#fff8da');
         return sprite;
       }
+      function meteor(c, x, y, length, strength, warm) {
+        const tailX = x + length, tailY = y - length * .48;
+        c.save();
+        c.globalAlpha *= strength;
+        const streak = ramp(c, x, y, tailX, tailY, ['#fffaff', warm ? '#ffb4dfbf' : '#9bdcf6d9', '#ffbbdd00']);
+        shape(c, [x, y - 1.35, tailX, tailY, x, y + 1.35], streak);
+        glow(c, x, y, 19, 19, '#ffc5e3', .8);
+        disc(c, x, y, 1.85, '#fff7fa');
+        c.restore();
+      }
       function festivalLights(c, w, h, scene, t) {
         if (scene === 'meteors') {
           for (let i = 0; i < 7; i++) {
@@ -2069,14 +2278,7 @@
             const length = i === 3 ? 183 : 55 + i * 11;
             const x = w * (.26 + i * .103) + (.5 - u) * h * 1.29;
             const y = h * (u * .62 - .05);
-            const tailX = x + length, tailY = y - length * .48;
-            c.save();
-            c.globalAlpha = Math.sin(u * Math.PI) ** 2;
-            const streak = ramp(c, x, y, tailX, tailY, ['#fffaff', i % 3 ? '#ffb4dfbf' : '#9bdcf6d9', '#ffbbdd00']);
-            shape(c, [x, y - 1.35, tailX, tailY, x, y + 1.35], streak);
-            glow(c, x, y, 19, 19, '#ffc5e3', .8);
-            disc(c, x, y, 1.85, '#fff7fa');
-            c.restore();
+            meteor(c, x, y, length, Math.sin(u * Math.PI) ** 2, i % 3);
           }
           return;
         }
@@ -2309,6 +2511,7 @@
         if (backgroundImage) return;
         driftClouds();
         surface?.draw(sceneTime, currentTone);
+        drawReflection(sceneTime);
       }
       function readLikes() {
         const liked = storage.read('liked', '0') === '1';
@@ -2319,6 +2522,14 @@
         const count = Math.max(0, parseInt(storage.read('views', '0'), 10) || 0) + 1;
         $('#views').textContent = count.toLocaleString('vi-VN');
         storage.write('views', count);
+        const consent = !visitNotice.hidden && visitConsent.checked && canLogVisit();
+        visitNotice.hidden = true;
+        if (consent) {
+          fetch(config.visitEndpoint, {
+            method: 'POST', headers: { 'X-Visit-Consent': '1' }, credentials: 'omit',
+            referrerPolicy: 'no-referrer', redirect: 'error', keepalive: true
+          }).catch(() => {});
+        }
       }
       window.addEventListener('storage', event => {
         if (event.key === 'nguyenparis.liked') readLikes();
@@ -2328,7 +2539,7 @@
       const tapeCache = new Map();
       const trackTempo = index => clamp(Number(config.tracks[index].bpm) || 80, 52, 140);
       const releaseThread = () => new Promise(resolve => setTimeout(resolve, 0));
-      async function makeTape(index) {
+      async function renderSamples(index, tempo, rate, left, right, yieldToPage) {
         const scores = [
           [[41, 52, 57, 60, 67], [45, 52, 55, 60, 64], [40, 50, 55, 59, 62], [43, 50, 53, 59, 64], [38, 53, 57, 60, 64], [41, 52, 55, 60, 69], [48, 55, 59, 62, 64], [43, 53, 57, 60, 64]],
           [[39, 50, 55, 58, 65], [46, 53, 57, 62, 65], [41, 51, 55, 60, 65], [43, 53, 58, 62, 69], [36, 51, 55, 58, 62], [39, 53, 55, 58, 62], [46, 53, 57, 60, 65], [41, 51, 58, 60, 67]],
@@ -2336,15 +2547,12 @@
         ];
         const voice = index % scores.length;
         const random = seededRandom(570 + voice);
-        const rate = 24000, beat = 60 / trackTempo(index);
-        const length = Math.round(64 * beat * rate);
-        const buffer = new AudioBuffer({ numberOfChannels: 2, length, sampleRate: rate });
-        const left = buffer.getChannelData(0), right = buffer.getChannelData(1);
+        const beat = 60 / tempo, length = left.length;
         const bank = new Map();
         let sliceStart = performance.now();
         async function cooperate() {
-          if (performance.now() - sliceStart < 5) return;
-          await releaseThread();
+          if (!yieldToPage || performance.now() - sliceStart < 5) return;
+          await yieldToPage();
           sliceStart = performance.now();
         }
         function instrument(note, kind) {
@@ -2381,7 +2589,7 @@
           bank.set(key, sample);
           return sample;
         }
-        for (const chord of scores[voice]) {
+        if (yieldToPage) for (const chord of scores[voice]) {
           instrument(chord[0], 'bass');
           await cooperate();
           for (const note of chord.slice(1)) {
@@ -2446,6 +2654,38 @@
           right[i] = b * windowGain;
           if (i % 32768 === 32767) await cooperate();
         }
+      }
+      async function mixTrack({ data }) {
+        const { index, tempo, rate, length } = data;
+        const left = new Float32Array(length), right = new Float32Array(length);
+        await renderSamples(index, tempo, rate, left, right);
+        self.postMessage([left, right], [left.buffer, right.buffer]);
+      }
+      async function makeTape(index) {
+        const rate = 24000, tempo = trackTempo(index), length = Math.round(64 * 60 / tempo * rate);
+        const buffer = new AudioBuffer({ numberOfChannels: 2, length, sampleRate: rate });
+        if (standardPage && window.Worker && buffer.copyToChannel) {
+          const code = ['const tau = Math.PI * 2;', seededRandom, renderSamples, mixTrack, 'self.onmessage = mixTrack;'].join('\n');
+          const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+          let worker, timeout;
+          try {
+            worker = new Worker(url);
+            const channels = await new Promise((resolve, reject) => {
+              worker.onmessage = e => resolve(e.data);
+              worker.onmessageerror = reject;
+              worker.onerror = e => { e.preventDefault(); reject(e); };
+              timeout = setTimeout(reject, 6000);
+              worker.postMessage({ index, tempo, rate, length });
+            });
+            channels.forEach((channel, i) => buffer.copyToChannel(channel, i));
+            return buffer;
+          } catch {} finally {
+            clearTimeout(timeout);
+            worker?.terminate();
+            URL.revokeObjectURL(url);
+          }
+        }
+        await renderSamples(index, tempo, rate, buffer.getChannelData(0), buffer.getChannelData(1), releaseThread);
         return buffer;
       }
       function tapeFor(index) {
@@ -2513,10 +2753,13 @@
         mute.setAttribute('aria-label', level ? 'Tắt tiếng' : 'Bật tiếng');
         mute.setAttribute('aria-pressed', String(!level));
       }
+      function audioContext() {
+        if (!engine.context) engine.context = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+        return engine.context;
+      }
       function audioGraph() {
-        if (engine.context) return;
-        const context = new (window.AudioContext || window.webkitAudioContext)();
-        engine.context = context;
+        if (engine.output) return;
+        const context = audioContext();
         const output = context.createGain();
         const analyser = context.createAnalyser();
         analyser.fftSize = 2048;
@@ -2700,7 +2943,9 @@
         const cover = el('canvas');
         cover.id = 'artwork';
         $('.cover').replaceChildren(cover);
-        illustration(cover, track.scene, 320, 320, 1);
+        const paintCover = () => { if (cover.isConnected) illustration(cover, track.scene, 320, 320, 1); };
+        if (entered) paintCover();
+        else nextPaint(paintCover);
         if (track.cover) {
           const img = new Image();
           img.alt = '';
@@ -3100,6 +3345,44 @@
       let snowContext;
       let flakes = [];
       const snowSprites = [];
+      function entranceParticles(c, w, h) {
+        const t = sceneTime, elapsed = t - departureTime;
+        if (entered && elapsed > 2.1) return;
+        c.save();
+        if (!entered || elapsed < .8) {
+          c.globalAlpha = entered ? 1 - elapsed / .8 : .88;
+          const distance = Math.min(w * .37, h * .64);
+          const phase = (t + .35) % 8.8;
+          if (phase < 1.85) {
+            const u = phase / 1.85;
+            meteor(c, w * .85 - distance * u, h * .016 + distance * u * .48, distance * .39, .77 * Math.sin(Math.PI * u) ** 2, true);
+          }
+          twinkle(c, w, h * .82, t);
+          c.globalAlpha *= .57;
+          petalBreeze(c, w, h, t * .52, w < 650 ? 11 : 24);
+        }
+        if (entered && gate.classList.contains('charged')) {
+          const span = Math.min(w * .55, h * .98);
+          for (let i = 0; i < lights.length; i++) {
+            const light = lights[i];
+            const k = clamp((elapsed - .18 - light.speed * 2) / (1.21 + .56 * light.size), 0, 1);
+            if (!k || k === 1) continue;
+            const a = light.phase, travel = (1 - (1 - k) ** 2) * (.44 + .82 * light.size);
+            const x = w * .502 + Math.cos(a) * span * travel;
+            const y = h * .727 - (.24 + .54 * Math.sin(a)) * h * travel + (k * k - k) * h * .5;
+            c.globalAlpha = Math.sin(k * Math.PI) * .89;
+            c.save();
+            c.translate(x, y);
+            c.rotate(a + k * 5);
+            const size = light.size * (1.25 + 1.6 * k);
+            c.scale(size, size * (.25 + .75 * Math.abs(Math.cos(a + k * 9))));
+            c.fillStyle = i % 3 ? '#ffcade' : '#fff0dc';
+            c.fill(driftingPetal);
+            c.restore();
+          }
+        }
+        c.restore();
+      }
       function setSnow() {
         const w = innerWidth, h = innerHeight;
         snowContext = paper(snowCanvas, w, h, Math.min(devicePixelRatio, 1.5));
@@ -3133,6 +3416,8 @@
         const c = snowContext;
         const w = innerWidth, h = innerHeight, t = time * .001;
         c.clearRect(0, 0, w, h);
+        if (!backgroundImage) entranceParticles(c, w, h);
+        const damping = Math.exp(-dt * .0045);
         for (const f of flakes) {
           const wind = Math.sin(t * .58 + f.phase + f.y * .004);
           const drift = f.layer * 8 + 5;
@@ -3144,8 +3429,8 @@
             f.vx += field * (pointer.vx * 36 + dx * .16) * dt * .016;
             f.vy += field * pointer.vy * 21 * dt * .016;
           }
-          f.vx *= Math.exp(-dt * .0045);
-          f.vy *= Math.exp(-dt * .0045);
+          f.vx *= damping;
+          f.vy *= damping;
           f.x += (wind * 6.8 + f.wind + f.vx) * dt * .001;
           f.y += (f.speed + f.vy) * dt * .001;
           if (f.y > h + 27) f.y = -24;
@@ -3345,7 +3630,7 @@
         entryHold = input;
         input.start = performance.now();
         document.body.classList.add('opening');
-        if (!input.touch && (!navigator.userActivation?.isActive || window.webkitAudioContext)) unlockSound();
+        if (!input.touch && (engine.context || !navigator.userActivation?.isActive || window.webkitAudioContext)) unlockSound();
         entryTimer = setTimeout(finishOpening, gateDuration);
         fillMeter();
       }
@@ -3388,12 +3673,13 @@
       function enter(withSound, keyboard = false) {
         if (entered) return;
         entered = true;
+        departureTime = sceneTime;
         cycleAt = sceneTime + .85;
         if (withSound) {
           const token = engine.token;
-          requestAnimationFrame(() => setTimeout(() => {
+          nextPaint(() => {
             if (token === engine.token && !document.hidden) startMusic();
-          }, 0));
+          });
         }
         setTimeout(prepareTapes, reduce.matches ? 0 : 1450);
         window.scrollTo(0, 0);
@@ -3401,7 +3687,7 @@
         gate.inert = true;
         page.inert = false;
         root.classList.remove('locked');
-        document.body.classList.add('entered');
+        document.body.classList.add('entered', 'departing');
         const charged = gate.classList.contains('charged');
         if (!reduce.matches) {
           $$('[data-intro]').forEach((node, i) => {
@@ -3409,10 +3695,11 @@
             node.animate([
               { opacity: 0, translate: side ? `${side * 3.7}vw 0` : '0 18px', scale: .966 },
               { opacity: 1, translate: '0 0', scale: 1 }
-            ], { duration: 1020, delay: (charged ? 465 : 110) + i * 48, easing: 'cubic-bezier(.22,.85,.22,1)', fill: 'backwards' });
+            ], { duration: 1040, delay: (charged ? 620 : 140) + i * 46, easing: 'cubic-bezier(.22,.85,.22,1)', fill: 'backwards' });
           });
-        }
+        } else drawReflection(sceneTime + 2);
         setTimeout(() => { gate.hidden = true; }, reduce.matches ? 0 : charged ? 1360 : 980);
+        setTimeout(() => document.body.classList.remove('departing'), reduce.matches ? 0 : 2200);
         if (keyboard) mute.focus({ preventScroll: true });
         if (pointer.visible) {
           pointer.lastTarget = document.elementFromPoint(pointer.x, pointer.y);
@@ -3435,6 +3722,7 @@
         if (manualDialog.open) return;
         if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented || event.repeat) return;
         if (!entered) {
+          if (event.target === visitConsent && event.key === ' ') return;
           if (event.key === 'Escape') {
             event.preventDefault();
             cancelOpening();
@@ -3527,9 +3815,21 @@
       interactiveSurfaces();
       updateLevel();
       chooseTrack(0);
-      illustration($('#banner'), 'banner', 460, 177, 2);
       rendering();
-      prepareTapes();
+      nextPaint(() => {
+        const banner = $('#banner');
+        if (banner) illustration(banner, 'banner', 460, 177, 2);
+        prepareTapes();
+      });
+      function warmAudio() {
+        if (engine.context || document.hidden || entryHold || entered || !window.AudioContext) return;
+        try {
+          const context = audioContext();
+          if (context.state === 'running') context.suspend().catch(() => {});
+        } catch {}
+      }
+      if ('requestIdleCallback' in window) requestIdleCallback(warmAudio, { timeout: 1450 });
+      else setTimeout(warmAudio, 1150);
       if ('ResizeObserver' in window) new ResizeObserver(marquee).observe($('.track-window'));
       document.fonts?.ready.then(marquee);
       async function prepareExtras() {
