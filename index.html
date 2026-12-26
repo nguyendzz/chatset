@@ -1,361 +1,2593 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="light">
+<html lang="vi" class="locked">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#f8fafd">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' blob: data:; connect-src 'self' https://aigene.nguyendz290.workers.dev">
-<title>NguyenParis</title>
-<link rel="stylesheet" href="static/nguyenparis.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07070a">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Phan Lâm Nguyên · TP. Hồ Chí Minh · nguyenparis.id.vn">
+  <title>Phan Lâm Nguyên</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23151219'/%3E%3Cpath fill='%23ffafc7' d='M16 27C12 23 3 18 3 11 3 4 12 2 16 9 20 2 29 4 29 11 29 18 20 23 16 27Z'/%3E%3C/svg%3E">
+  <style>
+    @property --accent { syntax: '<color>'; inherits: true; initial-value: #ffafc7; }
+    @property --bright { syntax: '<color>'; inherits: true; initial-value: #ff8eb8; }
+    :root {
+      --ink: #07070a;
+      --paper: #f7f6f8;
+      --accent: #ffafc7;
+      --bright: #ff8eb8;
+      --glass: rgba(12, 12, 18, .42);
+      --edge: rgba(255, 255, 255, .14);
+      --secondary: #c3c0c8;
+      --spring: cubic-bezier(.2, 1.55, .34, 1);
+      --ease: cubic-bezier(.2, .76, .18, 1);
+      --gutter: clamp(26px, 3.2vw, 64px);
+      --wrap: min(78vw, 1110px);
+      --card-pad: 23px;
+      --gap: 18px;
+      transition: --accent .72s ease, --bright .72s ease;
+      background: var(--ink);
+      font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+      color: var(--paper);
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      scrollbar-width: none;
+    }
+    ::-webkit-scrollbar { width: 0; height: 0; }
+    ::selection { background: #ffafc7; color: #120e14; -webkit-text-fill-color: #120e14; -webkit-text-stroke: 0; text-shadow: none; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body, h1, h2, h3, p, figure { margin: 0; }
+    html, body { width: 100%; min-height: 100%; }
+    html.locked, html.locked body, html.lenis-stopped { overflow: hidden; overscroll-behavior: none; }
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    body { background: var(--ink); overflow-x: clip; }
+    button, input, a { font: inherit; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    button, input { border: 0; padding: 0; background: none; margin: 0; }
+    button, a, [role=button], input[type=range] { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 8px; }
+    :disabled { opacity: .48; cursor: default; }
+    [hidden] { display: none !important; }
+    svg, img, canvas { display: block; flex-shrink: 0; }
+    .symbols, .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; user-select: none; }
+    .i { width: 1.25em; height: 1.25em; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; fill: none; vertical-align: middle; pointer-events: none; }
+    .solid { fill: currentColor; stroke: none; }
+    .center { display: grid; place-items: center; }
+    .scenery, .scenery::after, .scenery canvas, #snow, #gestures, #gate { position: fixed; inset: 0; width: 100%; height: 100%; }
+    .scenery, #snow, #gestures, .cursor { pointer-events: none; user-select: none; }
+    .scenery { overflow: hidden; background: radial-gradient(ellipse at 52% 34%, #35353b, #111116 46%, #07070a); }
+    .scenery canvas { position: absolute; width: 104%; height: 104%; inset: -2%; transform-origin: 50% 40%; }
+    .scenery::after {
+      content: ''; position: absolute;
+      background: linear-gradient(180deg, #05050b0a 18%, #08080e2b 53%, #07070b17 72%, #07070aa6 100%), radial-gradient(ellipse 72% 74% at 50% 43%, transparent 40%, #05050a5e 100%);
+    }
+    #shade { position: absolute; inset: 0; background: #07070b; opacity: 0; }
+    #gate {
+      z-index: 20; display: grid; place-items: center; overflow: hidden; isolation: isolate;
+      background: radial-gradient(ellipse at center, rgba(8, 7, 13, .5), rgba(3, 3, 8, .28) 64%, #04040868);
+      -webkit-backdrop-filter: blur(1.35px); backdrop-filter: blur(1.35px);
+      transition: opacity .86s var(--ease), transform 1s var(--ease);
+    }
+    #gate:focus-visible { outline-offset: -8px; }
+    .invitation { display: flex; flex-direction: column; align-items: center; gap: 24px; margin-bottom: 2.5vh; transition: transform .75s var(--ease), opacity .65s var(--ease); }
+    .gate-emblem { position: relative; display: grid; place-items: center; width: 72px; height: 68px; color: var(--accent); filter: drop-shadow(0 0 14px #ffabc970); animation: float 5s ease-in-out infinite; }
+    .gate-emblem .blossom { width: 59px; height: 59px; transform: rotate(-12deg); }
+    .gate-emblem .star { position: absolute; top: -5%; right: -10%; width: 14px; animation: shine 2.35s infinite; }
+    .gate-emblem .star:last-child { width: 8px; left: -5%; top: 81%; animation-delay: -1s; }
+    .gate-label { display: flex; align-items: center; gap: 20px; padding-left: .2em; font-size: clamp(15px, 1.34vw, 19px); font-weight: 400; letter-spacing: .19em; color: #fff8fc; text-shadow: 0 1px 15px #ffdfeb5c; animation: breathe 3.6s ease-in-out infinite; }
+    .gate-label::before, .gate-label::after { content: ''; width: clamp(35px, 5vw, 74px); height: 1px; background: linear-gradient(90deg, transparent, #ffcadaad); }
+    .gate-label::after { transform: rotate(180deg); }
+    body.entered #gate { opacity: 0; transform: scale(1.065); pointer-events: none; }
+    body.entered .invitation { opacity: 0; transform: translateY(-12px) scale(1.14); }
+    #page { position: relative; isolation: isolate; }
+    #page[inert] { visibility: hidden; }
+    .hero { display: grid; align-items: center; position: relative; min-height: 100vh; min-height: 100svh; padding: 96px 0 102px; }
+    .dashboard, .more, .contact { width: var(--wrap); margin-inline: auto; }
+    .dashboard { display: grid; grid-template-columns: minmax(0, 1fr) clamp(390px, 33vw, 458px); align-items: center; gap: clamp(40px, 7.2vw, 112px); }
+    .hero-left { min-width: 0; justify-self: start; position: relative; }
+    .date-line { display: flex; align-items: center; gap: .52em; margin-left: .17em; font: italic 500 clamp(20px, 1.65vw, 25px)/1.35 Lora, Georgia, serif; color: #faf7fb; text-shadow: 0 2px 9px #08080b, 0 2px 23px #08080b; }
+    .date-line .i { width: 1em; height: 1em; color: var(--accent); filter: drop-shadow(0 0 7px #ffbdd859); stroke-width: 1.65; }
+    .clock {
+      display: block; position: relative; isolation: isolate; width: max-content;
+      margin: .023em 0 .212em -.035em; font-family: Nunito, ui-rounded, 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+      font-size: clamp(4.8rem, 11vw, 9.5rem); font-weight: 1000; font-variant-numeric: tabular-nums; line-height: 1;
+      white-space: nowrap; letter-spacing: -.003em; padding-right: .01em; color: var(--accent);
+      -webkit-text-stroke: .004em; text-shadow: 0 0 11px color-mix(in srgb, var(--accent) 22%, transparent);
+      -webkit-user-select: text; user-select: text; -webkit-touch-callout: none; touch-action: pan-y;
+      transition: scale .55s var(--spring), text-shadow .4s;
+    }
+    .clock::before { position: absolute; content: attr(data-time); z-index: -1; top: 0; left: 0; color: var(--bright); opacity: .37; filter: blur(.155em); transform: translateZ(0); pointer-events: none; user-select: none; }
+    .clock time { display: block; clip-path: inset(0 -3%); -webkit-user-select: text; user-select: text; }
+    .clock .numerals { display: none; }
+    .clock.drawn { width: 2.72em; }
+    .clock.drawn time { color: transparent; text-shadow: none; font-family: 'Segoe UI', Arial, sans-serif; font-size: .95em; line-height: 1.0526; letter-spacing: .018em; }
+    .clock.drawn .numerals { display: block; position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+    .clock.drawn::before { opacity: .32; }
+    .clock.holding { scale: .966; transition-timing-function: ease-out; transition-duration: .7s; text-shadow: 0 0 26px var(--accent); }
+    .identity { display: flex; gap: clamp(15px, 1.4vw, 22px); align-items: center; }
+    .avatar { position: relative; width: clamp(72px, 6.2vw, 88px); aspect-ratio: 1; border-radius: 50%; flex: 0 0 auto; padding: 3px; background: #170f18aa; border: 1.5px solid var(--accent); box-shadow: 0 0 20px color-mix(in srgb, var(--bright) 28%, transparent), inset 0 0 5px #fff5; }
+    .avatar > svg, .avatar > img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+    .who { min-width: 0; }
+    h1 { position: relative; isolation: isolate; font-size: clamp(26px, 2.45vw, 36px); font-weight: 800; line-height: 1.35; letter-spacing: -.034em; color: white; white-space: nowrap; text-shadow: 0 0 5px #ffb5ce66, 0 0 21px #ffabcd62, 0 2px 14px #09080f; }
+    #full-name { opacity: 0; display: inline-block; pointer-events: none; user-select: none; }
+    #display-name { position: absolute; inset: 0 auto auto 0; }
+    #display-name::after { content: ''; position: absolute; top: .2em; bottom: .14em; width: 2px; margin-left: .12em; background: var(--accent); border-radius: 6px; opacity: 0; }
+    #display-name.typing::after { animation: caret .6s steps(1) infinite; }
+    .sparks { position: absolute; inset: -8% -8% -10% -4%; z-index: -1; pointer-events: none; }
+    .star { display: block; color: var(--accent); width: 1em; aspect-ratio: 1; fill: currentColor; filter: drop-shadow(0 0 5px currentColor); }
+    .sparks .star { position: absolute; animation: shine 3.7s ease-in-out infinite; }
+    .sparks .star:nth-child(1) { width: .36em; top: 1%; left: 3%; animation-delay: -1s; }
+    .sparks .star:nth-child(2) { width: .19em; top: -3%; left: 44%; color: white; animation-delay: -2.1s; }
+    .sparks .star:nth-child(3) { width: .52em; right: 2%; top: 1%; animation-delay: -1.6s; }
+    .sparks .star:nth-child(4) { width: .24em; right: 0; top: 53%; color: white; animation-delay: -2.8s; }
+    .sparks .star:nth-child(5) { width: .26em; left: 68%; top: 88%; animation-delay: -.6s; }
+    .sparks .star:nth-child(6) { width: .16em; left: 20%; top: 82%; color: white; animation-delay: -3.3s; }
+    #tagline { margin-top: .3em; color: #ece8f1; font-size: clamp(14px, 1.09vw, 16px); letter-spacing: .004em; line-height: 1.55; text-shadow: 0 1px 6px #080809, 0 1px 12px #08080b; }
+    .socials { display: flex; align-items: center; gap: clamp(12px, 1.14vw, 17px); margin-top: clamp(25px, 2.3vw, 35px); }
+    .round { display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .2); width: clamp(45px, 3.65vw, 54px); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(145deg, #ffffff13, #ffffff04), #100f16a8; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 1px 1px #fff1, 0 4px 14px #05050635; }
+    .round .i { width: 47%; height: 47%; }
+    .magnetic { transform: translate3d(var(--pull-x, 0), var(--pull-y, 0), 0); transition: transform .65s var(--spring), translate .45s var(--spring), scale .4s var(--spring), background-color .3s, color .3s, box-shadow .36s, border-color .3s; }
+    .magnetic.tracking { transition-duration: .16s, .4s, .35s, .25s, .25s, .3s, .3s; transition-timing-function: ease-out; }
+    .magnetic:active, [data-press]:active { scale: .93; }
+    [data-press] { transition: scale .4s var(--spring), color .25s, background-color .25s; }
+    .deck { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); min-width: 0; }
+    .glass {
+      --mx: 50%; --my: 30%; --rx: 0deg; --ry: 0deg;
+      position: relative; display: flex; isolation: isolate; align-items: center; padding: var(--card-pad);
+      border: 1px solid var(--edge); border-radius: 23px; background: linear-gradient(122deg, rgba(255, 255, 255, .064), rgba(255, 255, 255, .012) 77%), var(--glass);
+      -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .055);
+      transform: perspective(1050px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+      transition: transform .64s var(--spring), box-shadow .4s, border-color .4s, scale .38s var(--spring);
+    }
+    .glass::before, .glass::after { content: ''; position: absolute; pointer-events: none; opacity: 0; transition: opacity .48s; border-radius: inherit; }
+    .glass::before { inset: 0; background: radial-gradient(230px circle at var(--mx) var(--my), #ffffff11, transparent); }
+    .glass::after { inset: -1px; padding: 1px; background: radial-gradient(210px circle at var(--mx) var(--my), #ffffffb0, transparent); -webkit-mask: linear-gradient(black, black) content-box, linear-gradient(black, black); -webkit-mask-composite: xor; mask-composite: exclude; }
+    .glass.tracking { transition: transform .17s ease-out, box-shadow .35s, border-color .4s, scale .38s var(--spring); box-shadow: 0 22px 52px #0005, 0 0 27px #ffaacc08, inset 0 1px 0 #fff1; }
+    .glass.tracking::before, .glass.tracking::after { opacity: 1; }
+    .player { gap: clamp(17px, 1.48vw, 23px); }
+    .cover { flex: none; position: relative; width: 32%; aspect-ratio: 1; border-radius: 15px; overflow: hidden; box-shadow: 0 6px 22px #08051073; background: #1f1922; }
+    .cover canvas, .cover img { width: 100%; height: 100%; object-fit: cover; }
+    .cover::after, .site-mark::after { position: absolute; content: ''; border-radius: inherit; inset: 0; box-shadow: inset 0 0 0 1px #ffffff24; pointer-events: none; }
+    .track { flex: 1; min-width: 0; }
+    .songline { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+    .track-window { white-space: nowrap; overflow: hidden; line-height: 1.36; }
+    .track-title { display: inline-block; font-size: clamp(16px, 1.29vw, 19px); letter-spacing: -.026em; font-weight: 700; }
+    .track-window.long { mask-image: linear-gradient(to right, black 90%, transparent); }
+    .track-window.long .track-title { animation: marquee var(--period) linear infinite; text-shadow: var(--distance) 0 currentColor; }
+    .genre, .site-detail, .status { color: var(--secondary); font-size: clamp(13px, .99vw, 14px); line-height: 1.55; font-weight: 400; }
+    .genre { margin: 2px 0 5px; }
+    .meter { display: flex; align-items: center; gap: 2px; color: var(--accent); height: 24px; flex: none; }
+    .meter i { height: 22px; width: 2.6px; border-radius: 6px; background: currentColor; transform: scaleY(.18); transition: transform .09s linear; box-shadow: 0 0 6px #ffafc739; }
+    .slider { --fill: 0%; --bar: rgba(255, 255, 255, .21); --thumb: 10px; display: block; width: 100%; height: 21px; appearance: none; -webkit-appearance: none; background: none; color: var(--accent); accent-color: var(--accent); touch-action: pan-y; }
+    .slider::-webkit-slider-runnable-track { height: 4px; border-radius: 8px; background: linear-gradient(to right, currentColor var(--fill), var(--bar) var(--fill)); }
+    .slider::-moz-range-track { height: 4px; border-radius: 8px; background: linear-gradient(to right, currentColor var(--fill), var(--bar) var(--fill)); }
+    .slider::-webkit-slider-thumb { -webkit-appearance: none; width: var(--thumb); height: var(--thumb); margin-top: calc(2px - var(--thumb) / 2); border-radius: 50%; background: var(--accent); box-shadow: 0 0 9px #ffb7c976; transition: scale .2s var(--spring); }
+    .slider::-moz-range-thumb { width: var(--thumb); height: var(--thumb); border: 0; border-radius: 50%; background: var(--accent); }
+    .slider:active::-webkit-slider-thumb, .slider:hover::-webkit-slider-thumb { scale: 1.33; }
+    .timing { display: flex; justify-content: space-between; color: #c8c5ce; font-size: 11px; font-variant-numeric: tabular-nums; }
+    .transport { display: flex; align-items: center; justify-content: center; gap: clamp(11px, 1.1vw, 18px); margin-top: -3px; }
+    .transport button { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; }
+    .transport .i { width: 20px; height: 20px; }
+    #previous .i { transform: rotate(180deg); }
+    #play { width: 43px; height: 43px; background: var(--accent); color: #21151e; box-shadow: 0 2px 14px color-mix(in srgb, var(--bright) 21%, transparent), inset 0 1px 2px #fffa; }
+    #play .i { width: 23px; height: 23px; }
+    .featured { gap: 17px; padding-block: 19px; }
+    .featured:active, .highlight:active { scale: .974; }
+    .site-mark { position: relative; flex: none; width: 55px; aspect-ratio: 1; border-radius: 15px; background: radial-gradient(ellipse at 35% 20%, #50313f, #211720 82%); color: var(--accent); box-shadow: 0 4px 18px #07060a37; }
+    .site-mark svg { width: 62%; height: 62%; transform: rotate(-12deg); filter: drop-shadow(0 0 7px #ff93ba52); }
+    .site-mark img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+    .site-info { min-width: 0; overflow-wrap: anywhere; }
+    .site-name, .handle { font-weight: 700; font-size: clamp(17px, 1.34vw, 20px); line-height: 1.45; letter-spacing: -.03em; }
+    .site-detail { display: block; margin-top: 1px; }
+    .arrow { margin-left: auto; width: 23px; height: 23px; stroke-width: 1.9; transition: transform .5s var(--spring), color .35s; }
+    .presence { display: block; overflow: hidden; background-color: rgba(14, 12, 18, .6); }
+    .banner { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; mask-image: linear-gradient(90deg, transparent 8%, #0001 26%, #0009 54%, black 77%); }
+    .banner canvas, .banner img { width: 100%; height: 100%; object-fit: cover; }
+    .discord-row { display: flex; align-items: center; gap: 15px; }
+    .discord-row > div:last-child { min-width: 0; max-width: 55%; }
+    #bio { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .discord-row .avatar { width: 58px; padding: 0; border: 1px solid #ffffff50; box-shadow: 0 2px 14px #0c080e50; }
+    .dot-status { width: 16px; height: 16px; position: absolute; bottom: 1px; right: 0; border-radius: 100%; border: 3px solid #1b1a21; background: #a3a4ae; transition: background-color .35s; }
+    .dot-status[data-state="online"] { background: #69e6a4; }
+    .dot-status[data-state="idle"] { background: #ffd482; }
+    .dot-status[data-state="dnd"] { background: #ff748a; }
+    .handle { display: flex; align-items: center; gap: 7px; text-shadow: 0 2px 7px #120f19; }
+    .badge { display: inline-flex; gap: 4px; color: var(--accent); }
+    .badge .i { width: 18px; height: 18px; filter: drop-shadow(0 0 5px #ffb6cd57); }
+    .status { display: flex; gap: 6px; align-items: center; margin-top: 2px; text-shadow: 0 1px 6px #120f19; }
+    .status .i { width: 15px; height: 15px; color: var(--accent); }
+    .profile-link { display: inline-flex; border: 1px solid #ffffff2b; background: #ffffff14; padding: 0 18px; height: 39px; gap: 9px; align-items: center; border-radius: 99px; margin-top: 18px; color: #fff; font-size: 13px; font-weight: 600; letter-spacing: -.015em; }
+    .profile-link .i { width: 19px; height: 19px; }
+    .volume-box { position: absolute; z-index: 6; top: max(28px, env(safe-area-inset-top)); left: max(var(--gutter), env(safe-area-inset-left)); display: flex; align-items: center; }
+    #mute { width: 47px; }
+    .volume-rail { width: 0; opacity: 0; overflow: hidden; transition: width .5s var(--ease), opacity .3s; }
+    .volume-inset { display: flex; align-items: center; width: 128px; border-radius: 40px; margin-left: 10px; padding: 7px 16px; border: 1px solid var(--edge); background: #18151dad; -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); }
+    .volume-box:focus-within .volume-rail, .volume-box.open .volume-rail { opacity: 1; width: 140px; }
+    .meta { position: absolute; left: var(--gutter); bottom: max(27px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 19px; color: #e5e2e9; text-shadow: 0 1px 8px #09080f; font-size: 13px; }
+    .meta > * { display: inline-flex; align-items: center; gap: 8px; height: 40px; }
+    .meta .i { width: 18px; height: 18px; }
+    #like[aria-pressed=true] .i { fill: #ffafc7; color: #ffafc7; filter: drop-shadow(0 0 5px #ffafc764); }
+    .place::before { content: ''; height: 15px; margin-right: 10px; width: 1px; background: #fff4; }
+    .place .i { width: 17px; }
+    .cue { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; position: absolute; left: 50%; bottom: 24px; translate: -50% 0; padding: 8px; color: #e0dce7; }
+    .cue span { font-size: 10px; letter-spacing: .28em; text-transform: uppercase; margin-right: -.28em; }
+    .cue .i { width: 23px; height: 19px; animation: nudge 2.7s ease-in-out infinite; }
+    .more { padding: clamp(82px, 14vh, 165px) 0 clamp(66px, 12vh, 140px); }
+    .section-title { display: flex; align-items: center; gap: .38em; font-weight: 700; font-size: clamp(34px, 4.2vw, 65px); letter-spacing: -.06em; line-height: 1.3; }
+    .section-title .star { width: .5em; }
+    .highlights { display: grid; grid-template-columns: 1.15fr 1fr; gap: 19px; margin-top: 34px; }
+    .highlight { min-height: 170px; overflow: hidden; align-items: flex-end; padding: 27px; gap: 18px; border-radius: 22px; background: #100e14a1; }
+    .highlight:first-child { grid-row: span 2; }
+    .highlight:nth-child(4) { grid-column: span 2; }
+    .tile-art { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: transform .75s var(--ease); mask-image: linear-gradient(35deg, #0002, black 100%); }
+    .highlight:first-child .tile-art { mask-image: linear-gradient(0deg, #0001, #000d 65%); }
+    .highlight:nth-child(3) .tile-art { object-position: 80% center; }
+    .tile-content { display: flex; align-items: center; gap: 15px; text-shadow: 0 2px 14px #050508; }
+    .tile-content .i { font-size: 28px; }
+    .tile-content strong { display: block; font-size: 21px; font-weight: 600; letter-spacing: -.035em; }
+    .tile-content small { display: block; margin-top: 3px; font-size: 14px; color: #ebe4ec; overflow-wrap: anywhere; }
+    .highlight .arrow { align-self: flex-start; }
+    .contact { display: flex; align-items: center; gap: 34px; border-top: 1px solid var(--edge); padding: 54px 0 74px; }
+    .contact h2 { margin-right: auto; font: italic 500 clamp(28px, 3.3vw, 52px)/1.4 Lora, Georgia, serif; color: var(--accent); letter-spacing: -.04em; }
+    .copy-links { display: flex; gap: 32px; flex-wrap: wrap; align-items: center; }
+    .copy-links button { display: flex; gap: 9px; align-items: center; font-size: 15px; padding-block: 10px; }
+    .copy-links .i { width: 16px; opacity: .7; }
+    .back-top { width: 44px; flex: none; }
+    .back-top .i { transform: rotate(180deg); }
+    #toast { position: fixed; z-index: 35; display: flex; align-items: center; gap: 12px; right: var(--gutter); bottom: max(27px, env(safe-area-inset-bottom)); padding: 14px 19px; max-width: calc(100% - 36px); border: 1px solid var(--edge); border-radius: 30px; background: #19161dda; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 10px 28px #0003; font-size: 13px; pointer-events: none; transform: translateY(15px) scale(.96); opacity: 0; transition: opacity .34s, transform .45s var(--ease); }
+    #toast.visible { opacity: 1; transform: none; }
+    .copy-dialog { width: min(420px, 90vw); padding: 24px; background: #18171ef5; color: var(--paper); border: 1px solid var(--edge); border-radius: 22px; box-shadow: 0 24px 80px #0009; }
+    .copy-dialog::backdrop { background: #050509a1; -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
+    .copy-dialog form { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .copy-dialog label { font-size: 16px; font-weight: 600; }
+    .copy-dialog button { color: var(--accent); font-size: 14px; padding: 5px 3px; }
+    .copy-dialog input { padding: 12px 14px; background: #07070b8a; width: 100%; border: 1px solid var(--edge); border-radius: 12px; font-size: 16px; }
+    #gestures { z-index: 45; overflow: hidden; }
+    .ripple, .particle { position: absolute; pointer-events: none; transform-origin: center; }
+    .ripple { width: 68px; height: 68px; margin: -34px; border: 1px solid var(--accent); border-radius: 50%; box-shadow: 0 0 12px #ffc0dc49, inset 0 0 8px #ffc0dc33; }
+    .particle { color: var(--accent); translate: -50% -50%; }
+    .particle.dust { border-radius: 50%; background: currentColor; box-shadow: 0 0 6px currentColor; }
+    .particle.petal { border-radius: 85% 12% 73% 24%; background: linear-gradient(125deg, #fff, var(--accent)); }
+    .particle .i { width: 100%; height: 100%; }
+    .cursor { display: none; position: fixed; z-index: 60; inset: 0 auto auto 0; opacity: 0; transition: opacity .22s; }
+    #point { z-index: 61; width: 5px; height: 5px; margin: -2.5px; background: #fff; box-shadow: 0 0 8px var(--accent); border-radius: 50%; }
+    #halo { width: 0; height: 0; }
+    .lens { display: grid; place-items: center; height: 34px; width: 34px; position: absolute; translate: -50% -50%; border: 1px solid #ffd4e295; border-radius: 50%; background: #ffd4e20a; color: white; box-shadow: 0 0 12px #ffbed52b, inset 0 0 8px #fff1; transition: width .42s var(--spring), height .42s var(--spring), background-color .35s, scale .26s var(--spring); }
+    .lens span { font-size: 8.5px; letter-spacing: .045em; font-weight: 700; text-align: center; }
+    .labeled .lens { width: 59px; height: 59px; background-color: #21151f0d; border-color: color-mix(in srgb, var(--accent) 83%, transparent); }
+    .labeled .lens span { transform: translateY(-19px); padding: 3px 6px; background: #201922e6; box-shadow: inset 0 0 0 1px #ffd3e336; border-radius: 12px; }
+    .down .lens { scale: .82; }
+    @media (pointer: fine) and (hover: hover) {
+      .custom-pointer, .custom-pointer * { cursor: none !important; }
+      .cursor { display: block; }
+      .custom-pointer .cursor { opacity: 1; }
+      .volume-box:hover .volume-rail { width: 140px; opacity: 1; }
+      .round:hover, .profile-link:hover { color: var(--accent); translate: 0 -4px; border-color: color-mix(in srgb, var(--accent) 63%, transparent); background-color: #36202ca1; box-shadow: 0 0 20px color-mix(in srgb, var(--bright) 24%, transparent), inset 0 0 13px #ffc6d616; }
+      .transport button:hover { color: var(--accent); scale: 1.08; }
+      #play:hover { box-shadow: 0 0 21px color-mix(in srgb, var(--bright) 46%, transparent); }
+      .featured:hover .arrow, .highlight:hover .arrow { transform: translate(3px, -3px); color: var(--accent); }
+      .highlight:hover .tile-art { transform: scale(1.055); }
+      .copy-links button:hover, #like:hover, .cue:hover, .handle:hover { color: var(--accent); }
+    }
+    @keyframes shine { 0%, 100% { opacity: .34; transform: translateY(1px) scale(.62) rotate(0); } 47% { opacity: 1; transform: translateY(-2px) scale(1.09) rotate(18deg); } }
+    @keyframes caret { 50% { opacity: 1; } }
+    @keyframes float { 50% { transform: translateY(-6px) rotate(5deg); } }
+    @keyframes breathe { 0%, 100% { opacity: .74; } 50% { opacity: 1; } }
+    @keyframes nudge { 50% { opacity: .58; transform: translateY(5px); } }
+    @keyframes marquee { 0%, 14% { transform: translateX(0); } 100% { transform: translateX(calc(-1 * var(--distance))); } }
+    @media (max-width: 1180px) {
+      :root { --wrap: min(85vw, 980px); --card-pad: 20px; --gap: 16px; }
+      .dashboard { grid-template-columns: minmax(0, 1fr) clamp(365px, 36.8vw, 420px); gap: 5vw; }
+      .player { gap: 16px; }
+      .cover { width: 32%; }
+      .profile-link { margin-top: 16px; }
+    }
+    @media (min-width: 760px) and (max-width: 975px) {
+      :root { --wrap: 90vw; --card-pad: 17px; }
+      #landscape { width: 108%; left: -4%; transition: translate 1.25s var(--ease); }
+      .entered #landscape { translate: -2.7% 0; }
+      .dashboard { gap: 32px; }
+      .avatar { width: 65px; }
+      .socials { gap: 12px; }
+      .identity { gap: 13px; }
+      .site-mark { width: 49px; }
+    }
+    @media (min-width: 760px) and (max-height: 700px) {
+      :root { --gap: 13px; --card-pad: 17px; }
+      .hero { padding: 74px 0 78px; }
+      .volume-box { top: 16px; }
+      .clock { font-size: min(11vw, 20vh, 142px); margin-bottom: .17em; }
+      .featured { padding-block: 14px; }
+      .site-mark { width: 49px; }
+      .profile-link { margin-top: 13px; }
+      .meta, .cue { bottom: 12px; }
+    }
+    @media (min-width: 760px) and (max-width: 860px) {
+      :root { --wrap: 89vw; --card-pad: 15px; --gap: 13px; --gutter: 22px; }
+      .dashboard { grid-template-columns: minmax(0, 1fr) 41.5vw; gap: 3.6vw; }
+      .clock { font-size: 12.05vw; margin-bottom: .22em; }
+      .date-line { font-size: 18.5px; }
+      h1 { font-size: 2.96vw; }
+      #tagline { font-size: 13px; }
+      .avatar { width: 60px; }
+      .round, #mute { width: 42px; }
+      .glass { border-radius: 20px; }
+      .player { gap: 14px; }
+      .cover { width: 32%; border-radius: 12px; }
+      .genre, .site-detail, .status { font-size: 12px; }
+      .genre { margin-bottom: 1px; }
+      .meter i { width: 2px; }
+      #play { width: 38px; height: 38px; }
+      .transport { gap: 9px; }
+      .transport .i { width: 18px; height: 18px; }
+      .site-name, .handle { font-size: 16px; }
+      .site-mark { width: 46px; border-radius: 13px; }
+      .featured { padding-block: 13px; gap: 13px; }
+      .discord-row { gap: 12px; }
+      .discord-row .avatar { width: 49px; }
+      .profile-link { height: 35px; margin-top: 14px; font-size: 12px; padding-inline: 15px; }
+      .meta { font-size: 12px; gap: 14px; }
+      .tile-content strong { font-size: 19px; }
+      .tile-content small { font-size: 13px; }
+      .highlight { padding: 20px; }
+    }
+    @media (max-width: 759.98px) {
+      :root { --wrap: min(89vw, 475px); --gutter: 23px; --card-pad: 19px; --gap: 14px; }
+      .hero { padding: 90px 0 116px; }
+      .dashboard { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+      .hero-left { justify-self: center; width: fit-content; max-width: 100%; }
+      .date-line { font-size: 20px; justify-content: center; margin-left: 0; }
+      .clock { font-size: clamp(88px, 21vw, 115px); margin: 2px auto 19px; }
+      h1 { font-size: clamp(24px, 5.8vw, 30px); }
+      .avatar { width: 66px; }
+      .identity, .socials { justify-content: center; }
+      .socials { margin-top: 21px; gap: 15px; }
+      .round { width: 44px; }
+      .track-title { font-size: 18px; }
+      .site-name, .handle { font-size: 18px; }
+      .meta { justify-content: center; left: 0; width: 100%; bottom: 58px; gap: 16px; }
+      .cue { bottom: 13px; }
+      .more { padding: 60px 0; }
+      .highlights { grid-template-columns: 1fr; gap: 15px; margin-top: 23px; }
+      .highlight { min-height: 145px; padding: 21px; }
+      .highlight:first-child { min-height: 232px; grid-row: auto; }
+      .highlight:nth-child(4) { grid-column: auto; }
+      .contact { position: relative; display: block; padding: 38px 0 57px; }
+      .copy-links { margin-top: 22px; gap: 9px 26px; }
+      .copy-links button { font-size: 14px; }
+      .back-top { position: absolute; top: 36px; right: 0; }
+      #toast { left: 50%; right: auto; translate: -50% 0; white-space: nowrap; }
+    }
+    @media (max-width: 530px) {
+      :root { --wrap: min(91vw, 410px); --card-pad: 16px; --gap: 12px; --gutter: 17px; }
+      .hero { padding: max(69px, calc(30px + env(safe-area-inset-top))) 0 calc(97px + env(safe-area-inset-bottom)); }
+      .volume-box { top: max(16px, env(safe-area-inset-top)); }
+      #mute { width: 41px; }
+      .dashboard { gap: 27px; }
+      .date-line { font-size: 17px; }
+      .clock { margin: 0 auto 16px; font-size: clamp(77px, 23vw, 108px); }
+      .identity { gap: 13px; }
+      .avatar { width: 60px; padding: 2px; }
+      #tagline { font-size: 13px; margin-top: 2px; }
+      .socials { gap: 14px; margin-top: 19px; }
+      .socials .round { width: 42px; }
+      .glass { border-radius: 20px; }
+      .player { gap: 15px; }
+      .cover { width: 32%; border-radius: 13px; }
+      .track-title, .site-name, .handle { font-size: 16px; }
+      .meter { gap: 1.8px; }
+      .meter i { width: 2px; height: 19px; }
+      .genre, .site-detail, .status { font-size: 12px; }
+      .genre { margin: 1px 0; }
+      .timing { font-size: 10px; }
+      .transport { gap: 7px; margin-top: -3px; }
+      #play { width: 37px; height: 37px; }
+      .transport .i { width: 17px; height: 17px; }
+      .featured { padding-block: 14px; gap: 14px; }
+      .site-mark { width: 47px; border-radius: 13px; }
+      .arrow { width: 21px; }
+      .discord-row { gap: 12px; }
+      .discord-row .avatar { width: 49px; }
+      .profile-link { height: 35px; margin-top: 14px; padding-inline: 15px; font-size: 12px; }
+      .meta { bottom: calc(45px + env(safe-area-inset-bottom)); font-size: 12px; gap: 14px; }
+      .meta > * { gap: 7px; }
+      .meta .i { width: 16px; }
+      .cue { bottom: calc(6px + env(safe-area-inset-bottom)); gap: 3px; }
+      .cue span { font-size: 9px; }
+    }
+    @media (max-width: 365px) {
+      :root { --wrap: 92vw; --card-pad: 13px; }
+      h1 { font-size: 21px; }
+      .player { gap: 12px; }
+      .track-title { font-size: 15px; }
+      .cover { width: 30%; }
+      .socials { gap: 10px; }
+      #tagline { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+      .custom-pointer, .custom-pointer * { cursor: revert !important; }
+      .cursor, #snow { display: none; }
+      .dashboard, [data-reveal], .tile-content > *, .copy-links > * { opacity: 1 !important; transform: none !important; }
+      .track-window.long { white-space: normal; mask-image: none; overflow-wrap: anywhere; }
+      .track-window.long .track-title { text-shadow: none; }
+    }
+  </style>
 </head>
 <body>
-
-<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
-
-<aside class="sidebar" id="sidebar" aria-label="Hội thoại và cài đặt">
-    <div class="sidebar-scroll">
-    <div class="sidebar-header">
-        <div class="sidebar-brand">
-            <svg class="brand-sparkle" viewBox="0 0 24 24" aria-hidden="true">
-                <defs>
-                    <linearGradient id="gemBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#5cd2ff"/>
-                        <stop offset="55%" stop-color="#3979ee"/>
-                        <stop offset="100%" stop-color="#945aeb"/>
-                    </linearGradient>
-                </defs>
-                <path fill="url(#gemBrandGrad)" d="M12 1.8C12.9 7.1 16.9 11.1 22.2 12C16.9 12.9 12.9 16.9 12 22.2C11.1 16.9 7.1 12.9 1.8 12C7.1 11.1 11.1 7.1 12 1.8Z"/>
-            </svg>
-            <span class="brand-name">NguyenParis</span>
-        </div>
-        <button class="circle-icon-btn soft-bg" id="sidebar-collapse-btn" title="Ẩn / Hiện thanh bên (Ctrl+B)" aria-label="Ẩn thanh bên">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="16" rx="3"/>
-                <line x1="9" y1="4" x2="9" y2="20"/>
-            </svg>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="spark" viewBox="0 0 24 24">
+        <path d="M12 0C13.1 8.8 15.1 10.9 24 12 15.1 13.1 13.1 15.2 12 24 10.9 15.2 8.9 13.1 0 12 8.9 10.9 10.9 8.8 12 0Z"/>
+      </symbol>
+      <path id="petal" d="M0-4C-8-9-13-14-13-23-13-30-9-38-4-43Q-2-43 0-37 2-43 4-43C10-38 14-30 13-23 13-14 7-9 0-4Z"/>
+      <symbol id="sakura" viewBox="0 0 100 100">
+        <g fill="currentColor" transform="translate(50 52)">
+          <use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+          <circle r="3"/>
+        </g>
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M21 13.5A9.5 9.5 0 0 1 10.5 3 9.5 9.5 0 1 0 21 13.5Z"/>
+        <path d="M17 1.5C17.5 4.9 18.1 5.5 21.5 6 18.1 6.5 17.5 7.1 17 10.5 16.5 7.1 15.9 6.5 12.5 6 15.9 5.5 16.5 4.9 17 1.5Z" fill="currentColor" stroke="none"/>
+      </symbol>
+      <symbol id="discord" viewBox="0 0 24 24">
+        <path d="M20.32 4.37A19.79 19.79 0 0 0 15.46 2.9c-.21.37-.46.86-.62 1.25a18.04 18.04 0 0 0-5.68 0A12.7 12.7 0 0 0 8.54 2.9c-1.7.29-3.33.78-4.87 1.48C.59 8.96-.25 13.43.16 17.82a19.85 19.85 0 0 0 5.96 3.02c.48-.65.9-1.34 1.27-2.08a12.27 12.27 0 0 1-1.99-.96l.49-.38a14.18 14.18 0 0 0 12.22 0q.25.2.49.38c-.63.37-1.3.69-1.99.96.37.74.79 1.43 1.27 2.08a19.87 19.87 0 0 0 5.96-3.02c.5-5.08-.86-9.52-3.52-13.45ZM8.02 15.14c-1.18 0-2.15-1.09-2.15-2.43s.94-2.44 2.15-2.44 2.17 1.1 2.15 2.44c0 1.34-.94 2.43-2.15 2.43Zm7.96 0c-1.18 0-2.15-1.09-2.15-2.43s.94-2.44 2.15-2.44 2.17 1.1 2.15 2.44c0 1.34-.94 2.43-2.15 2.43Z"/>
+      </symbol>
+      <symbol id="locket" viewBox="0 0 24 24">
+        <rect x="1.5" y="1.5" width="21" height="21" rx="6.1" stroke="currentColor" stroke-width="2" fill="none"/>
+        <path d="M12 18C9.1 15.9 5.8 13.5 5.8 10.37 5.8 6.95 9.94 5.65 12 8.49 14.06 5.65 18.2 6.95 18.2 10.37 18.2 13.5 14.9 15.9 12 18Z"/>
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path d="M12 .7a11.64 11.64 0 0 0-3.67 22.68c.58.11.8-.25.8-.56v-2.17c-3.25.7-3.94-1.37-3.94-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.4-1.26.74-1.55-2.6-.3-5.32-1.3-5.32-5.77 0-1.27.46-2.32 1.2-3.13-.12-.3-.52-1.49.12-3.09 0 0 .99-.32 3.21 1.19a11.14 11.14 0 0 1 5.84 0c2.23-1.51 3.21-1.19 3.21-1.19.64 1.6.24 2.79.12 3.09a4.48 4.48 0 0 1 1.2 3.13c0 4.48-2.73 5.46-5.33 5.75.42.37.79 1.07.79 2.16v3.2c0 .32.21.68.81.56A11.65 11.65 0 0 0 12 .7Z"/>
+      </symbol>
+      <symbol id="instagram" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2.1"><rect x="1.8" y="1.8" width="20.4" height="20.4" rx="6.1"/><circle cx="12" cy="12" r="4.8"/></g><circle cx="18.1" cy="5.9" r="1.35"/>
+      </symbol>
+      <symbol id="facebook" viewBox="0 0 24 24">
+        <path d="M23.5 12.06A11.5 11.5 0 1 0 10.2 23.43v-8.05H7.29v-3.32h2.91V9.53c0-2.88 1.71-4.47 4.34-4.47 1.26 0 2.58.22 2.58.22v2.83h-1.46c-1.43 0-1.87.89-1.87 1.8v2.15h3.19l-.51 3.32h-2.68v8.05a11.5 11.5 0 0 0 9.71-11.37Z"/>
+      </symbol>
+      <symbol id="speaker" viewBox="0 0 24 24"><path d="m11.5 4-6 5H2.7v6h2.8l6 5Z"/><path d="M15.4 8.7a4.8 4.8 0 0 1 0 6.6M18.65 5.5a9.22 9.22 0 0 1 0 13"/></symbol>
+      <symbol id="silent" viewBox="0 0 24 24"><path d="m11.5 4-6 5H2.7v6h2.8l6 5ZM16 9.3l5.4 5.4m0-5.4L16 14.7"/></symbol>
+      <symbol id="eye" viewBox="0 0 24 24"><path d="M1.8 12s3.7-7.2 10.2-7.2S22.2 12 22.2 12s-3.7 7.2-10.2 7.2S1.8 12 1.8 12Z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+      <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.8C9.3 18.6 2 14.3 2 8.58 2 3.22 8.66 1.05 12 5.95 15.34 1.05 22 3.22 22 8.58c0 5.72-7.3 10.02-10 12.22Z"/></symbol>
+      <symbol id="location" viewBox="0 0 24 24"><path d="M20 10c0 5.3-8 12-8 12s-8-6.7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+      <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8A3 3 0 0 0 2.5 5.5v8A1.5 1.5 0 0 0 4 15h1"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="M3.7 5.4c0-1.37 1.27-2.1 2.47-1.4l10.3 6.45c1.13.7 1.13 2.4 0 3.1L6.17 20c-1.2.7-2.47-.03-2.47-1.4Z"/><rect x="17.8" y="3.3" width="3.1" height="17.4" rx="1.55"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><rect x="5" y="3.5" width="5.2" height="17" rx="1.8"/><rect x="13.8" y="3.5" width="5.2" height="17" rx="1.8"/></symbol>
+      <symbol id="start" viewBox="0 0 24 24"><path d="M5.8 4.9c0-1.65 1.6-2.57 3.06-1.7l11.27 7.04c1.38.85 1.38 2.67 0 3.52L8.86 20.8c-1.46.87-3.06-.05-3.06-1.7Z"/></symbol>
+      <symbol id="note" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="5.8" cy="18.2" rx="3.2" ry="2.6" fill="currentColor"/><ellipse cx="17.8" cy="16.2" rx="3.2" ry="2.6" fill="currentColor"/></symbol>
+      <symbol id="globe" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.6" fill="none"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.2" ry="10"/><path d="M2 12h20"/></g></symbol>
+      <radialGradient id="rose-sky" cx=".45" cy=".32" r=".74"><stop stop-color="#fff1ef"/><stop offset=".6" stop-color="#fbc4d2"/><stop offset="1" stop-color="#d783a4"/></radialGradient>
+      <linearGradient id="fur" x1=".2" y1="0" x2=".7" y2="1"><stop stop-color="#39303d"/><stop offset=".42" stop-color="#201d28"/><stop offset="1" stop-color="#11111a"/></linearGradient>
+      <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#654353"/><stop offset="1" stop-color="#ffbdd1"/></linearGradient>
+      <g id="cat-eye">
+        <ellipse cx="0" cy="0" rx="10.8" ry="13.1" fill="#0c0a11"/>
+        <ellipse cx="0" cy=".9" rx="9.3" ry="11" fill="url(#iris)"/>
+        <ellipse cx="0" cy="-1.2" rx="7.5" ry="10.3" fill="#11101a"/>
+        <circle cx="-3.5" cy="-5" r="3.1" fill="white"/><circle cx="4" cy="3.7" r="1.6" fill="white"/>
+      </g>
+      <symbol id="portrait" viewBox="0 0 160 160">
+        <path fill="url(#rose-sky)" d="M0 0h160v160H0z"/>
+        <g fill="#fff8f9"><use href="#spark" x="7" y="48" width="15" height="15"/><use href="#spark" x="74" y="8" width="10" height="10"/><use href="#spark" x="141" y="78" width="13" height="13"/><circle cx="14" cy="100" r="2"/><circle cx="100" cy="26" r="3"/></g>
+        <path fill="#fff4f8" opacity=".6" d="M-5 120Q8 109 29 119T66 126T105 123Q129 105 170 111V168H-5Z"/>
+        <path fill="#16141c" d="M36 166Q39 126 62 112H102Q124 127 129 166Z"/>
+        <path fill="#ac5378" d="M50 121Q82 131 113 120L114 129Q84 140 49 129Z"/>
+        <path fill="#ffafc7" d="M51 122Q82 132 112 121V126Q83 135 51 127Z"/>
+        <path fill="url(#fur)" stroke="#100e15" stroke-linejoin="round" stroke-width="2.4" d="M24 76C21 59 20 29 27 19Q39 17 62 42 71 39 80 41L76 34Q86 35 90 41L95 37 97 43Q119 22 134 20C140 30 142 51 136 74Q144 85 141 94L146 97 139 101 143 105 134 108C121 139 40 138 26 109L16 106 22 101 14 98 21 94Q18 85 24 76Z"/>
+        <path d="M30 64Q26 40 31 28 42 32 54 49L45 48 47 54 38 53Z M109 49Q121 34 131 29 134 39 131 62L124 54 116 56 118 50Z" fill="#d386a2"/>
+        <path fill="#fff0ec" opacity=".25" d="M37 68Q49 45 73 46L62 50 64 52Q49 54 37 68Z M31 90 25 91 35 75Z"/>
+        <path fill="none" stroke="#907b92" stroke-width="2.6" stroke-linecap="round" d="M45 72q6-5 13-4m44 0q6-2 13 3"/>
+        <use href="#cat-eye" transform="translate(54 89) rotate(-5)"/><use href="#cat-eye" transform="translate(106 89) rotate(5)"/>
+        <g fill="#f58aaa" opacity=".7"><ellipse cx="38" cy="104" rx="9.5" ry="4.6"/><ellipse cx="122" cy="104" rx="9.5" ry="4.6"/></g>
+        <g fill="none" stroke-linecap="round"><path stroke="#f3d2db" stroke-width="1.9" d="M79.8 103v1.6q-4.1 7-8.1 1m8.1-1q4.2 7 8.3 1"/><path stroke="#1b1421" stroke-width="1.8" d="m26 99-14-5m16 10-16 2m122-7 14-5m-16 10 16 2"/></g>
+        <path fill="#ffb8c8" d="M75 99q4.8-2.1 10 0-2 5-5 5t-5-5Z"/>
+        <path fill="#ffe1e6" d="M80 149Q66 139 73 135Q77 133 80 137 84 132 88 136 93 141 80 149Z"/>
+        <use href="#sakura" width="39" height="39" x="104" y="32" color="#fff0f3" transform="rotate(17 124 52)"/><use href="#sakura" width="25" height="25" x="111" y="39" color="#ff94b5" transform="rotate(17 124 52)"/><circle cx="124" cy="52" r="3.5" fill="#fff3ca"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="scenery" aria-hidden="true">
+    <canvas id="landscape"></canvas>
+    <canvas id="branches"></canvas>
+    <div id="shade"></div>
+  </div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <button id="gate" type="button" data-cursor="ENTER" aria-label="Click to enter · Vào trang và phát nhạc" aria-describedby="gate-help">
+    <span class="invitation" aria-hidden="true">
+      <span class="gate-emblem">
+        <svg class="blossom"><use href="#sakura"/></svg>
+        <svg class="star"><use href="#spark"/></svg><svg class="star"><use href="#spark"/></svg>
+      </span>
+      <span class="gate-label" lang="en">click to enter</span>
+    </span>
+  </button>
+  <span class="sr-only" id="gate-help">Phím Enter hoặc Space để vào và phát nhạc. Phím Escape để vào trong im lặng.</span>
+  <main id="page" inert>
+    <section class="hero" id="home" aria-label="Trang cá nhân">
+      <div class="volume-box" data-intro>
+        <button type="button" class="magnetic round" id="mute" aria-label="Tắt tiếng" aria-pressed="false" aria-controls="volume">
+          <svg class="i" aria-hidden="true"><use href="#speaker"/></svg>
         </button>
-    </div>
-
-    <button class="new-chat-pill" id="new-chat">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20h9"/>
-            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-        </svg>
-        <span>Cuộc trò chuyện mới</span>
-    </button>
-
-    <div class="sidebar-section-label">
-        <span>Gần đây</span>
-        <span id="conv-count">0</span>
-    </div>
-    <div class="conv-list" id="conv-list"></div>
-
-    <div class="sb-divider"></div>
-
-    <details class="sb-details" id="api-settings" open>
-        <summary>
-            <span class="sb-summary-left">
-                <span class="status-dot" id="api-dot"></span>
-                Cấu hình API
-            </span>
-            <svg class="sb-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="sb-body">
-            <label class="field-label" for="provider">Nhà cung cấp</label>
-            <select class="sb-select" id="provider">
-                <option value="gemini">Gemini (Google AI Studio)</option>
-                <option value="codecraft">CodeCraft</option>
-                <option value="xingchi">xingchiapi</option>
-            </select>
-
-            <div id="group-section">
-                <div class="field-label">
-                    <span>Nhóm đang dùng</span>
-                    <button type="button" class="link-btn" id="manage-groups">Quản lý</button>
-                </div>
-                <div class="group-wrap" id="group-wrap">
-                    <button type="button" class="group-trigger" id="group-trigger" aria-controls="group-popover" aria-expanded="false">
-                        <span class="group-pill-tag green" id="group-active-tag">
-                            <span id="group-active-icon">✦</span>
-                            <span class="group-pill-name" id="group-active-name">GPT公益</span>
-                        </span>
-                        <span class="group-rate-mini" id="group-active-rate">1x</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-                    </button>
-                    <div class="group-popover" id="group-popover">
-                        <div class="group-search-box">
-                            <input type="search" class="group-search-input" id="group-search" aria-label="Tìm nhóm" placeholder="Tìm nhóm…" maxlength="80">
-                        </div>
-                        <div class="group-items" id="group-items"></div>
-                        <div class="group-footer">
-                            <button type="button" class="group-manage-btn">Thêm hoặc quản lý nhóm</button>
-                        </div>
-                    </div>
-                </div>
-                <div id="group-key-hint" class="caption"></div>
-            </div>
-
-            <label class="field-label" for="model">Mô hình</label>
-            <select class="sb-select" id="model"></select>
-            <label class="field-label" for="api-key">Khóa API riêng · chỉ dùng trong tab này</label>
-            <input class="sb-input" type="password" id="api-key" autocomplete="off" spellcheck="false" maxlength="512" placeholder="Để trống để dùng khóa Worker">
-            <div class="row-2" id="model-actions">
-                <button class="btn" id="btn-check-live" title="Gửi một tin thử, có thể tính phí">Kiểm tra AI</button>
-                <button class="btn btn-sec" id="btn-refresh-models">Tải danh sách</button>
-            </div>
-            <div id="conn-log" class="caption" role="status"></div>
-            <details class="advanced">
-                <summary>Tùy chọn nâng cao</summary>
-                <div class="advanced-fields">
-                    <label class="field-label" for="worker-url">Cloudflare Worker</label>
-                    <select class="sb-select" id="worker-url">
-                        <option value="aigene">aigene · NguyenParis</option>
-                        <option value="local">Cùng tên miền · /api</option>
-                    </select>
-                    <label class="check-row">
-                        <input type="checkbox" id="auto-fallback">
-                        Thử một mô hình cùng nhà cung cấp nếu dịch vụ tạm quá tải
-                    </label>
-                    <label class="field-label" for="effort">Cấp độ tư duy</label>
-                    <select class="sb-select" id="effort" aria-describedby="effort-desc">
-                        <option value="auto">Tự động</option>
-                        <option value="instant">Tức thì</option>
-                        <option value="fast">Nhanh</option>
-                        <option value="medium">Trung bình</option>
-                        <option value="high">Cao</option>
-                        <option value="xhigh">Rất cao</option>
-                        <option value="max">Tối đa</option>
-                    </select>
-                    <div id="effort-desc" class="caption"></div>
-                    <label class="field-label" for="multiplier">Hệ số ước tính chi phí</label>
-                    <input class="sb-input" type="number" id="multiplier" value="1" step="0.01" min="0.01" max="10" required>
-                </div>
-            </details>
-        </div>
-    </details>
-
-    <details class="sb-details" id="stats-panel">
-        <summary>
-            <span class="sb-summary-left">Hạn mức &amp; thống kê</span>
-            <svg class="sb-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="sb-body">
-            <div id="balance-box" role="status"></div>
-            <button class="btn btn-sec" id="btn-balance">Kiểm tra số dư</button>
-            <div class="row-2">
-                <div class="metric-box"><div class="metric-lbl">Ước tính phiên</div><div class="metric-val" id="sess-cost">$0.000000</div></div>
-                <div class="metric-box"><div class="metric-lbl">Token phiên</div><div class="metric-val" id="sess-tok">0</div></div>
-            </div>
-            <p class="caption warning" id="usage-note" hidden>API chưa trả đủ dữ liệu cho một số tin trong phiên này.</p>
-            <p class="caption">Tổng chỉ gồm dữ liệu API đã báo. Chi phí là ước tính theo token. Số dư thực tế do nhà cung cấp xác nhận.</p>
-            <div class="stats-card" id="alltime-box"></div>
-            <div class="tabs">
-                <button class="tab-btn active" data-tab="week" aria-pressed="true">Tuần</button>
-                <button class="tab-btn" data-tab="month" aria-pressed="false">Tháng</button>
-                <button class="tab-btn" data-tab="quarter" aria-pressed="false">90 ngày</button>
-                <button class="tab-btn" data-tab="detail" aria-pressed="false">Chi tiết</button>
-            </div>
-            <div class="stats-card" id="tab-content"></div>
-        </div>
-    </details>
-
-    <details class="sb-details">
-        <summary>
-            <span class="sb-summary-left">Ảnh đại diện của bạn</span>
-            <svg class="sb-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="sb-body">
-            <input type="file" id="avatar-input" aria-label="Chọn ảnh đại diện" accept="image/png,image/jpeg,image/webp" class="caption">
-            <button class="btn btn-sec" id="clear-avatar">Xóa ảnh đại diện</button>
-        </div>
-    </details>
-
-    <button class="btn btn-danger" id="reset-chat" hidden>Xóa cuộc trò chuyện này</button>
-    <div class="caption" id="storage-status" role="status"></div>
-    </div>
-</aside>
-
-<main class="main is-empty" id="main-area">
-    <h1 class="sr-only">NguyenParis</h1>
-
-    <div class="gemini-aura" aria-hidden="true"></div>
-
-    <header class="header">
-        <div class="header-left">
-            <button class="circle-icon-btn soft-bg" id="mobile-menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Mở menu">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <div class="volume-rail"><div class="volume-inset"><input class="slider" id="volume" type="range" min="0" max="100" step="1" aria-label="Âm lượng"></div></div>
+      </div>
+      <div class="dashboard">
+        <div class="hero-left">
+          <div class="date-line" data-intro lang="en"><svg class="i" aria-hidden="true"><use href="#moon"/></svg><time id="date"></time></div>
+          <div data-intro>
+            <button type="button" id="clock" class="clock drawn" data-cursor="HOLD" aria-describedby="clock-help">
+              <time></time>
+              <svg class="numerals" viewBox="0 0 73 27" fill="none" stroke="currentColor" stroke-width="4.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path/><path transform="translate(16 0)"/>
+                <path d="M36.5 10v.1 M36.5 18.6v.1" stroke-width="5.1"/>
+                <path transform="translate(41 0)"/><path transform="translate(57 0)"/>
+              </svg>
             </button>
-            <button class="circle-icon-btn soft-bg" id="sidebar-expand-btn" title="Hiện thanh bên (Ctrl+B)" aria-label="Hiện thanh bên">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="16" rx="3"/>
-                    <line x1="9" y1="4" x2="9" y2="20"/>
-                </svg>
-            </button>
-            <div class="header-brand-wrap">
-                <span class="header-brand">NguyenParis</span>
+          </div>
+          <span id="clock-help" class="sr-only">Giữ 0,7 giây để đổi màu. Nếu dùng bàn phím, nhấn Enter hoặc Space.</span>
+          <div class="identity" data-intro>
+            <div class="avatar" aria-hidden="true"><svg><use href="#portrait"/></svg></div>
+            <div class="who">
+              <h1>
+                <span id="full-name">Hồ sơ cá nhân</span>
+                <span id="display-name" aria-hidden="true"></span>
+                <span class="sparks" aria-hidden="true">
+                  <svg class="star"><use href="#spark"/></svg><svg class="star"><use href="#spark"/></svg><svg class="star"><use href="#spark"/></svg>
+                  <svg class="star"><use href="#spark"/></svg><svg class="star"><use href="#spark"/></svg><svg class="star"><use href="#spark"/></svg>
+                </span>
+              </h1>
+              <p id="tagline"></p>
             </div>
+          </div>
+          <nav class="socials" data-intro aria-label="Mạng xã hội"></nav>
         </div>
-        <div class="header-right">
-            <button class="header-group-chip" id="header-group-chip" title="Chọn nhóm">
-                <span id="hg-icon">✦</span>
-                <span class="hg-name" id="hg-name">GPT公益</span>
-            </button>
-            <button class="header-pill" id="status-pill" title="Mở cài đặt kết nối">
-                <span class="status-dot" id="header-dot"></span>
-                <span id="status" role="status">Sẵn sàng</span>
-            </button>
-            <button class="header-pill" id="quota-pill" title="Hạn mức và thống kê" aria-label="Hạn mức và thống kê">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 17a9 9 0 1 1 16 0M12 14l4-5"/><circle cx="12" cy="14" r="1.8"/></svg>
-                <span id="quota-label">Hạn mức</span>
-            </button>
-            <button class="circle-icon-btn soft-bg" id="theme-toggle-btn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
-                <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                </svg>
-            </button>
-        </div>
-    </header>
-
-    <div class="stage">
-        <div class="chat-box" id="chat-box" tabindex="0" role="region" aria-label="Nội dung hội thoại">
-            <div class="chat-inner" id="chat-inner"></div>
-        </div>
-
-        <div class="composer-dock">
-            <div class="composer-wrap">
-                <div id="composer-note" class="notice-box" role="alert" hidden></div>
-                <div class="pending-files" id="pending-files"></div>
-                <div class="input-shell" id="input-shell">
-                    <button type="button" id="attach-btn" class="attach-btn" aria-label="Đính kèm tệp" title="Đính kèm ảnh hoặc tệp văn bản">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                            <line x1="12" y1="5" x2="12" y2="19"/>
-                            <line x1="5" y1="12" x2="19" y2="12"/>
-                        </svg>
-                        <span class="attach-count" id="file-count"></span>
-                    </button>
-                    <input type="file" id="file-input" multiple hidden>
-                    <textarea id="msg-input" rows="1" maxlength="100000" aria-label="Tin nhắn" placeholder="Hỏi gì đó…"></textarea>
-
-                    <div class="model-picker-anchor" id="model-picker-anchor">
-                        <button type="button" class="model-pill-btn" id="model-pill-btn" aria-expanded="false" aria-controls="model-popover" aria-label="Chọn mô hình">
-                            <span class="status-dot idle" id="pill-status-dot"></span>
-                            <span class="model-pill-label" id="model-pill-label">gpt-6.1-sol</span>
-                            <svg class="model-pill-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                        </button>
-                        <div class="model-popover" id="model-popover" role="region" aria-label="Chọn mô hình và cấp độ tư duy">
-                            <div id="mp-main-view">
-                                <div class="mp-provider-bar">
-                                    <button type="button" class="mp-prov-tab" data-p="xingchi">xingchiapi</button>
-                                    <button type="button" class="mp-prov-tab" data-p="codecraft">CodeCraft</button>
-                                    <button type="button" class="mp-prov-tab" data-p="gemini">Gemini</button>
-                                </div>
-                                <input type="search" id="model-search" class="group-search-input" maxlength="100" placeholder="Tìm mô hình…" aria-label="Tìm mô hình">
-                                <div class="mp-list" id="mp-list"></div>
-                                <div class="mp-divider"></div>
-                                <button type="button" class="mp-effort-trigger">
-                                    <span>Cấp độ tư duy</span>
-                                    <span class="mp-effort-trigger-right">
-                                        <span id="mp-effort-cur">Tự động</span>
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
-                                    </span>
-                                </button>
-                            </div>
-                            <div id="mp-effort-view" hidden>
-                                <button type="button" class="mp-back-btn">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
-                                    <span>Cấp độ tư duy</span>
-                                </button>
-                                <div class="mp-list" id="mp-effort-list"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <button type="button" class="send-circle-btn" id="send-btn" title="Gửi (Enter)" aria-label="Gửi tin nhắn" disabled>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="12" y1="19" x2="12" y2="5"/>
-                            <polyline points="5 12 12 5 19 12"/>
-                        </svg>
-                    </button>
-                    <button type="button" class="send-circle-btn" id="stop-btn" title="Dừng phản hồi" aria-label="Dừng phản hồi" hidden>
-                        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>
-                    </button>
-                </div>
-
-                <div class="quick-pills">
-                    <button type="button" class="quick-pill" data-prompt="Giúp tôi giải thích ngắn gọn và dễ hiểu về "><svg viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8 15c0-3-3-3-3-7a7 7 0 0 1 14 0c0 4-3 4-3 7"/></svg>Giải thích</button>
-                    <button type="button" class="quick-pill" data-prompt="Tóm tắt các ý chính của nội dung sau:&#10;"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zm9 0v5h5M9 12h6m-6 4h4"/></svg>Tóm tắt</button>
-                    <button type="button" class="quick-pill" data-prompt="Giúp tôi viết mã cho yêu cầu sau: "><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/></svg>Viết mã</button>
-                    <button type="button" class="quick-pill" id="quick-group-pill">Chọn nhóm</button>
-                </div>
+        <div class="deck">
+          <section class="glass player" data-intro data-cursor="PLAY" aria-label="Trình phát nhạc">
+            <div class="cover" aria-hidden="true"><canvas id="artwork"></canvas></div>
+            <div class="track">
+              <div class="songline">
+                <div class="track-window" aria-live="polite" aria-atomic="true"><h2 class="track-title">Nhạc nền</h2></div>
+                <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              </div>
+              <div class="genre"></div>
+              <input class="slider" id="seek" data-cursor="" type="range" min="0" max="1000" value="0" step="1" aria-label="Tua nhạc">
+              <div class="timing"><span id="elapsed">0:00</span><span id="duration"></span></div>
+              <div class="transport">
+                <button class="magnetic" id="previous" data-cursor="PREV" type="button" aria-label="Bài trước"><svg class="i solid" aria-hidden="true"><use href="#next"/></svg></button>
+                <button class="magnetic" id="play" type="button" aria-label="Phát nhạc"><svg class="i solid" aria-hidden="true"><use href="#start"/></svg></button>
+                <button class="magnetic" id="next-track" data-cursor="NEXT" type="button" aria-label="Bài tiếp theo"><svg class="i solid" aria-hidden="true"><use href="#next"/></svg></button>
+              </div>
             </div>
-        </div>
-    </div>
-</main>
-
-<dialog id="group-modal" aria-labelledby="group-title">
-    <div class="modal-card">
-        <div class="modal-header">
-            <h2 id="group-title">Quản lý nhóm API</h2>
-            <button type="button" class="circle-icon-btn" id="close-group" aria-label="Đóng">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-        </div>
-
-        <div class="modal-note">
-            Khóa riêng của nhóm được ưu tiên trong tab này và sẽ mất khi tải lại trang. Quyền dùng mô hình do nhà cung cấp quyết định.
-        </div>
-
-        <div class="modal-group-list" id="modal-group-list"></div>
-
-        <div class="modal-form">
-            <div id="gf-heading">Thêm nhóm mới</div>
-            <input type="hidden" id="gf-id">
-            <div class="row-2">
-                <div>
-                    <label class="field-label" for="gf-name">Tên nhóm</label>
-                    <input class="sb-input" type="text" id="gf-name" maxlength="80" required placeholder="VD: GPT公益">
-                </div>
-                <div>
-                    <label class="field-label" for="gf-rate">Hệ số giá</label>
-                    <input class="sb-input" type="number" id="gf-rate" value="1" step="0.01" min="0.01" max="10" required>
-                </div>
+          </section>
+          <a class="glass featured" data-intro data-cursor="VIEW">
+            <span class="site-mark center" aria-hidden="true"><svg><use href="#sakura"/></svg></span>
+            <span class="site-info"><strong class="site-name"></strong><span class="site-detail"></span></span>
+            <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <section class="glass presence" data-intro data-cursor="VIEW" aria-label="Hồ sơ Discord">
+            <div class="banner" aria-hidden="true"><canvas id="banner"></canvas></div>
+            <div class="discord-row">
+              <div class="avatar" aria-hidden="true"><svg><use href="#portrait"/></svg><span class="dot-status"></span></div>
+              <div>
+                <button type="button" class="handle" data-press data-cursor="COPY"><span id="handle"></span><span class="badge" aria-hidden="true"><svg class="i solid"><use href="#sakura"/></svg><svg class="i"><use href="#moon"/></svg></span></button>
+                <div class="status"><svg class="i" aria-hidden="true"><use href="#note"/></svg><span id="bio"></span></div>
+              </div>
             </div>
-            <div class="row-2">
-                <div>
-                    <label class="field-label" for="gf-color">Màu nhãn</label>
-                    <select class="sb-select" id="gf-color">
-                        <option value="green">Xanh ngọc</option>
-                        <option value="amber">Vàng cam</option>
-                        <option value="blue">Xanh dương</option>
-                        <option value="purple">Tím</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="field-label" for="gf-model">Mô hình mặc định</label>
-                    <input class="sb-input" type="text" id="gf-model" maxlength="160" placeholder="VD: gpt-6.1-sol">
-                </div>
-            </div>
-            <div>
-                <label class="field-label" for="gf-key">Khóa API riêng của nhóm (tùy chọn)</label>
-                <input class="sb-input" type="password" id="gf-key" autocomplete="off" maxlength="512" spellcheck="false" placeholder="Để trống để dùng khóa chung">
-            </div>
-            <div id="group-alert" class="caption" role="alert"></div>
-            <div class="row-2">
-                <button type="button" class="btn" id="save-group">Lưu nhóm</button>
-                <button type="button" class="btn btn-sec" id="reset-group">Làm mới</button>
-            </div>
+            <a class="profile-link magnetic" data-cursor="VIEW"><svg class="i solid" aria-hidden="true"><use href="#discord"/></svg><span lang="en">View Profile</span></a>
+          </section>
         </div>
+      </div>
+      <div class="meta" data-intro>
+        <span title="Lượt xem trên trình duyệt này"><svg class="i" aria-hidden="true"><use href="#eye"/></svg><span id="views"></span><span class="sr-only"> lượt xem trên trình duyệt này</span></span>
+        <button type="button" id="like" data-press data-cursor="LIKE" aria-label="Thích trang này" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#heart"/></svg><span id="likes"></span></button>
+        <span class="place"><svg class="i" aria-hidden="true"><use href="#location"/></svg><span id="city"></span></span>
+      </div>
+      <a class="cue" data-intro href="#elsewhere" aria-label="Cuộn tới các liên kết nổi bật"><span lang="en">Scroll</span><svg class="i" aria-hidden="true"><use href="#chevron"/></svg></a>
+    </section>
+    <section id="elsewhere" class="more" aria-labelledby="highlights-title">
+      <h2 class="section-title" data-reveal><span id="highlights-title">Liên kết nổi bật</span><svg class="star" aria-hidden="true"><use href="#spark"/></svg></h2>
+      <div class="highlights"></div>
+    </section>
+    <footer id="contact" class="contact" data-reveal>
+      <h2 lang="en">Get in touch</h2>
+      <div class="copy-links"></div>
+      <a class="back-top round magnetic" href="#home" aria-label="Lên đầu trang"><svg class="i" aria-hidden="true"><use href="#chevron"/></svg></a>
+    </footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true"><svg class="star" aria-hidden="true"><use href="#spark"/></svg><span></span></div>
+  <dialog class="copy-dialog" aria-labelledby="copy-label">
+    <form method="dialog"><label for="manual-copy" id="copy-label">Sao chép liên kết</label><button type="submit" data-press>Đóng</button></form>
+    <input type="text" readonly id="manual-copy" autocomplete="off" spellcheck="false">
+  </dialog>
+  <div id="gestures" aria-hidden="true"></div>
+  <div id="point" class="cursor" aria-hidden="true"></div>
+  <div id="halo" class="cursor" aria-hidden="true"><div class="lens"><span></span></div></div>
+  <script>
+    const PROFILE_CONFIG = {
+      name: 'Phan Lâm Nguyên',
+      tagline: 'building clean things at night.',
+      location: 'TP. Hồ Chí Minh',
+      timezone: 'Asia/Ho_Chi_Minh',
+      website: 'https://nguyenparis.id.vn',
+      email: '',
+      images: { background: '', avatar: '', logo: '', discordBanner: '' },
+      social: {
+        discord: 'https://discord.com/users/616194434765291540',
+        locket: 'https://locket.cam/nguyendzvcut',
+        github: 'https://github.com/nguyendz290',
+        instagram: 'https://www.instagram.com/lwzngyn/',
+        facebook: 'https://www.facebook.com/nguyenphwn/'
+      },
+      featured: { name: 'Nguyen Paris', url: '', description: '' },
+      discord: { tag: 'nguyen_dzz', bio: '', status: 'player' },
+      highlightsTitle: 'Elsewhere',
+      highlights: [
+        { social: 'github', title: 'GitHub', description: '', url: '', image: '' },
+        { social: 'instagram', title: 'Instagram', description: '', url: '', image: '' },
+        { social: 'locket', title: 'Locket', description: '', url: '', image: '' }
+      ],
+      accents: [
+        { color: '#FFAFC7', bright: '#FF8EB8', name: 'Hồng pastel' },
+        { color: '#A8D8FF', bright: '#75BFFF', name: 'Băng xanh' },
+        { color: '#CBB4FF', bright: '#AE91FF', name: 'Tím sương' }
+      ],
+      volume: 38,
+      tracks: [
+        { title: 'Midnight Bloom', subtitle: 'Ambient lo-fi', src: '', cover: '', bpm: 80, scene: 'city' },
+        { title: 'Silver Lake', subtitle: 'Dream ambient', src: '', cover: '', bpm: 72, scene: 'lake' },
+        { title: 'When the Last Petal Falls', subtitle: 'Night lo-fi', src: '', cover: '', bpm: 75, scene: 'twilight' }
+      ]
+    };
 
-        <label class="check-row">
-            <input type="checkbox" id="send-x-group">
-            <span>Gửi <code>X-Group</code> đến Worker. Chỉ bật khi Worker cho phép trường này trong CORS và hỗ trợ định tuyến theo nhóm.</span>
-        </label>
-    </div>
-</dialog>
-<noscript>Hãy bật JavaScript để dùng NguyenParis.</noscript>
-<script src="static/markdown.js"></script>
-<script src="static/np-core.js"></script>
-<script src="static/nguyenparis.js"></script>
+    (() => {
+      'use strict';
+      const config = PROFILE_CONFIG;
+      const $ = selector => document.querySelector(selector);
+      const $$ = selector => Array.from(document.querySelectorAll(selector));
+      const root = document.documentElement;
+      const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
+      const mix = (a, b, t) => a + (b - a) * t;
+      const tau = Math.PI * 2;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      let reducedActive = reduce.matches;
+      const fine = matchMedia('(pointer: fine) and (hover: hover)');
+      const manualDialog = $('.copy-dialog');
+      const standardPage = ['http:', 'https:', 'file:'].includes(location.protocol);
+      const canPoint = () => fine.matches && !reduce.matches && !manualDialog.open;
+      const el = (tag, className, text) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      };
+      function loadEnhancements() {
+        if (!standardPage) return;
+        if (navigator.onLine === false) {
+          window.addEventListener('online', loadEnhancements, { once: true });
+          return;
+        }
+        const style = el('link');
+        style.rel = 'stylesheet';
+        style.href = 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Lora:ital,wght@1,500&family=Nunito:wght@1000&display=swap';
+        style.onload = () => {
+          document.fonts.load('1000 80px Nunito', '12:34').then(fonts => {
+            if (fonts.length) clock.classList.remove('drawn');
+          }).catch(() => {});
+          document.fonts.ready.then(() => {
+            marquee();
+            if (activeTimeline) window.ScrollTrigger.refresh();
+          });
+        };
+        document.head.append(style);
+        const libraries = [
+          'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js',
+          'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js',
+          'https://cdn.jsdelivr.net/npm/lenis@1.3.15/dist/lenis.min.js'
+        ];
+        const pending = libraries.map(src => new Promise(resolve => {
+          const script = el('script');
+          script.async = false;
+          script.src = src;
+          script.onload = script.onerror = resolve;
+          document.head.append(script);
+        }));
+        Promise.all(pending).then(() => {
+          if (entered && ((!activeTimeline && window.ScrollTrigger) || (!smoothScroll && window.Lenis))) setupScroll();
+        });
+      }
+      const icon = (id, classes = 'i solid') => {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        const use = document.createElementNS(svg.namespaceURI, 'use');
+        svg.setAttribute('class', classes);
+        svg.setAttribute('aria-hidden', 'true');
+        use.setAttribute('href', '#' + id);
+        svg.append(use);
+        return svg;
+      };
+      function picture(container, path) {
+        if (!path) return;
+        const img = new Image();
+        img.alt = '';
+        img.onload = () => {
+          const previous = container.querySelector('svg, canvas, img');
+          if (!previous) return;
+          if (previous.matches('.tile-art')) img.className = 'tile-art';
+          previous.replaceWith(img);
+        };
+        img.src = path;
+      }
+      const absoluteURL = url => !url || /^(?:https?:|\.\.?\/|\/)/i.test(url) ? url : 'https://' + url;
+      const external = (node, url) => {
+        node.href = absoluteURL(url);
+        node.target = '_blank';
+        node.rel = 'noopener noreferrer';
+        node.dataset.cursor = 'VIEW';
+        return node;
+      };
+      const storage = {
+        read(key, fallback) {
+          try { return localStorage.getItem('nguyenparis.' + key) ?? fallback; }
+          catch { return fallback; }
+        },
+        write(key, value) {
+          try { localStorage.setItem('nguyenparis.' + key, String(value)); } catch {}
+        }
+      };
+      const page = $('#page');
+      const gate = $('#gate');
+      const clock = $('#clock');
+      const nameNode = $('#display-name');
+      const toast = $('#toast');
+      const pageTitle = '@' + config.discord.tag;
+      let entered = false;
+      let toastTimer;
+      let accent = 0;
+      let smoothScroll;
+      let activeTimeline;
+      let revealObserver;
+      let animationFrame;
+      function notify(message) {
+        clearTimeout(toastTimer);
+        toast.querySelector('span').textContent = message;
+        toast.classList.add('visible');
+        toastTimer = setTimeout(() => toast.classList.remove('visible'), 2350);
+      }
+      function populate() {
+        $('#full-name').textContent = config.name;
+        nameNode.textContent = config.name;
+        $('#tagline').textContent = config.tagline;
+        $('#city').textContent = config.location;
+        $('#handle').textContent = config.discord.tag;
+        $('.handle').setAttribute('aria-label', 'Sao chép tên Discord ' + config.discord.tag);
+        external($('.profile-link'), config.social.discord);
+        external($('.featured'), config.featured.url || config.website);
+        $('.site-name').textContent = config.featured.name;
+        $('.site-detail').textContent = config.featured.description || new URL($('.featured').href).hostname;
+        $$('.avatar').forEach(node => picture(node, config.images.avatar));
+        picture($('.site-mark'), config.images.logo);
+        picture($('.banner'), config.images.discordBanner);
+        const labels = { discord: 'Discord', locket: 'Locket', github: 'GitHub', instagram: 'Instagram', facebook: 'Facebook' };
+        Object.entries(config.social).forEach(([id, url]) => {
+          if (!url) return;
+          const link = external(el('a', 'round magnetic'), url);
+          link.setAttribute('aria-label', labels[id] || id);
+          link.append(icon(labels[id] ? id : 'globe'));
+          $('.socials').append(link);
+        });
+        $('#highlights-title').textContent = config.highlightsTitle;
+        config.highlights.forEach(item => {
+          const url = item.url || config.social[item.social];
+          if (!url) return;
+          const link = external(el('a', 'glass highlight'), url);
+          link.dataset.reveal = '';
+          const art = el('canvas', 'tile-art');
+          art.setAttribute('aria-hidden', 'true');
+          const text = el('span', 'tile-content');
+          const handle = link.pathname.split('/').filter(Boolean).pop();
+          const description = item.description || (item.social && handle ? '@' + handle : link.hostname);
+          const lines = el('span');
+          lines.append(el('strong', '', item.title), el('small', '', description));
+          text.append(icon(labels[item.social] ? item.social : 'globe'), lines);
+          link.append(art, text, icon('arrow', 'i arrow'));
+          $('.highlights').append(link);
+          picture(link, item.image);
+        });
+        const website = absoluteURL(config.website);
+        const contacts = [[new URL(website, document.baseURI).hostname, website], ['GitHub', absoluteURL(config.social.github)]];
+        if (config.email) contacts.push([config.email, config.email]);
+        contacts.forEach(([label, value]) => {
+          if (!value) return;
+          const button = el('button', '', label);
+          button.type = 'button';
+          button.setAttribute('aria-label', 'Sao chép ' + label);
+          button.dataset.press = '';
+          button.dataset.cursor = 'COPY';
+          button.append(icon('copy', 'i'));
+          button.addEventListener('click', () => copyText(value, label));
+          $('.copy-links').append(button);
+        });
+      }
+
+      function seededRandom(seed) {
+        let state = seed >>> 0;
+        return (low = 0, high = 1) => {
+          state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+          return low + (high - low) * state / 4294967296;
+        };
+      }
+      const noiseGrid = new Float32Array(256 * 256);
+      const noiseSeed = seededRandom(635);
+      for (let i = 0; i < noiseGrid.length; i++) noiseGrid[i] = noiseSeed(-1, 1);
+      function noise(x, y = 0) {
+        const xi = Math.floor(x), yi = Math.floor(y);
+        const a = (yi & 255) << 8, b = ((yi + 1) & 255) << 8;
+        const l = xi & 255, r = (xi + 1) & 255;
+        let u = x - xi, v = y - yi;
+        u = u * u * (3 - 2 * u);
+        v = v * v * (3 - 2 * v);
+        return mix(mix(noiseGrid[a + l], noiseGrid[a + r], u), mix(noiseGrid[b + l], noiseGrid[b + r], u), v);
+      }
+      function fractal(x, y) {
+        return noise(x, y) * .51 + noise(x * 2.16, y * 2.16) * .245 + noise(x * 4.7, y * 4.7) * .135 + noise(x * 9.4, y * 9.4) * .067 + noise(x * 20.9, y * 20.9) * .043;
+      }
+      function paper(canvas, width, height, scale = 1) {
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+        const c = canvas.getContext('2d');
+        c.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+        return c;
+      }
+      function ramp(c, x0, y0, x1, y1, colors) {
+        const gradient = c.createLinearGradient(x0, y0, x1, y1);
+        colors.forEach((color, i) => gradient.addColorStop(i / (colors.length - 1), color));
+        return gradient;
+      }
+      function glow(c, x, y, rx, ry, color, strength = 1) {
+        c.save();
+        c.translate(x, y);
+        c.scale(rx, ry);
+        c.globalAlpha *= strength;
+        const light = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+        light.addColorStop(0, color);
+        light.addColorStop(1, 'transparent');
+        c.fillStyle = light;
+        c.fillRect(-1, -1, 2, 2);
+        c.restore();
+      }
+      function disc(c, x, y, radius, color) {
+        c.fillStyle = color;
+        c.beginPath();
+        c.arc(x, y, radius, 0, tau);
+        c.fill();
+      }
+      function shape(c, points, color, stroke = 0) {
+        c.beginPath();
+        c.moveTo(points[0], points[1]);
+        for (let i = 2; i < points.length; i += 2) c.lineTo(points[i], points[i + 1]);
+        if (stroke) {
+          c.strokeStyle = color;
+          c.lineWidth = stroke;
+          c.stroke();
+        } else {
+          c.fillStyle = color;
+          c.fill();
+        }
+      }
+      function fillPath(c, path, color) {
+        c.fillStyle = color;
+        c.fill(new Path2D(path));
+      }
+      function starField(c, w, h, random, count, maxRadius, color) {
+        c.save();
+        for (let i = 0; i < count; i++) {
+          const x = random(0, w), y = random(0, h);
+          const radius = (.17 + Math.pow(random(), 6) * .83) * maxRadius;
+          c.globalAlpha = random(.16, .96);
+          if (radius > maxRadius * .77) {
+            glow(c, x, y, radius * 6, radius * 6, color, .29);
+            if (random() < .33) {
+              shape(c, [x, y - radius * 5, x + radius * .48, y - radius * .37, x + radius * 3.8, y, x + radius * .48, y + radius * .37, x, y + radius * 5, x - radius * .48, y + radius * .37, x - radius * 3.8, y, x - radius * .48, y - radius * .37], color);
+            }
+          }
+          disc(c, x, y, radius, color);
+        }
+        c.restore();
+      }
+      function lunarDisc(c, x, y, radius, tint = '#fbfaff') {
+        glow(c, x, y, radius * 7.6, radius * 7.6, tint, .14);
+        glow(c, x, y, radius * 3.5, radius * 3.5, tint, .36);
+        glow(c, x, y, radius * 1.6, radius * 1.6, tint, .52);
+        disc(c, x, y, radius, tint);
+        const size = Math.round(radius * 3);
+        const map = el('canvas');
+        const m = paper(map, size, size);
+        const image = m.createImageData(size, size);
+        const pixels = image.data;
+        for (let ry = 0; ry < size; ry++) {
+          for (let rx = 0; rx < size; rx++) {
+            const u = rx / size - .5, v = ry / size - .5;
+            const distance = Math.hypot(u, v) * 2;
+            if (distance > 1) continue;
+            const shadow = fractal(18 + u * 7, 11 + v * 7);
+            const crater = Math.pow(clamp((shadow + .33) * 1.3, 0, 1), 1.8);
+            pixels[(ry * size + rx) * 4 + 3] = (crater * 52 + 7 * distance) * clamp(8 - distance * 8, 0, 1);
+          }
+        }
+        m.putImageData(image, 0, 0);
+        c.drawImage(map, x - radius, y - radius, radius * 2, radius * 2);
+      }
+      function clouds(c, w, h, cx, cy, tone) {
+        const img = el('canvas');
+        const sw = Math.ceil(Math.min(w, 1450) * .82), sh = Math.ceil(h * .83);
+        const ctx = paper(img, sw, sh);
+        const cloud = ctx.createImageData(sw, sh);
+        const pixels = cloud.data;
+        for (let j = 0; j < sh; j++) {
+          const v = j / sh;
+          for (let i = 0; i < sw; i++) {
+            const u = i / sw;
+            const x = u * 6.8, y = v * 10.1;
+            const t = noise(x * .77, y * .8);
+            const f = fractal(x + 13.5 + t * .41, y * 1.54 + t * .56 + 7.1);
+            const distance = (u - cx) ** 2 * 7 + (v - cy) ** 2;
+            const exposure = .2 + .8 / (1 + distance * 6.5);
+            const density = clamp((f + .08) * 2.7, 0, 1);
+            const edge = Math.pow(1 - density, 1.3);
+            const p = 4 * (j * sw + i);
+            const shade = .16 + .78 * edge + .28 * (1 - v);
+            pixels[p] = shade * tone[0];
+            pixels[p + 1] = shade * tone[1];
+            pixels[p + 2] = shade * tone[2];
+            pixels[p + 3] = density * exposure * (190 + v * 80);
+          }
+        }
+        ctx.putImageData(cloud, 0, 0);
+        c.drawImage(img, 0, 0, w, h);
+      }
+      function pine(c, x, y, height, color, random) {
+        const width = height * random(.105, .22);
+        const tilt = random(-.055, .055) * height;
+        c.fillStyle = color;
+        c.beginPath();
+        c.moveTo(x + tilt, y - height);
+        for (let side = 1; side >= -1; side -= 2) {
+          for (let j = 1; j < 9; j++) {
+            const f = side === 1 ? j / 9 : 1 - j / 9;
+            const w = width * side * (f * .85 + .15);
+            const bx = x + tilt * (1 - f), by = y - height * (1 - f);
+            c.lineTo(bx + w * random(.29, .54), by - side * height * .09);
+            c.lineTo(bx + w * random(.8, 1.21), by + height * random(.03, .1));
+          }
+          if (side === 1) c.lineTo(x, y + height * .07);
+        }
+        c.fill();
+      }
+      function ridge(c, w, ground, top, color, growth, random, step = 1.4) {
+        const ridgeLine = [];
+        for (let x = -step; x <= w + step; x += step) ridgeLine.push(x, top(x / w) + random(-.6, .6));
+        c.fillStyle = color;
+        c.beginPath();
+        c.moveTo(-1, ground + 1);
+        for (let i = 0; i < ridgeLine.length; i += 2) c.lineTo(ridgeLine[i], ridgeLine[i + 1]);
+        c.lineTo(w + step, ground + 1);
+        c.fill();
+        if (!growth) return;
+        for (let i = 0; i < ridgeLine.length; i += 2) {
+          const x = ridgeLine[i], y = ridgeLine[i + 1];
+          const h = growth * (.3 + .75 * Math.abs(noise(x * .036, 86))) * random(.42, 1.4);
+          pine(c, x, y + h * .15, h, color, random);
+        }
+      }
+      function torii(c, x, y, size, ink) {
+        c.save();
+        c.translate(x, y);
+        c.scale(size / 120, size / 120);
+        c.fillStyle = ink;
+        for (const sign of [-1, 1]) {
+          c.save();
+          c.scale(sign, 1);
+          shape(c, [32, -90, 40, -90, 44, 2, 36, 2], ink);
+          shape(c, [35, -10, 44, -10, 45, 0, 34, 0], ink);
+          c.fillRect(31, -89, 11, 4);
+          c.fillRect(35, -14, 10, 2);
+          shape(c, [32.3, -83, 33.5, -83, 36.9, -12, 36.1, -12], '#a6a2ac50');
+          c.restore();
+        }
+        fillPath(c, 'M-71-101Q-42-95 0-95T71-101L66-94Q45-89 0-89T-66-94Z', ink);
+        fillPath(c, 'M-64-95Q-44-91 0-91T64-95L60-88Q36-85 0-85T-60-88Z', ink);
+        c.fillStyle = ink;
+        c.fillRect(-53, -71, 106, 4.8);
+        c.fillRect(-5.8, -88, 11.6, 18);
+        c.fillStyle = '#6f6770';
+        c.fillRect(-3.6, -84, 7.2, 11.6);
+        c.fillStyle = ink;
+        c.fillRect(-2.8, -83, 5.6, 10);
+        c.beginPath();
+        c.moveTo(-36, -65);
+        c.quadraticCurveTo(0, -54, 36, -65);
+        c.strokeStyle = ink;
+        c.lineWidth = 1.4;
+        c.stroke();
+        for (let i = -2; i <= 2; i++) {
+          const dx = i * 13, dy = -60 - i * i * .68;
+          shape(c, [dx, dy, dx - 1.7, dy + 3, dx, dy + 4, dx - 2.8, dy + 8], ink, 1.5);
+        }
+        c.restore();
+      }
+      function lake(c, w, h, horizon, cx, gateSize, random) {
+        const depth = h - horizon;
+        const source = el('canvas');
+        const s = paper(source, w, horizon, c.canvas.width / w);
+        s.drawImage(c.canvas, 0, 0, w, h);
+        c.fillStyle = ramp(c, 0, horizon, 0, h, ['#36373e', '#1e1e26', '#0a0a10']);
+        c.fillRect(0, horizon, w, depth + 1);
+        function reflect(image, startY, fromY, height, strength) {
+          const step = .82;
+          c.save();
+          for (let d = 0; d < height; d += step) {
+            const k = d / height;
+            const offset = random(-1, 1) * (1 + 12 * k) + Math.sin(d * .24) * (1 + 3 * k);
+            const sourceY = (fromY - d + random(-1, 1) * (k * 5 + 1.1)) * image.width / w;
+            c.globalAlpha = strength * random(.54, 1) * (1 - k * .56);
+            c.drawImage(image, 0, sourceY, image.width, 1.4, offset, startY + d, w, step + .67);
+          }
+          c.restore();
+        }
+        reflect(source, horizon, horizon, depth, .8);
+        glow(c, cx, horizon, w * .23, depth * 1.15, '#c0c0c8', .23);
+        glow(c, cx, horizon + depth * .42, w * .044, depth * .95, '#f5f6ff', .25);
+        c.save();
+        for (let i = 0; i < w * 6; i++) {
+          const u = random(), v = random();
+          const x = w * u, y = horizon + depth * v;
+          c.globalAlpha = random(.05, .41) * (1 - v * .4);
+          c.fillStyle = random() < .75 ? '#05060c' : '#8d8d9b';
+          c.fillRect(x, y, random(2, 25) * (.28 + v), random(.22, .79));
+        }
+        for (let i = 0; i < 1460; i++) {
+          const d = random();
+          const delta = random(-1, 1) * random() * w * (.068 + d * .095);
+          const x = cx + delta, y = horizon + depth * d;
+          const exposure = 1 - Math.min(1, Math.abs(delta) / (w * (.03 + d * .11)));
+          c.globalAlpha = random(.085, .92) * exposure ** 2 * (1 - d * .54);
+          c.fillStyle = '#fffdfd';
+          c.fillRect(x, y, random(1, 14) * (.25 + d), random(.26, 1.3));
+        }
+        c.restore();
+        const base = horizon + depth * .39;
+        const shrine = el('canvas');
+        const t = paper(shrine, w, gateSize * 1.07, c.canvas.width / w);
+        torii(t, cx, gateSize, gateSize, '#09090e');
+        reflect(shrine, base, gateSize, Math.min(gateSize * .98, h - base), .84);
+        c.drawImage(shrine, 0, base - gateSize, w, gateSize * 1.07);
+        for (const side of [-1, 1]) {
+          const x = cx + side * gateSize / 3;
+          glow(c, x, base, gateSize * .32, 2, '#0b0b11', .8);
+          for (let i = 0; i < 13; i++) {
+            c.fillStyle = random() < .68 ? '#16161ed9' : '#c9c9d859';
+            c.fillRect(x + random(-12, 8), base + random(-1, 5), random(2, 23), random(.4, 1));
+          }
+        }
+      }
+      function nightScene(c, w, h, random, compact = false) {
+        const cx = w * .502, cy = h * (compact ? .073 : .174);
+        const horizon = h * .688;
+        c.fillStyle = ramp(c, 0, 0, 0, horizon, ['#0a0a10', '#111219', '#202129', '#46464f', '#81828b']);
+        c.fillRect(0, 0, w, h);
+        glow(c, cx, h * .54, w * .37, h * .61, '#d5d6de', .18);
+        starField(c, w, h * .58, random, Math.floor(w * h / 810), 1.47, '#f5f6ff');
+        lunarDisc(c, cx, cy, compact ? Math.min(h * .032, w * .052) : clamp(h * .044, 26, w * .056));
+        clouds(c, w, h * .62, .502, cy / (h * .62), [183, 184, 197]);
+        const heights = [.291, .372, .446, .508, .568, .631];
+        const palettes = [['#2f3039', '#81828a'], ['#24252e','#60616c'], ['#1b1c24','#44454f'], ['#12121a','#30313a'], ['#0d0e14','#22232b'], ['#08090f','#12121a']];
+        heights.forEach((outer, j) => {
+          const colors = palettes[j];
+          const base = j < 3 ? .54 + j * .038 : .618 + (j - 3) * .034;
+          const line = u => {
+            const center = .50 + (j % 2 ? -.025 : .018);
+            const d = Math.abs(u - center) * 2;
+            const t = Math.pow(Math.min(1, d * 1.29), .83);
+            const n = fractal(u * (5.8 + j * 1.35), 2.5 + j * 14.18);
+            const texture = fractal(u * 51.1, 29.8 + j * 3.8);
+            const shift = (n * (.19 - j * .022) + texture * .021) * (.33 + t * .82);
+            return Math.min(horizon, h * (mix(base, outer, t) + shift));
+          };
+          const level = j === 5 ? horizon * .999 : horizon;
+          const gradient = ramp(c, 0, h * (outer + .02), 0, level, colors);
+          ridge(c, w, level, line, gradient, [0, 0, 6, 14, 24, 12][j], random, j < 3 ? 1.05 : 2.5);
+          if (j < 5) {
+            const mist = ramp(c, 0, level - h * .17, 0, level, ['#cdd0dc00', '#d0d1dc0a', '#d2d3de45']);
+            c.fillStyle = mist;
+            c.fillRect(0, level - h * .17, w, h * .17);
+            for (let k = 0; k < 19; k++) {
+              const x = random(0, w);
+              glow(c, x, mix(line(x / w), horizon, random(.32, .87)), random(w * .048, w * .24), random(4, 31), '#c8cad6', random(.012, .065));
+            }
+          }
+        });
+        for (let k = 0; k < 42; k++) {
+          const x = w * random(.02, .98);
+          if (Math.abs(x - cx) < w * .105) continue;
+          const y = horizon - random(2, 15);
+          glow(c, x, y, 18, 8, '#ece0e5', .18);
+          for (let j = 0; j < 6; j++) {
+            const dx = x + random(-14, 17), dy = y + random(-2, 2);
+            c.fillStyle = random() < .62 ? '#e6dce7cb' : '#b9b9c594';
+            c.fillRect(dx, dy, random(.6, 2.35), random(.5, 1.65));
+          }
+        }
+        lake(c, w, h, horizon, cx, Math.min(w * .119, h * .138), random);
+        for (const side of [-1, 1]) {
+          c.save();
+          if (side === -1) { c.translate(w, 0); c.scale(-1, 1); }
+          const bank = u => h * (.754 + Math.pow(u, .9) * .71) + 33 * fractal(u * 24, 3.6);
+          ridge(c, w * .37, h, u => bank(u * .37), '#06060b', 0, random, 3);
+          for (let n = 0; n < 60; n++) {
+            const u = random(0, .185), treeHeight = h * random(.065, .235) * (1 - u * 4.9);
+            pine(c, w * u, bank(u) + treeHeight * .08, treeHeight, '#07070d', random);
+          }
+          for (let n = 0; n < 190; n++) {
+            const x = random(0, w * .38), y = bank(x / w) + random(0, 37), height = random(7, 73);
+            shape(c, [x, y, x + random(-12, 16), y - height, x + 2.5, y + 5], '#06060b');
+          }
+          c.restore();
+        }
+      }
+
+      function flowerSprites(theme) {
+        const random = seededRandom(1509);
+        const flowers = [];
+        for (let i = 0; i < 21; i++) {
+          const sprig = el('canvas');
+          const c = paper(sprig, 80, 80);
+          c.translate(40, 40);
+          const sideView = i % 3 === 0;
+          const shade = i % 7;
+          const dark = theme ? '#562c44' : '#24242c';
+          const mid = theme ? ['#5d374e', '#7e4660', '#a05e77', '#cf819d', '#e398b1', '#ffc0ce', '#ffd9df'] : ['#35353e', '#53535e', '#757580', '#9898a3', '#bcbcc5', '#e1e1e7', '#f5f5f7'];
+          const light = theme ? ['#9d5b77', '#b5718c', '#d992a9', '#f3afc3', '#ffd0d7', '#ffe0e6', '#ffeded'] : ['#676771', '#8b8b95', '#b4b4bb', '#cecdd7', '#e0e0ea', '#f5f5fb', '#ffffff'];
+          const angle = random(0, tau);
+          const count = sideView ? 4 : 5;
+          c.scale(1, random(.73, 1));
+          for (let j = 0; j < count; j++) {
+            c.save();
+            c.rotate(sideView ? (-.96 + j * .64) : angle + j * tau / count + random(-.1, .1));
+            c.scale(random(.85, 1.11), random(.8, 1));
+            const petal = new Path2D('M0 1Q-17-10-15-24Q-14-34-5-35Q-3-35 0-30Q2-36 5-35Q15-35 15-23Q15-9 0 1Z');
+            c.fillStyle = ramp(c, 0, 0, 3, -35, [dark, mid[shade], light[shade]]);
+            c.fill(petal);
+            c.strokeStyle = '#ffffff68';
+            c.lineWidth = .85;
+            c.stroke(petal);
+            for (let k = -1; k <= 1; k++) shape(c, [0, 0, 3 * k, -13, 9 * k, -26], '#2c19233d', .9);
+            c.restore();
+          }
+          for (let j = 0; j < 13; j++) {
+            const a = sideView ? random(-2.85, -.4) : random(0, tau);
+            const radius = random(5, 13), x = radius * Math.cos(a), y = radius * Math.sin(a);
+            shape(c, [0, 0, x, y], '#341f2a', 1);
+            disc(c, x, y, random(.9, 1.9), light[shade]);
+          }
+          flowers.push(sprig);
+        }
+        return flowers;
+      }
+      const blossomCache = new Map();
+      function sakuraBranch(c, points, thickness, size, density, random, pink = false) {
+        if (!blossomCache.has(pink)) blossomCache.set(pink, flowerSprites(pink));
+        const flowers = blossomCache.get(pink);
+        const bark = pink ? '#23141f' : '#090910';
+        const leaf = pink ? '#613349' : '#393941';
+        const lit = pink ? '#e5a6b9' : '#dedeea';
+        const clusters = [];
+        const wood = (x0, y0, x1, y1, width, bend, endWidth) => {
+          const dx = x1 - x0, dy = y1 - y0;
+          const length = Math.hypot(dx, dy) || 1;
+          const nx = -dy / length, ny = dx / length;
+          const sides = [[], []];
+          const steps = clamp(Math.ceil(length / 8), 3, 22);
+          for (let i = 0; i <= steps; i++) {
+            const u = i / steps;
+            const radius = mix(width, endWidth, u) * random(.86, 1.1) * .5;
+            const shift = (i === steps || !i) ? 0 : Math.sin(u * Math.PI) * bend + random(-1, 1) * Math.min(radius * .37, 2.65);
+            const x = x0 + dx * u, y = y0 + dy * u;
+            sides[0].push(x + nx * (shift - radius), y + ny * (shift - radius));
+            sides[1].unshift(x + nx * (shift + radius), y + ny * (shift + radius));
+          }
+          shape(c, sides[0].concat(sides[1]), bark);
+          if (width > 3) {
+            c.save();
+            c.globalAlpha *= .32;
+            shape(c, sides[0], leaf, Math.min(width / 4, 3.5));
+            if (width > 11) shape(c, sides[1], lit, .9);
+            c.restore();
+          }
+        };
+        const twig = (x, y, angle, length, width, depth) => {
+          const tx = x + Math.cos(angle) * length, ty = y + Math.sin(angle) * length;
+          wood(x, y, tx, ty, width, length * random(-.14, .14), width * .26);
+          if (depth > 0) {
+            const sides = random() < .65 ? 3 : 2;
+            for (let k = 0; k < sides; k++) {
+              const at = k ? random(.43, .93) : .98;
+              const direction = k ? (k % 2 === 0 ? 1 : -1) * random(.43, 1.19) : random(-.5, .54);
+              twig(mix(x, tx, at), mix(y, ty, at), angle + direction, length * random(.44, .77), Math.max(.8, width * .46), depth - 1);
+            }
+          }
+          if (depth <= 1 && random() < .92) clusters.push([tx, ty, random(.51, 1.23), random()]);
+          if (depth === 0 && random() < .58) clusters.push([mix(x, tx, .48), mix(y, ty, .48), random(.38, .82), random()]);
+        };
+        const segments = points.length / 2 - 1;
+        for (let k = 0; k < segments; k++) {
+          const x = points[2 * k], y = points[2 * k + 1], tx = points[2 * k + 2], ty = points[2 * k + 3];
+          const thick = thickness * (1 - k / segments) ** 1.45;
+          const thin = Math.max(.65, thickness * (1 - (k + 1) / segments) ** 1.45);
+          wood(x, y, tx, ty, thick, random(-.17, .17) * Math.hypot(tx - x, ty - y), thin);
+          disc(c, x, y, thick * .5, bark);
+          const angle = Math.atan2(ty - y, tx - x);
+          const count = Math.ceil(Math.hypot(tx - x, ty - y) / (size * 2.73)) + 1;
+          for (let j = 0; j < count; j++) {
+            const at = (j + random(.09, .97)) / count;
+            const sign = j % 2 === 1 ? -1 : 1;
+            const len = size * random(1.6, 4.5) * (1 - k / segments * .36);
+            const depth = random() < .59 ? 1 : 2;
+            twig(mix(x, tx, at), mix(y, ty, at), angle + sign * random(.5, 1.42), len, Math.max(1.1, thick * random(.08, .21)), depth);
+          }
+        }
+        clusters.sort((a, b) => a[3] - b[3]);
+        for (const [x, y, scale, light] of clusters) {
+          const radius = scale * size;
+          const quantity = Math.ceil(random(2.2, 7.2) * density);
+          for (let i = 0; i < quantity; i++) {
+            const a = random(0, tau), d = radius * random(.16, 1.23);
+            const px = x + Math.cos(a) * d, py = y + Math.sin(a) * d * .83;
+            shape(c, [x, y, px, py], leaf, .66);
+            const diameter = radius * random(.5, 1.39);
+            c.save();
+            c.translate(px, py);
+            c.rotate(a + random(-.7, .7));
+            if (random() < .19) {
+              c.scale(diameter * .21, diameter * .68);
+              fillPath(c, 'M0 0 Q-1.4-.6 0-1.5Q1.5-.6 0 0', random() < .6 ? leaf : bark);
+            } else {
+              const tone = clamp(Math.floor(light * 5.6 + random(-1.7, 2.2)), 0, 6);
+              const sprite = flowers[tone + 7 * Math.floor(random(0, 3))];
+              c.drawImage(sprite, -diameter * .5, -diameter * .5, diameter, diameter);
+            }
+            c.restore();
+          }
+        }
+      }
+      function frameBlossoms(c, w, h) {
+        const random = seededRandom(92401);
+        const m = w < h;
+        const unit = clamp(w / 90, 11, 19);
+        const branch = (coordinates, girth, size, density) => {
+          const points = coordinates.map((value, i) => value * (i % 2 ? h : w));
+          sakuraBranch(c, points, girth * unit, size * unit, density, random);
+        };
+        branch([-.05, .24, .016, .166, .057, .155, .107, .101, .191, .084, .224, .045, .298, .063, .341, .036, .383, .057], 2.35, 1.05, 1.33);
+        branch([-.012, .103, .041, .067, .087, .076, .124, .021, .186, -.018], 1.83, 1.16, 1.5);
+        c.save();
+        if (w < 1300) c.translate(-w * .046, 0);
+        branch([-.032, .106, .009, .169, .015, .222, .047, .264, .036, .316, .079, .387], 1.53, .83, 1);
+        c.restore();
+        branch([1.04, .16, .968, .115, .937, .12, .892, .068, .829, .049, .781, .067, .753, .044, .696, .095], 2.12, .92, 1.17);
+        branch([1.018, .02, .98, .113, .95, .144, .937, .184, .886, .222], 1.55, .88, .98);
+        if (!m) {
+          branch([1.03, .242, .991, .27, .982, .33, .96, .35, .937, .414], .91, .73, 1.21);
+          branch([1.028, .98, .978, .91, .966, .844, .91, .788, .892, .754], 1.45, .93, 1.22);
+          branch([-.026, .927, .013, .82, .04, .798, .053, .74, .097, .702], 1.32, .92, .92);
+        }
+      }
+      const landscape = $('#landscape');
+      const branches = $('#branches');
+      let backgroundImage;
+      function drawScenery() {
+        const aspect = innerWidth / innerHeight;
+        const w = clamp(890 * aspect, 650, 1700), h = Math.round(w / aspect);
+        const scale = Math.min(1.95, Math.max(1, innerWidth * 1.07 * devicePixelRatio / w), Math.sqrt(4200000 / (w * h)));
+        const ctx = paper(landscape, w, h, scale);
+        const front = paper(branches, w, h, scale);
+        if (backgroundImage) {
+          const ratio = Math.max(w / backgroundImage.width, h / backgroundImage.height);
+          const width = backgroundImage.width * ratio, height = backgroundImage.height * ratio;
+          ctx.drawImage(backgroundImage, (w - width) / 2, (h - height) / 2, width, height);
+          ctx.fillStyle = '#07070a57';
+          ctx.fillRect(0, 0, w, h);
+        } else {
+          nightScene(ctx, w, h, seededRandom(2271), innerWidth < 760);
+          frameBlossoms(front, w, h);
+        }
+      }
+      function pagoda(c, x, y, size, color) {
+        c.save();
+        c.translate(x, y);
+        c.scale(size / 100, size / 100);
+        shape(c, [-1, -77, 0, -107, 1, -77], color);
+        for (let i = 0; i < 6; i++) disc(c, 0, -96 + i * 2.01, 1.25 + i * .085, color);
+        for (let i = 0; i < 5; i++) {
+          const dy = -76 + i * 15, span = 18.5 + i * 2.05;
+          c.save();
+          c.translate(0, dy);
+          c.scale(span / 24, 1);
+          c.fillStyle = color;
+          c.fillRect(-12, 1, 24, 18);
+          c.fillRect(-15.4, 7.2, 30.8, 1.4);
+          c.fillRect(-14.2, 10.4, 28.4, 2.1);
+          fillPath(c, 'M0-7Q-19 6-26 1Q-22 6-13 6.5H13Q22 6 26 1Q19 6 0-7', color);
+          c.fillStyle = '#ffafbc';
+          for (let j = -3; j < 4; j++) c.fillRect(j * 3.1 - .73, 6.7, 1.37, 2.5);
+          c.restore();
+        }
+        c.restore();
+      }
+      function drawBanner(c, w, h, random) {
+        const glowX = w * .816;
+        c.fillStyle = ramp(c, 0, 0, 0, h, ['#332232', '#ad627e', '#543047']);
+        c.fillRect(0, 0, w, h);
+        glow(c, glowX, h * .45, w * .35, h, '#ff9bb9', .66);
+        starField(c, w, h * .75, random, 157, 1.4, '#fff0e9');
+        lunarDisc(c, glowX, h * .447, h * .291, '#ffd3dc');
+        for (let i = 0; i < 62; i++) {
+          glow(c, random(w * .45, w), random(0, h * .87), random(8, 76), random(1, 3), '#ffe6e4', random(.04, .35));
+        }
+        ['#a85372', '#72354f', '#412037'].forEach((color, i) => {
+          const line = x => h * (.52 + i * .095 + fractal(9 * x, i * 9 + 2) * .215 + Math.sin(12 * x) * .046);
+          ridge(c, w, h, line, color, i * 2.9, random);
+          glow(c, glowX, h * (.74 + i * .082), w * .42, h * .15, '#f4a3b7', .5);
+        });
+        pagoda(c, w * .843, h * .89, h * .627, '#211321');
+        ridge(c, w, h, x => h * (.91 + .15 * fractal(x * 7, 59) - .21 * Math.abs(Math.sin(9.7 * x))), '#1c131e', 12, random, 1.8);
+        for (let i = 0; i < 20; i++) {
+          pine(c, w * random(.918, 1), h * .97, random(23, 73), '#18101b', random);
+        }
+        sakuraBranch(c, [w * 1.02, h * .42, w * .964, h * .202, w * .948, h * .13, w * .871, h * .067, w * .818, -.6], 11, h * .043, .94, random, true);
+        sakuraBranch(c, [w * .43, h + 12, w * .521, h * .85, w * .6, h * .83, w * .648, h * .684], 6, h * .039, .94, random, true);
+        flyingPetals(c, w, h, 44, random);
+      }
+      function flyingPetals(c, w, h, count, random) {
+        for (let i = 0; i < count; i++) {
+          c.save();
+          c.translate(random(w * .47, w), random(0, h));
+          c.rotate(random(-1.5, .5));
+          c.scale(random(.46, 1.56), random(.4, 1.14));
+          fillPath(c, 'M-3 0Q-1-3 3-1Q1 2-3 0', random() < .5 ? '#ffcdd9e0' : '#e985aba8');
+          c.restore();
+        }
+      }
+      function neonCity(c, w, h, scene, random) {
+        const twilight = scene === 'twilight';
+        const moonX = w * (twilight ? .35 : .648);
+        const sky = twilight ? ['#121124','#50385d','#e58f99','#ffb28f'] : ['#291933','#894461','#ec90ad','#ffcabc'];
+        c.fillStyle = ramp(c, 0, 0, 0, h * .79, sky);
+        c.fillRect(0, 0, w, h);
+        starField(c, w, h * .63, random, 262, 1.76, '#fff0ee');
+        lunarDisc(c, moonX, h * .312, Math.min(h, w) * .108, '#ffe5e6');
+        for (let j = 0; j < 29; j++) {
+          const ux = random(-.18, .91), uy = random(.06, .64);
+          const length = w * random(.1, .46);
+          const height = h * random(.003, .081);
+          const y = h * uy;
+          c.save();
+          c.globalAlpha = random(.29, .83);
+          const shadow = twilight ? '#342640' : '#783d5e';
+          c.fillStyle = ramp(c, 0, y - height * 1.3, 0, y + 3, [shadow, '#f187af', '#ffcfcc']);
+          c.beginPath();
+          c.moveTo(ux * w, y);
+          for (let i = 0; i <= 55; i++) {
+            const v = i / 55;
+            const top = Math.sin(v * Math.PI) * (1 + fractal(v * 7, j * 4.2));
+            c.lineTo(ux * w + length * v, y - height * top);
+          }
+          c.fill();
+          c.restore();
+        }
+        for (let j = 0; j < 4; j++) {
+          const color = ['#af607e','#6f3b5b','#3f233e','#191325'][j];
+          let x = -6;
+          while (x < w) {
+            const width = random(8, 28) * (1 + j * .44);
+            const y = h * (.61 + j * .079 - .12 * Math.abs(x / w - .5)) - random(-9, 20);
+            c.fillStyle = color;
+            c.fillRect(x, y, width + .5, h - y);
+            c.fillRect(x + 2, y - random(2, 8), width * .4, 10);
+            if (random() > .55) c.fillRect(x + width * .52, y - 15, 1.3, 16);
+            for (let col = 0; col < width - 6; col += 5) {
+              for (let row = 0; row < 6; row++) {
+                if (random() < .65) continue;
+                c.fillStyle = random() < .84 ? '#feacbbad' : '#ffe4c9';
+                c.fillRect(x + col + 2, y + 5 + row * 7.5, 2.3, random(1, 4.3));
+              }
+            }
+            x += width;
+          }
+        }
+        if (twilight) { c.translate(w, 0); c.scale(-1, 1); }
+        function pole(x, y, scale) {
+          c.save();
+          c.translate(x, y);
+          c.scale(scale, scale);
+          c.rotate(-.039);
+          const ink = '#120e1b';
+          c.fillStyle = ink;
+          c.fillRect(-3, -12, 6, h * 2.5);
+          for (let j = 0; j < 3; j++) {
+            const y0 = j * 21;
+            c.fillRect(-34, y0, 68, 3.6);
+            c.fillRect(-19, y0 - 8, 3.7, 9);
+            c.fillRect(26, y0 - 8, 3.7, 9);
+            shape(c, [-26, y0, 0, y0 + 18, 22, y0], ink, 1.7);
+          }
+          c.fillRect(5, 48, 15, 24);
+          c.fillRect(-12, 15, 10, 16);
+          for (let j = 0; j < 8; j++) {
+            const x0 = j % 2 === 0 ? -17 : 26;
+            const y0 = Math.round(j / 2) * 21 - 6;
+            c.beginPath();
+            c.moveTo(-w, y0 - 32 - j * 7);
+            c.quadraticCurveTo(-w / 2, y0 + 94, x0, y0);
+            c.quadraticCurveTo(w * .41, y0 + 166 - j * 6, w, y0 + 42 - j * 8);
+            c.strokeStyle = ink;
+            c.lineWidth = j % 3 === 0 ? 1.8 : .86;
+            c.stroke();
+          }
+          c.restore();
+        }
+        pole(w * .815, h * .588, .47);
+        pole(w * .235, h * .251, 1);
+        sakuraBranch(c, [w + 2, h * .31, w * .94, h * .19, w * .902, h * .13, w * .75, h * .064, w * .67, 1], 12, 9, .85, random, true);
+        c.fillStyle = ramp(c, 0, h * .6, 0, h, ['#07070d00', '#07070d82']);
+        c.fillRect(0, h * .6, w, h * .4);
+        flyingPetals(c, w, h, 32, random);
+      }
+      function illustration(canvas, scene, w, h, scale = 1.6) {
+        const random = seededRandom(9691);
+        const c = paper(canvas, w, h, scale);
+        if (scene === 'banner') drawBanner(c, w, h, random);
+        else if (scene === 'lake') {
+          nightScene(c, w, h, random);
+          c.fillStyle = '#b49be32b';
+          c.fillRect(0, 0, w, h);
+          sakuraBranch(c, [-8, h * .28, w * .08, h * .137, w * .24, h * .09, w * .32, 4], 12, 7.8, 1, random, true);
+          sakuraBranch(c, [w + 7, h * .43, w * .945, h * .287, w * .92, h * .145, w * .85, h * .06, w * .79, 5], 10, 8.7, 1.1, random, true);
+        } else neonCity(c, w, h, scene, random);
+      }
+
+      const digitShapes = [
+        'M8 6.1C4.6 6.1 3.4 9.3 3.4 13.5S4.6 20.9 8 20.9 12.6 17.7 12.6 13.5 11.4 6.1 8 6.1Z',
+        'M4.1 9.1 8.8 6.1V20.7M4.2 20.7H13',
+        'M3.9 7.5C7.6 4.9 12.2 6.1 12.2 9.5Q12.2 11.8 9.8 14.1L3.6 20.7H12.7',
+        'M4.1 7.4C6.8 5.4 12.1 5.4 12.1 9.7 12.1 12.3 10 13 7.3 13.1 9.9 13 12.6 13.9 12.6 17 12.6 21 7.4 22.2 3.6 19.8',
+        'M11.3 20.9V5.9L2.7 16.8H13.4',
+        'M12 6.3H4.7L4.1 12.8C8.5 10.5 12.7 12.3 12.7 16.2 12.7 20 8.3 22.5 3.8 19.7',
+        'M11.8 6.7C7.4 4.5 3.3 7.9 3.3 14.8 3.3 19 5.4 20.9 8.3 20.9 14.7 20.9 14.3 11.7 8.4 11.7 5.2 11.7 3.4 13.7 3.4 16.1',
+        'M3.4 6.3H12.8L5.8 20.8',
+        'M8 13.2C2.4 13.2 2.4 6.1 8 6.1S13.6 13.2 8 13.2C1.7 13.2 1.7 20.9 8 20.9S14.3 13.2 8 13.2Z',
+        'M4.2 20.3C8.6 22.5 12.7 19.1 12.7 12.2 12.7 8 10.6 6.1 7.7 6.1 1.3 6.1 1.7 15.3 7.6 15.3 10.8 15.3 12.6 13.3 12.6 10.9'
+      ];
+      const clockFormat = new Intl.DateTimeFormat('en-GB', {
+        timeZone: config.timezone, hourCycle: 'h23', hour: '2-digit', minute: '2-digit',
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+      const dateFormat = new Intl.DateTimeFormat('sv-SE', { timeZone: config.timezone });
+      let clockTimer;
+      function syncClock() {
+        clearTimeout(clockTimer);
+        const now = new Date();
+        const values = Object.fromEntries(clockFormat.formatToParts(now).map(part => [part.type, part.value]));
+        const time = `${values.hour}:${values.minute}`;
+        if (clock.dataset.time !== time) {
+          clock.dataset.time = time;
+          const digits = clock.querySelector('time');
+          digits.textContent = time;
+          digits.dateTime = time;
+          $$('.numerals path').forEach((path, index) => {
+            if (index === 2) return;
+            path.setAttribute('d', digitShapes[Number(time[index])]);
+            path.setAttribute('stroke-width', time[index] === '4' ? '4.15' : '4.75');
+          });
+          clock.setAttribute('aria-label', time + ' · Giờ Việt Nam · Đổi màu');
+        }
+        const day = $('#date');
+        const today = dateFormat.format(now);
+        if (day.dateTime !== today) {
+          day.textContent = `${values.weekday} ${Number(values.day)} ${values.month}`;
+          day.dateTime = today;
+        }
+        clockTimer = setTimeout(syncClock, 60035 - (now.getTime() % 60000));
+      }
+      function typeLoop(text, minLength, delay, write, selected) {
+        const letters = typeof Intl.Segmenter === 'function'
+          ? Array.from(new Intl.Segmenter('vi', { granularity: 'grapheme' }).segment(text), p => p.segment)
+          : Array.from(text.normalize('NFC'));
+        let timer, index = letters.length, step = -1;
+        function tick() {
+          if (document.hidden || reduce.matches || !entered) return;
+          const selection = window.getSelection();
+          if (selected && selection && !selection.isCollapsed && selection.containsNode(selected, true)) {
+            timer = setTimeout(tick, 600);
+            return;
+          }
+          index += step;
+          write(letters.slice(0, index).join(''), index !== letters.length);
+          let wait = step > 0 ? 82 : 46;
+          if (index <= minLength) { step = 1; wait = 240; }
+          if (index >= letters.length) { step = -1; wait = delay; }
+          timer = setTimeout(tick, wait);
+        }
+        return running => {
+          clearTimeout(timer);
+          index = letters.length;
+          step = -1;
+          write(text, false);
+          if (running && !reduce.matches) timer = setTimeout(tick, delay);
+        };
+      }
+      const typeName = typeLoop(config.name, 0, 7600, (value, typing) => {
+        if (nameNode.textContent !== value) nameNode.textContent = value;
+        nameNode.classList.toggle('typing', typing);
+      }, nameNode);
+      const typeTitle = typeLoop(pageTitle, 1, 4100, value => {
+        document.title = value;
+      });
+      function updateTyping() {
+        const on = entered && !document.hidden;
+        typeName(on);
+        if (entered) typeTitle(on);
+      }
+      function setAccent(index) {
+        accent = index % config.accents.length;
+        const palette = config.accents[accent];
+        root.style.setProperty('--accent', palette.color);
+        root.style.setProperty('--bright', palette.bright);
+      }
+      function readLikes() {
+        const liked = storage.read('liked', '0') === '1';
+        $('#like').setAttribute('aria-pressed', String(liked));
+        $('#likes').textContent = liked ? '1' : '0';
+      }
+      function countVisit() {
+        const count = Math.max(0, parseInt(storage.read('views', '0'), 10) || 0) + 1;
+        $('#views').textContent = count.toLocaleString('vi-VN');
+        storage.write('views', count);
+      }
+      window.addEventListener('storage', event => {
+        if (event.key === 'nguyenparis.liked') readLikes();
+        if (event.key === 'nguyenparis.views') $('#views').textContent = Number(event.newValue || 0).toLocaleString('vi-VN');
+      });
+
+      const tapeCache = new Map();
+      const trackTempo = index => clamp(Number(config.tracks[index].bpm) || 80, 52, 140);
+      const releaseThread = () => new Promise(resolve => setTimeout(resolve, 0));
+      async function makeTape(index) {
+        const scores = [
+          [[41, 52, 57, 60, 67], [45, 52, 55, 60, 64], [40, 50, 55, 59, 62], [43, 50, 53, 59, 64], [38, 53, 57, 60, 64], [41, 52, 55, 60, 69], [48, 55, 59, 62, 64], [43, 53, 57, 60, 64]],
+          [[39, 50, 55, 58, 65], [46, 53, 57, 62, 65], [41, 51, 55, 60, 65], [43, 53, 58, 62, 69], [36, 51, 55, 58, 62], [39, 53, 55, 58, 62], [46, 53, 57, 60, 65], [41, 51, 58, 60, 67]],
+          [[42, 53, 58, 61, 68], [46, 53, 56, 61, 65], [44, 54, 58, 60, 63], [41, 51, 56, 60, 63], [39, 54, 58, 61, 65], [46, 56, 61, 65, 68], [42, 53, 56, 61, 65], [44, 51, 54, 58, 63]]
+        ];
+        const voice = index % scores.length;
+        const random = seededRandom(570 + voice);
+        const rate = 24000, beat = 60 / trackTempo(index);
+        const length = Math.round(64 * beat * rate);
+        const buffer = new AudioBuffer({ numberOfChannels: 2, length, sampleRate: rate });
+        const left = buffer.getChannelData(0), right = buffer.getChannelData(1);
+        const bank = new Map();
+        let sliceStart = performance.now();
+        async function cooperate() {
+          if (performance.now() - sliceStart < 5) return;
+          await releaseThread();
+          sliceStart = performance.now();
+        }
+        function instrument(note, kind) {
+          const key = note + ':' + kind;
+          if (bank.has(key)) return bank.get(key);
+          const frequency = 440 * 2 ** ((note - 69) / 12);
+          const seconds = { felt: 4.1, chime: 3.65, bass: 2.73, kick: .49, brush: .31, hat: .13 }[kind];
+          const sample = new Float32Array(Math.floor(rate * seconds));
+          const increment = tau * frequency / rate;
+          const sin = Math.sin, exp = Math.exp;
+          let phase = 0, previous = 0, filtered = 0;
+          for (let i = 0; i < sample.length; i++) {
+            const t = i / rate, w = increment * i;
+            let value;
+            if (kind === 'felt') {
+              const keyTone = sin(w + .48 * exp(-6 * t) * sin(2.001 * w)) + .32 * sin(w * 1.00191) + .12 * sin(2.0024 * w);
+              value = keyTone * exp(-1.26 * t) * (1 - exp(-72 * t));
+            } else if (kind === 'chime') {
+              const tone = sin(w + .225 * sin(w * 3.004)) + .24 * sin(w * 1.0027) + .08 * sin(w * 4.004);
+              value = tone * exp(-1.61 * t) * (1 - exp(-101 * t));
+            } else if (kind === 'bass') {
+              value = (sin(w) + .17 * sin(2 * w)) * exp(-1.49 * t) * (1 - exp(-24 * t));
+            } else if (kind === 'kick') {
+              phase += tau * (47 + 91 * exp(-32 * t)) / rate;
+              value = sin(phase) * exp(-10.8 * t) * (1 - exp(-530 * t));
+            } else {
+              const white = random(-1, 1);
+              filtered = .72 * filtered + .28 * white;
+              value = kind === 'hat' ? .4 * (white - previous) * exp(-39 * t) : (filtered + .16 * sin(1118 * t)) * exp(-18 * t);
+              previous = white;
+            }
+            sample[i] = value * Math.min(1, (sample.length - i) / 960);
+          }
+          bank.set(key, sample);
+          return sample;
+        }
+        for (const chord of scores[voice]) {
+          instrument(chord[0], 'bass');
+          await cooperate();
+          for (const note of chord.slice(1)) {
+            instrument(note, 'felt');
+            await cooperate();
+            instrument(note + 12, 'chime');
+            await cooperate();
+          }
+        }
+        function sound(kind, note, when, gain, pan) {
+          const sample = instrument(note, kind);
+          const start = Math.round(when * beat * rate);
+          const a = gain * (1 - pan), b = gain * (1 + pan);
+          let position = (start + length) % length;
+          for (let i = 0; i < sample.length; i++) {
+            left[position] += sample[i] * a;
+            right[position] += sample[i] * b;
+            if (++position === length) position = 0;
+          }
+        }
+        for (let bar = 0; bar < 16; bar++) {
+          const t = bar * 4, chord = scores[voice][bar % 8];
+          const strength = random(.86, 1.05);
+          sound('bass', chord[0], t, .166, 0);
+          for (let i = 1; i < chord.length; i++) {
+            sound('felt', chord[i], t + i * .032 + random(0, .021), .068 * strength, (i - 2.4) * .13);
+          }
+          if (bar % 4 !== 3) {
+            sound('felt', chord[bar % 3 + 1], t + 2.55, .057, .2);
+            sound('felt', chord[3], t + 2.59, .037, -.24);
+          }
+          const steps = bar % 4 === 0 ? [1.57, 2, 3.31] : bar % 2 ? [.57, 2.78] : [.77, 1.53, 2.57, 3.5];
+          for (const step of steps) {
+            if (random() < .27) continue;
+            const tone = chord[Math.floor(random(1, 5))] + 12;
+            const gain = random(.024, .064);
+            sound('chime', tone, t + step, gain, random(-.32, .32));
+            sound('chime', tone, t + step + .746, gain * .27, .47);
+            sound('chime', tone, t + step + 1.491, gain * .11, -.51);
+          }
+          if (voice !== 1 && bar !== 15) {
+            sound('kick', 0, t, .182, 0);
+            sound('kick', 0, t + (bar % 3 === 2 ? 2.54 : 2), .137, 0);
+            if (bar % 4 === 1) sound('kick', 0, t + 3.27, .09, 0);
+            for (const offset of [1, 3]) sound('brush', 0, t + offset + .045, .134, -.07);
+            for (let j = 0; j < 8; j++) {
+              if (random() < .17) continue;
+              sound('hat', 0, t + .5 * j + (j % 2 ? .06 : .012), random(.009, .028), random(-.32, .32));
+            }
+          }
+          await cooperate();
+        }
+        let a = 0, b = 0;
+        const delay = Math.round(rate * beat * .458);
+        for (let i = 0; i < length; i++) {
+          const tail = (i + length - delay) % length;
+          const windowGain = Math.min(1, i / 500, (length - 1 - i) / 500);
+          const air = (random() - .5) * .009;
+          a += .57 * (left[i] + .12 * right[tail] + air - a);
+          b += .57 * (right[i] + .12 * left[tail] + air - b);
+          left[i] = a * windowGain;
+          right[i] = b * windowGain;
+          if (i % 32768 === 32767) await cooperate();
+        }
+        return buffer;
+      }
+      function tapeFor(index) {
+        if (!tapeCache.has(index)) {
+          const tape = makeTape(index).catch(error => { tapeCache.delete(index); throw error; });
+          tapeCache.set(index, tape);
+          if (tapeCache.size > 3) tapeCache.delete(tapeCache.keys().next().value);
+        }
+        return tapeCache.get(index);
+      }
+      async function prepareTapes() {
+        if (!window.AudioBuffer) return;
+        const limit = entered ? Math.min(3, config.tracks.length) : 1;
+        for (let offset = 0; offset < limit; offset++) {
+          if (document.hidden) break;
+          const index = (engine.index + offset) % config.tracks.length;
+          if (!config.tracks[index].src) {
+            try { await tapeFor(index); } catch { break; }
+          }
+        }
+      }
+
+      const player = $('.player');
+      const play = $('#play');
+      const volume = $('#volume');
+      const mute = $('#mute');
+      const seek = $('#seek');
+      const bars = $$('.meter i');
+      const audio = new Audio();
+      audio.preload = 'metadata';
+      const engine = {
+        context: null, output: null, analyser: null, frequency: null, buffer: null,
+        source: null, envelope: null, index: 0, startTime: 0, position: 0, duration: 0,
+        level: clamp(config.volume, 0, 100) / 100, muted: false, playing: false,
+        dragging: false, local: false, token: 0, fileSource: null
+      };
+      const currentTrack = () => config.tracks[engine.index];
+      const bpm = () => trackTempo(engine.index);
+      const formatTime = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+      function getTime() {
+        if (!engine.playing) return engine.position;
+        if (engine.local) return audio.currentTime;
+        if (!engine.source) return engine.position;
+        return clamp(engine.context.currentTime - engine.startTime, 0, engine.duration);
+      }
+      function progress(time = getTime()) {
+        const value = clamp(time, 0, engine.duration);
+        const fraction = engine.duration ? value / engine.duration : 0;
+        if (!engine.dragging) seek.value = String(Math.round(fraction * 1000));
+        seek.style.setProperty('--fill', `${fraction * 100}%`);
+        const formatted = formatTime(value), total = formatTime(engine.duration);
+        if ($('#elapsed').textContent !== formatted) $('#elapsed').textContent = formatted;
+        if ($('#duration').textContent !== total) $('#duration').textContent = total;
+        seek.setAttribute('aria-valuetext', `${formatted} / ${total}`);
+      }
+      function updateLevel() {
+        const level = engine.muted ? 0 : engine.level;
+        if (engine.output) engine.output.gain.setTargetAtTime(level, engine.context.currentTime, .02);
+        audio.volume = engine.fileSource ? 1 : level;
+        audio.muted = !level;
+        volume.value = Math.round(level * 100);
+        volume.style.setProperty('--fill', volume.value + '%');
+        volume.setAttribute('aria-valuetext', volume.value + '%');
+        mute.querySelector('use').setAttribute('href', level ? '#speaker' : '#silent');
+        mute.setAttribute('aria-label', level ? 'Tắt tiếng' : 'Bật tiếng');
+        mute.setAttribute('aria-pressed', String(!level));
+      }
+      function audioGraph() {
+        if (engine.context) return;
+        const context = new (window.AudioContext || window.webkitAudioContext)();
+        engine.context = context;
+        const output = context.createGain();
+        const analyser = context.createAnalyser();
+        analyser.fftSize = 2048;
+        analyser.smoothingTimeConstant = .63;
+        engine.analyser = analyser;
+        engine.frequency = new Uint8Array(analyser.frequencyBinCount);
+        engine.output = output;
+        analyser.connect(output);
+        output.connect(context.destination);
+        updateLevel();
+      }
+      function showPlayerState() {
+        const playing = engine.playing;
+        player.dataset.cursor = playing ? 'PAUSE' : 'PLAY';
+        play.querySelector('use').setAttribute('href', playing ? '#pause' : '#start');
+        play.setAttribute('aria-label', playing ? 'Tạm dừng' : 'Phát nhạc');
+        const state = config.discord.status;
+        const follows = state === 'player';
+        const nowPlaying = playing ? 'Playing ' + (currentTrack().subtitle || currentTrack().title).toLowerCase() : 'Music paused';
+        const bio = config.discord.bio || (follows ? nowPlaying : 'Discord');
+        $('.dot-status').dataset.state = follows ? (playing ? 'online' : 'idle') : state;
+        $('#bio').textContent = bio;
+        $('#bio').parentElement.setAttribute('title', follows && !config.discord.bio ? `Nhạc trên trang này: ${currentTrack().title}` : bio);
+        if (!playing || reduce.matches) bars.forEach((bar, index) => {
+          bar.style.transform = `scaleY(${playing ? [.23, .51, .72, .36, .88, .49, .65, .38, .24][index] : .16})`;
+        });
+        refreshCursor();
+      }
+      function meter() {
+        if (!engine.playing || reduce.matches) return;
+        const analyser = engine.analyser;
+        const data = engine.frequency;
+        const levels = [56, 92, 147, 220, 294, 395, 555, 791, 1246];
+        const measured = analyser && (!engine.local || engine.fileSource);
+        if (measured) analyser.getByteFrequencyData(data);
+        for (let i = 0; i < bars.length; i++) {
+          let value;
+          if (measured) {
+            const bin = Math.max(1, Math.round(levels[i] * analyser.fftSize / engine.context.sampleRate));
+            const amp = Math.max(data[bin - 1], data[bin], data[bin + 1]) / 255;
+            value = clamp(.14 + amp ** 2 * (i < 4 ? .72 : 1.12), .14, 1);
+          } else {
+            const phase = audio.currentTime * bpm() * tau / 60;
+            value = .24 + .69 * Math.abs(Math.sin(phase * (i % 3 + 1) * .5 + 1.84 * i));
+          }
+          bars[i].style.transform = `scaleY(${value})`;
+        }
+      }
+      function marquee() {
+        const title = $('.track-title');
+        const viewport = $('.track-window');
+        const distance = title.scrollWidth + 34;
+        viewport.classList.toggle('long', title.scrollWidth > viewport.clientWidth + 1);
+        title.style.setProperty('--distance', `${distance}px`);
+        title.style.setProperty('--period', `${Math.max(8, distance / 24)}s`);
+      }
+      function releaseSource() {
+        if (engine.source) {
+          const { source, envelope, context } = engine;
+          const at = context.currentTime;
+          envelope.gain.cancelScheduledValues(at);
+          envelope.gain.setValueAtTime(envelope.gain.value, at);
+          envelope.gain.linearRampToValueAtTime(0, at + .016);
+          source.onended = () => { source.disconnect(); envelope.disconnect(); };
+          source.stop(at + .022);
+          engine.source = null;
+          engine.envelope = null;
+        }
+        if (!audio.paused) audio.pause();
+      }
+      function startTape() {
+        const context = engine.context;
+        const source = context.createBufferSource();
+        const envelope = context.createGain();
+        const at = context.currentTime;
+        const remaining = engine.duration - engine.position;
+        envelope.gain.setValueAtTime(0, at);
+        envelope.gain.linearRampToValueAtTime(1, at + Math.min(remaining * .2, .023));
+        envelope.gain.setValueAtTime(1, at + remaining - Math.min(remaining * .5, .09));
+        envelope.gain.linearRampToValueAtTime(0, at + remaining);
+        source.buffer = engine.buffer;
+        source.loop = true;
+        source.connect(envelope);
+        envelope.connect(engine.analyser);
+        engine.envelope = envelope;
+        engine.source = source;
+        source.onended = () => {
+          source.disconnect();
+          envelope.disconnect();
+          if (engine.source === source && engine.playing) {
+            engine.source = null;
+            engine.envelope = null;
+            chooseTrack(1);
+          }
+        };
+        engine.startTime = at - engine.position;
+        source.start(at, engine.position % engine.buffer.duration, remaining);
+      }
+      function audioFailed() {
+        if (!engine.local) return;
+        const resume = engine.playing;
+        engine.local = false;
+        engine.playing = false;
+        engine.token++;
+        releaseSource();
+        engine.duration = 192 * 60 / bpm();
+        engine.position = 0;
+        progress(0);
+        showPlayerState();
+        notify('Không mở được tệp nhạc. Đã chuyển sang ambient.');
+        if (resume) startMusic();
+      }
+      async function startMusic() {
+        if (engine.playing) return;
+        const token = ++engine.token;
+        if (engine.duration && engine.position >= engine.duration - .01) engine.position = 0;
+        try {
+          if (!engine.local || (window.AudioContext || window.webkitAudioContext)) audioGraph();
+          const ready = engine.context?.state === 'running' ? null : engine.context?.resume();
+          engine.playing = true;
+          if (engine.local) {
+            const url = new URL(currentTrack().src, document.baseURI);
+            const sameOrigin = url.origin === location.origin && /^https?:$/.test(url.protocol);
+            if (engine.context && sameOrigin && !engine.fileSource) {
+              engine.fileSource = engine.context.createMediaElementSource(audio);
+              engine.fileSource.connect(engine.analyser);
+              updateLevel();
+            }
+            if (audio.readyState > 0) audio.currentTime = engine.position;
+            const playing = audio.play();
+            showPlayerState();
+            await Promise.all([ready, playing]);
+          } else {
+            showPlayerState();
+            const [tape] = await Promise.all([tapeFor(engine.index), ready]);
+            if (token !== engine.token || !engine.playing) return;
+            engine.buffer = tape;
+            startTape();
+          }
+        } catch (error) {
+          if (token !== engine.token) return;
+          if (engine.local && error.name === 'NotSupportedError') { audioFailed(); return; }
+          engine.playing = false;
+          releaseSource();
+          showPlayerState();
+          notify('Chưa phát được nhạc. Nhấn Play để thử lại.');
+        }
+      }
+      function pauseMusic() {
+        if (!engine.playing) return;
+        engine.position = getTime();
+        engine.playing = false;
+        engine.token++;
+        releaseSource();
+        showPlayerState();
+        progress();
+      }
+      function toggleMusic() {
+        if (engine.playing) pauseMusic();
+        else startMusic();
+      }
+      function chooseTrack(delta) {
+        const resume = engine.playing;
+        engine.playing = false;
+        engine.token++;
+        releaseSource();
+        engine.index = (engine.index + delta + config.tracks.length) % config.tracks.length;
+        engine.position = 0;
+        engine.dragging = false;
+        engine.buffer = null;
+        const track = currentTrack();
+        engine.local = Boolean(track.src);
+        engine.duration = engine.local ? 0 : 192 * 60 / bpm();
+        if (engine.local) {
+          audio.src = track.src;
+          audio.load();
+        } else if (audio.hasAttribute('src')) {
+          audio.removeAttribute('src');
+          audio.load();
+        }
+        const cover = el('canvas');
+        cover.id = 'artwork';
+        $('.cover').replaceChildren(cover);
+        illustration(cover, track.scene, 320, 320, 1);
+        if (track.cover) {
+          const img = new Image();
+          img.alt = '';
+          img.onload = () => cover.replaceWith(img);
+          img.src = track.cover;
+        }
+        $('.track-title').textContent = track.title;
+        $('.genre').textContent = track.subtitle || '';
+        marquee();
+        progress(0);
+        showPlayerState();
+        if (resume) startMusic();
+      }
+      function seekTo(time) {
+        engine.dragging = false;
+        if (engine.duration <= 0) return;
+        engine.position = clamp(time, 0, engine.duration);
+        if (engine.position >= engine.duration && engine.playing) { chooseTrack(1); return; }
+        if (engine.local && audio.readyState) audio.currentTime = engine.position;
+        else if (engine.playing && engine.buffer) {
+          releaseSource();
+          startTape();
+        }
+        progress(engine.position);
+      }
+      audio.addEventListener('loadedmetadata', () => {
+        if (!engine.local || !Number.isFinite(audio.duration)) return;
+        engine.duration = audio.duration;
+        progress();
+      });
+      audio.addEventListener('ended', () => { if (engine.local && engine.playing) chooseTrack(1); });
+      audio.addEventListener('error', audioFailed);
+      play.addEventListener('click', toggleMusic);
+      player.addEventListener('click', event => {
+        if (!event.target.closest('button, input') && !window.getSelection()?.toString()) toggleMusic();
+      });
+      $('#previous').addEventListener('click', () => chooseTrack(-1));
+      $('#next-track').addEventListener('click', () => chooseTrack(1));
+      seek.addEventListener('input', () => {
+        engine.dragging = true;
+        progress(engine.duration * Number(seek.value) / 1000);
+      });
+      seek.addEventListener('change', () => seekTo(engine.duration * Number(seek.value) / 1000));
+      seek.addEventListener('pointercancel', () => { engine.dragging = false; progress(); });
+      seek.addEventListener('blur', () => { if (engine.dragging) seekTo(engine.duration * Number(seek.value) / 1000); });
+      seek.addEventListener('keydown', event => {
+        if (!['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+        event.preventDefault();
+        seekTo(getTime() + (event.key === 'ArrowRight' || event.key === 'ArrowUp' ? 5 : -5));
+      });
+      let volumeTimer;
+      mute.addEventListener('click', () => {
+        if (engine.level === 0) { engine.level = Math.max(.1, config.volume / 100); engine.muted = false; }
+        else engine.muted = !engine.muted;
+        updateLevel();
+        if (!fine.matches) {
+          clearTimeout(volumeTimer);
+          $('.volume-box').classList.add('open');
+          volumeTimer = setTimeout(() => $('.volume-box').classList.remove('open'), 3400);
+        }
+      });
+      volume.addEventListener('input', () => {
+        engine.muted = false;
+        engine.level = Number(volume.value) / 100;
+        updateLevel();
+      });
+
+      const pointer = {
+        x: -100, y: -100, loopX: -100, loopY: -100, vx: 0, vy: 0,
+        targetX: 0, targetY: 0, driftX: 0, driftY: 0,
+        visible: false, label: '', feedback: '', trailAt: 0, lastMove: 0, lastTarget: null
+      };
+      const point = $('#point');
+      const halo = $('#halo');
+      const effects = $('#gestures');
+      const cursorText = $('.lens span');
+      let feedbackTimer, holdTimer;
+      let pressStart;
+      function refreshCursor(target = pointer.lastTarget) {
+        if (!pointer.visible) return;
+        const surface = target?.closest?.('[data-cursor]');
+        if (pointer.feedback && surface !== pointer.feedbackTarget) {
+          pointer.feedback = '';
+          clearTimeout(feedbackTimer);
+        }
+        const label = pointer.feedback || surface?.dataset.cursor || '';
+        if (pointer.label === label) return;
+        pointer.label = label;
+        cursorText.textContent = label;
+        halo.classList.toggle('labeled', Boolean(label));
+      }
+      function cursorMessage(text) {
+        clearTimeout(feedbackTimer);
+        pointer.feedback = text;
+        pointer.feedbackTarget = pointer.lastTarget?.closest?.('[data-cursor]');
+        refreshCursor();
+        feedbackTimer = setTimeout(() => {
+          pointer.feedback = '';
+          refreshCursor();
+        }, 1250);
+      }
+      function hidePointer() {
+        pointer.visible = false;
+        pointer.targetX = pointer.targetY = 0;
+        halo.classList.remove('down');
+        root.classList.remove('custom-pointer');
+      }
+      function moveCursor(dt) {
+        if (!pointer.visible) return;
+        const dx = pointer.x - pointer.loopX, dy = pointer.y - pointer.loopY;
+        const smooth = 1 - Math.exp(-dt / 72);
+        pointer.loopX += dx * smooth;
+        pointer.loopY += dy * smooth;
+        const angle = Math.atan2(dy, dx);
+        const squash = Math.min(.34, Math.hypot(dx, dy) * .0037);
+        halo.style.transform = `translate3d(${pointer.loopX}px,${pointer.loopY}px,0) rotate(${angle}rad) scale(${1 + squash},${1 - .58 * squash}) rotate(${-angle}rad)`;
+      }
+      function particle(kind, x, y, dx, dy, life, size, color) {
+        if (reduce.matches || effects.childElementCount > 115) return;
+        const node = el('span', 'particle ' + kind);
+        node.style.left = x + 'px';
+        node.style.top = y + 'px';
+        node.style.width = size + 'px';
+        node.style.height = size * (kind === 'petal' ? .55 : 1) + 'px';
+        node.style.color = color || 'var(--accent)';
+        if (kind === 'heart' || kind === 'spark') node.append(icon(kind));
+        effects.append(node);
+        const angle = (Math.random() - .5) * (kind === 'heart' ? 76 : 520);
+        const arc = kind === 'petal' ? -80 : 0;
+        const end = kind === 'petal' ? 82 : 0;
+        const animation = node.animate([
+          { transform: 'translate3d(0,0,0) scale(.48)', opacity: .94 },
+          { transform: `translate3d(${dx * .6}px,${dy * .62 + arc}px,0) rotate(${angle * .46}deg) scale(1)`, opacity: .87, offset: .38 },
+          { transform: `translate3d(${dx}px,${dy + end}px,0) rotate(${angle}deg) scale(.34)`, opacity: 0 }
+        ], { duration: life, easing: 'cubic-bezier(.22,.55,.29,1)' });
+        animation.onfinish = () => node.remove();
+      }
+      function ripple(x, y) {
+        if (reduce.matches || !Element.prototype.animate) return;
+        const ring = el('span', 'ripple');
+        ring.style.left = x + 'px';
+        ring.style.top = y + 'px';
+        effects.append(ring);
+        const wave = ring.animate([{ transform: 'scale(.08)', opacity: .96 }, { transform: 'scale(1.25)', opacity: 0 }], { duration: 695, easing: 'cubic-bezier(.18,.61,.25,1)' });
+        wave.onfinish = () => ring.remove();
+        for (let j = 0; j < 7; j++) {
+          const a = j * tau / 7 + Math.random() * .76, radius = 26 + Math.random() * 34;
+          particle('spark', x, y, Math.cos(a) * radius, Math.sin(a) * radius, 530 + Math.random() * 290, 5 + Math.random() * 7, j % 3 === 0 ? '#fff' : '');
+        }
+      }
+      function centerOf(target) {
+        const bounds = target.getBoundingClientRect();
+        return { x: bounds.left + bounds.width / 2, y: bounds.top + bounds.height / 2 };
+      }
+      function atClick(event) {
+        return event.detail && (event.clientX || event.clientY) ? { x: event.clientX, y: event.clientY } : centerOf(event.target);
+      }
+      function changePalette(origin) {
+        setAccent(accent + 1);
+        for (let j = 0; j < 58; j++) {
+          const a = Math.random() * tau, length = 75 + Math.random() * 255;
+          particle(j % 5 ? 'petal' : 'spark', origin.x, origin.y, Math.cos(a) * length, Math.sin(a) * length * .72, 1200 + Math.random() * 1050, 6 + Math.random() * 13, j % 5 === 0 ? '#fff' : '');
+        }
+        notify(config.accents[accent].name);
+      }
+      function stopHold() {
+        clearTimeout(holdTimer);
+        pressStart = null;
+        clock.classList.remove('holding');
+      }
+      clock.addEventListener('pointerdown', event => {
+        if (event.button !== 0 || !event.isPrimary) return;
+        stopHold();
+        pressStart = { x: event.clientX, y: event.clientY };
+        clock.classList.add('holding');
+        holdTimer = setTimeout(() => {
+          if (pressStart) changePalette(pressStart);
+          stopHold();
+        }, 700);
+      });
+      clock.addEventListener('pointerleave', stopHold);
+      clock.addEventListener('contextmenu', event => { if (pressStart || event.pointerType === 'touch') event.preventDefault(); });
+      clock.addEventListener('keydown', event => { if (event.repeat && event.key === 'Enter') event.preventDefault(); });
+      clock.addEventListener('click', event => { if (event.detail === 0) changePalette(centerOf(clock)); });
+      function releasePointer() {
+        stopHold();
+        halo.classList.remove('down');
+      }
+      document.addEventListener('pointerup', releasePointer, { passive: true });
+      document.addEventListener('pointercancel', releasePointer, { passive: true });
+      document.addEventListener('pointerdown', event => {
+        if (event.pointerType === 'touch') hidePointer();
+        else if (canPoint()) halo.classList.add('down');
+        if (!event.target.closest('.volume-box')) $('.volume-box').classList.remove('open');
+      }, { passive: true });
+      document.addEventListener('click', event => {
+        const { x, y } = atClick(event);
+        if (!event.target.closest('.profile-link') || !forwardingProfile) ripple(x, y);
+        const link = event.target.closest('a[target="_blank"]');
+        if (link) {
+          if (!standardPage) {
+            event.preventDefault();
+            manualCopy(link.href, 'Sao chép liên kết');
+            return;
+          }
+          cursorMessage('VIEW');
+          notify('Mở ' + link.hostname.replace(/^www\./, ''));
+        }
+      }, { capture: true });
+      let forwardingProfile = false;
+      $('.presence').addEventListener('click', event => {
+        if (event.target.closest('a,button') || window.getSelection()?.toString()) return;
+        forwardingProfile = true;
+        $('.profile-link').click();
+        forwardingProfile = false;
+      });
+      document.addEventListener('pointermove', event => {
+        const x = event.clientX, y = event.clientY;
+        if (pressStart && Math.hypot(pressStart.x - x, pressStart.y - y) > 8) stopHold();
+        if (!canPoint() || event.pointerType === 'touch') return;
+        const now = performance.now();
+        if (!pointer.visible) {
+          pointer.visible = true;
+          pointer.loopX = pointer.x = x;
+          pointer.loopY = pointer.y = y;
+          root.classList.add('custom-pointer');
+        }
+        const dx = x - pointer.x, dy = y - pointer.y;
+        if (now - pointer.trailAt > 31 && dx * dx + dy * dy > 6) {
+          pointer.trailAt = now;
+          particle('dust', x, y, Math.random() * 16 - 8, 10 + Math.random() * 21, Math.random() * 450 + 390, 1.23 + Math.random() * 1.7, Math.random() < .54 ? '#ffb7cd' : '#fff');
+        }
+        pointer.vx = clamp(dx / Math.max(1, now - pointer.lastMove), -1.1, 1.1);
+        pointer.vy = clamp(dy / Math.max(1, now - pointer.lastMove), -1.1, 1.1);
+        pointer.lastMove = now;
+        pointer.x = x;
+        pointer.y = y;
+        pointer.targetX = x / innerWidth * 2 - 1;
+        pointer.targetY = y / innerHeight * 2 - 1;
+        pointer.lastTarget = event.target;
+        point.style.transform = `translate3d(${x}px,${y}px,0)`;
+        refreshCursor(event.target);
+      }, { passive: true });
+      document.documentElement.addEventListener('pointerleave', hidePointer);
+      window.addEventListener('blur', () => { hidePointer(); stopHold(); });
+      function interactiveSurfaces() {
+        $$('.glass, .magnetic').forEach(node => {
+          const card = node.classList.contains('glass');
+          node.addEventListener('pointermove', event => {
+            if (!canPoint() || event.pointerType === 'touch') return;
+            const rect = node.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width;
+            const y = (event.clientY - rect.top) / rect.height;
+            node.classList.add('tracking');
+            if (card) {
+              node.style.setProperty('--mx', `${x * 100}%`);
+              node.style.setProperty('--my', `${y * 100}%`);
+              node.style.setProperty('--rx', `${(y - .5) * -6.5}deg`);
+              node.style.setProperty('--ry', `${(x - .5) * 7.6}deg`);
+            } else {
+              node.style.setProperty('--pull-x', `${(x - .5) * 12}px`);
+              node.style.setProperty('--pull-y', `${(y - .5) * 11}px`);
+            }
+          }, { passive: true });
+          const reset = () => {
+            node.classList.remove('tracking');
+            for (const key of card ? ['--rx', '--ry'] : ['--pull-x', '--pull-y']) node.style.removeProperty(key);
+          };
+          node.addEventListener('pointerleave', reset);
+          node.addEventListener('pointercancel', reset);
+        });
+      }
+      function manualCopy(value, label) {
+        hidePointer();
+        const field = $('#manual-copy');
+        field.value = value;
+        $('#copy-label').textContent = label;
+        manualDialog.showModal();
+        field.focus({ preventScroll: true });
+        field.select();
+      }
+      $('#manual-copy').addEventListener('click', event => event.target.select());
+      manualDialog.addEventListener('click', event => {
+        if (event.target === manualDialog) manualDialog.close();
+      });
+      async function copyText(value, label) {
+        let success = false;
+        if (navigator.clipboard?.writeText && document.featurePolicy?.allowsFeature('clipboard-write') !== false) {
+          try {
+            await navigator.clipboard.writeText(value);
+            success = true;
+          } catch {}
+        } else if (standardPage) {
+          const active = document.activeElement;
+          const field = el('textarea');
+          field.value = value;
+          field.readOnly = true;
+          field.style.cssText = 'position:fixed;left:0;top:0;opacity:0;pointer-events:none;';
+          document.body.append(field);
+          field.focus({ preventScroll: true });
+          field.select();
+          field.setSelectionRange(0, value.length);
+          try { success = document.execCommand('copy'); } catch {}
+          field.remove();
+          active?.focus({ preventScroll: true });
+        }
+        if (success) {
+          notify('Đã sao chép ' + label);
+          cursorMessage('COPIED');
+        } else {
+          manualCopy(value, 'Sao chép ' + label);
+        }
+      }
+      $('.handle').addEventListener('click', () => copyText(config.discord.tag, config.discord.tag));
+      $('#like').addEventListener('click', event => {
+        const liked = $('#like').getAttribute('aria-pressed') !== 'true';
+        $('#like').setAttribute('aria-pressed', String(liked));
+        $('#likes').textContent = liked ? '1' : '0';
+        storage.write('liked', Number(liked));
+        cursorMessage(liked ? 'LIKED' : 'LIKE');
+        notify(liked ? 'Đã thích trang này' : 'Đã bỏ thích');
+        if (!liked) return;
+        const origin = atClick(event);
+        for (let j = 0; j < 15; j++) {
+          const angle = -Math.PI / 2 + (Math.random() - .5) * 2.37, power = 40 + Math.random() * 88;
+          particle('heart', origin.x, origin.y, Math.cos(angle) * power * .78, Math.sin(angle) * power, 745 + Math.random() * 525, 6 + Math.random() * 13, j % 3 === 0 ? '#ff7da9' : '#ffb3cd');
+        }
+      });
+
+      const snowCanvas = $('#snow');
+      let snowContext;
+      let flakes = [];
+      const snowSprites = [];
+      function setSnow() {
+        const w = innerWidth, h = innerHeight;
+        snowContext = paper(snowCanvas, w, h, Math.min(devicePixelRatio, 1.5));
+        if (reduce.matches) { flakes = []; return; }
+        if (!snowSprites.length) {
+          for (let j = 0; j < 3; j++) {
+            const image = el('canvas');
+            const c = paper(image, 48, 48);
+            const radial = c.createRadialGradient(24, 24, 0, 24, 24, 24);
+            radial.addColorStop(0, '#fff');
+            radial.addColorStop(j === 0 ? .53 : .18, j === 2 ? '#ffffff7e' : '#ffffffec');
+            radial.addColorStop(1, '#ffffff00');
+            disc(c, 24, 24, 24, radial);
+            snowSprites.push(image);
+          }
+        }
+        const random = seededRandom(9902);
+        const count = clamp(Math.floor(w * h / 6900), 69, 280);
+        flakes = Array.from({ length: count }, (_, i) => {
+          const layer = i % 12 === 0 ? 2 : i % 3 === 0 ? 1 : 0;
+          return {
+            x: random(0, w), y: random(0, h), layer, phase: random(0, tau),
+            radius: [random(.63, 1.78), random(1.65, 3.24), random(4.8, 12.4)][layer],
+            alpha: [random(.35, .92), random(.3, .8), random(.14, .45)][layer],
+            speed: random(5.6, 16) + layer * 6.8, wind: random(-9, 4), vx: 0, vy: 0
+          };
+        });
+      }
+      function snowfall(dt, time) {
+        if (!snowContext || !flakes.length) return;
+        const c = snowContext;
+        const w = innerWidth, h = innerHeight, t = time * .001;
+        c.clearRect(0, 0, w, h);
+        for (const f of flakes) {
+          const wind = Math.sin(t * .58 + f.phase + f.y * .004);
+          const drift = f.layer * 8 + 5;
+          let x = f.x - pointer.driftX * drift;
+          let y = f.y - pointer.driftY * drift;
+          if (pointer.visible) {
+            const dx = x - pointer.x, dy = y - pointer.y;
+            const field = Math.max(0, 1 - (dx * dx + dy * dy) / 11664);
+            f.vx += field * (pointer.vx * 36 + dx * .16) * dt * .016;
+            f.vy += field * pointer.vy * 21 * dt * .016;
+          }
+          f.vx *= Math.exp(-dt * .0045);
+          f.vy *= Math.exp(-dt * .0045);
+          f.x += (wind * 6.8 + f.wind + f.vx) * dt * .001;
+          f.y += (f.speed + f.vy) * dt * .001;
+          if (f.y > h + 27) f.y = -24;
+          if (f.x < -26) f.x = w + 24;
+          if (f.x > w + 26) f.x = -24;
+          c.globalAlpha = f.alpha * (.77 + Math.sin(t * .97 + f.phase) * .22);
+          c.drawImage(snowSprites[f.layer], x - f.radius, y - f.radius, f.radius * 2, f.radius * 2);
+        }
+        c.globalAlpha = 1;
+        pointer.vx *= Math.exp(-dt * .026);
+        pointer.vy *= Math.exp(-dt * .026);
+      }
+
+      const shade = $('#shade');
+      const dashboard = $('.dashboard');
+      let pageOffset = 0, lastDraw = 0, lastAudioDraw = -100, lastSnow = 0;
+      let reducedTimer, sizeTimer;
+      function placeScenery() {
+        const p = reduce.matches ? 0 : pageOffset;
+        const x = pointer.driftX, y = pointer.driftY;
+        landscape.style.transform = `translate3d(${-x * 6}px,${-y * 5 - p * 17}px,0) scale(${1 + p * .057})`;
+        branches.style.transform = `translate3d(${-x * 13}px,${-y * 10 - p * 34}px,0) scale(${1 + p * .111})`;
+      }
+      function syncScroll() {
+        pageOffset = clamp(scrollY / Math.max(innerHeight, 1), 0, 1);
+        shade.style.opacity = (pageOffset * .74).toFixed(3);
+        if (pointer.visible) {
+          pointer.lastTarget = document.elementFromPoint(pointer.x, pointer.y);
+          refreshCursor();
+        }
+        placeScenery();
+      }
+      function frame(time) {
+        if (document.hidden) return;
+        if (reduce.matches) { syncMotion(); return; }
+        const dt = lastDraw ? clamp(time - lastDraw, 1, 54) : 16;
+        lastDraw = time;
+        if (smoothScroll) smoothScroll.raf(time);
+        moveCursor(dt);
+        if (Math.abs(pointer.targetX - pointer.driftX) > .0005 || Math.abs(pointer.targetY - pointer.driftY) > .0005) {
+          const follow = 1 - Math.exp(-dt / 252);
+          pointer.driftX = mix(pointer.driftX, pointer.targetX, follow);
+          pointer.driftY = mix(pointer.driftY, pointer.targetY, follow);
+          placeScenery();
+        }
+        if (time - lastSnow >= 15) {
+          snowfall(Math.min(time - lastSnow, 48), time);
+          lastSnow = time;
+        }
+        if (entered && engine.playing && time - lastAudioDraw > 59) {
+          if (!engine.dragging) progress();
+          if (pageOffset < .91) meter();
+          lastAudioDraw = time;
+        }
+        animationFrame = requestAnimationFrame(frame);
+      }
+      function rendering() {
+        cancelAnimationFrame(animationFrame);
+        clearInterval(reducedTimer);
+        lastDraw = 0;
+        if (document.hidden) return;
+        if (reduce.matches) {
+          reducedTimer = setInterval(() => {
+            if (!reduce.matches) { syncMotion(); return; }
+            if (engine.playing && !engine.dragging) progress();
+          }, 320);
+        } else animationFrame = requestAnimationFrame(frame);
+      }
+      function teardownScroll() {
+        smoothScroll?.destroy();
+        smoothScroll = null;
+        activeTimeline?.revert();
+        activeTimeline = null;
+        revealObserver?.disconnect();
+        revealObserver = null;
+        $$('[data-reveal]').forEach(node => {
+          node.style.removeProperty('opacity');
+          node.style.removeProperty('translate');
+          node.style.removeProperty('visibility');
+        });
+      }
+      function setupScroll() {
+        if (!entered) return;
+        teardownScroll();
+        if (reduce.matches) return;
+        if (window.Lenis) {
+          smoothScroll = new window.Lenis({ smoothWheel: true, lerp: .105, syncTouch: false, autoRaf: false, wheelMultiplier: .9 });
+        }
+        if (window.gsap && window.ScrollTrigger) {
+          const { gsap, ScrollTrigger } = window;
+          gsap.registerPlugin(ScrollTrigger);
+          if (smoothScroll) smoothScroll.on('scroll', ScrollTrigger.update);
+          activeTimeline = gsap.context(() => {
+            gsap.to(dashboard, {
+              y: () => Math.min(90, innerHeight * .1), ease: 'none',
+              scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom 15%', scrub: .45, invalidateOnRefresh: true }
+            });
+            $$('[data-reveal]').forEach((node, i) => {
+              gsap.from(node, {
+                opacity: 0, y: 36, duration: .88, ease: 'power3.out', delay: i % 2 * .06, clearProps: 'opacity,transform',
+                scrollTrigger: { trigger: node, start: 'top 96%', once: true }
+              });
+            });
+            $$('.tile-content, .copy-links').forEach(node => {
+              gsap.from(node.children, {
+                y: 14, opacity: 0, stagger: .078, duration: .74, ease: 'power3.out', clearProps: 'opacity,transform',
+                scrollTrigger: { trigger: node, start: 'top 98%', once: true }
+              });
+            });
+          });
+          ScrollTrigger.refresh();
+        } else if ('IntersectionObserver' in window) {
+          revealObserver = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              const node = entry.target;
+              node.style.removeProperty('opacity');
+              node.animate([{ opacity: 0, translate: '0 30px' }, { opacity: 1, translate: '0 0' }], { duration: 720, easing: 'cubic-bezier(.2,.7,.24,1)' });
+              revealObserver.unobserve(node);
+            }
+          }, { threshold: .01 });
+          $$('[data-reveal]').forEach(node => {
+            node.style.opacity = '0';
+            revealObserver.observe(node);
+          });
+        }
+      }
+      function jumpTo(selector) {
+        const destination = $(selector);
+        const target = selector === '#home' ? mute : destination.querySelector('a');
+        const focus = () => target?.focus({ preventScroll: true });
+        if (smoothScroll) smoothScroll.scrollTo(destination, { duration: 1.25, onComplete: focus });
+        else {
+          destination.scrollIntoView({ behavior: reduce.matches ? 'instant' : 'smooth', block: 'start' });
+          focus();
+        }
+      }
+      for (const link of $$('.cue, .back-top')) {
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          jumpTo(link.getAttribute('href'));
+        });
+      }
+      function enter(withSound, keyboard = false) {
+        if (entered) return;
+        entered = true;
+        if (withSound) startMusic();
+        prepareTapes();
+        window.scrollTo(0, 0);
+        countVisit();
+        gate.inert = true;
+        page.inert = false;
+        root.classList.remove('locked');
+        document.body.classList.add('entered');
+        if (!reduce.matches) {
+          $$('[data-intro]').forEach((node, i) => {
+            node.animate([
+              { opacity: 0, translate: '0 25px', scale: .975 },
+              { opacity: 1, translate: '0 0', scale: 1 }
+            ], { duration: 915, delay: 82 + i * 57, easing: 'cubic-bezier(.22,.85,.22,1)', fill: 'backwards' });
+          });
+        }
+        setTimeout(() => { gate.hidden = true; }, reduce.matches ? 0 : 980);
+        if (keyboard) mute.focus({ preventScroll: true });
+        updateTyping();
+        marquee();
+        setupScroll();
+        syncScroll();
+      }
+      gate.addEventListener('click', event => enter(true, event.detail === 0));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Tab') hidePointer();
+        if (manualDialog.open) return;
+        if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented || event.repeat) return;
+        if (!entered) {
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            enter(false, true);
+          } else if ((event.key === 'Enter' || event.key === ' ') && event.target !== gate) {
+            event.preventDefault();
+            gate.click();
+          }
+          return;
+        }
+        if (event.key === 'Escape') {
+          stopHold();
+          if (toast.classList.contains('visible')) toast.classList.remove('visible');
+          else if ($('.volume-box').contains(document.activeElement) || $('.volume-box').classList.contains('open')) {
+            $('.volume-box').classList.remove('open');
+            document.activeElement.blur();
+          } else pauseMusic();
+        } else if (event.key === ' ' && event.target.closest('a')) {
+          event.preventDefault();
+          event.target.closest('a').click();
+        } else if (event.key === ' ' && !event.target.closest('button, input, a, [role=button], textarea')) {
+          event.preventDefault();
+          toggleMusic();
+        }
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          hidePointer();
+          stopHold();
+          clearTimeout(clockTimer);
+        } else {
+          syncClock();
+          if (!engine.dragging) progress();
+          prepareTapes();
+          syncScroll();
+        }
+        if (reducedActive !== reduce.matches) syncMotion();
+        else {
+          updateTyping();
+          rendering();
+        }
+      });
+      function syncMotion() {
+        if (reducedActive === reduce.matches) return;
+        reducedActive = reduce.matches;
+        hidePointer();
+        $$('.tracking').forEach(node => {
+          node.classList.remove('tracking');
+          for (const prop of ['--pull-x', '--pull-y', '--rx', '--ry']) node.style.removeProperty(prop);
+        });
+        pointer.driftX = pointer.driftY = 0;
+        setSnow();
+        showPlayerState();
+        updateTyping();
+        setupScroll();
+        syncScroll();
+        rendering();
+      }
+      reduce.addEventListener('change', syncMotion);
+      fine.addEventListener('change', hidePointer);
+      window.addEventListener('scroll', syncScroll, { passive: true });
+      window.addEventListener('resize', () => {
+        clearTimeout(sizeTimer);
+        sizeTimer = setTimeout(() => {
+          drawScenery();
+          setSnow();
+          syncScroll();
+          marquee();
+        }, 155);
+      }, { passive: true });
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      loadEnhancements();
+      populate();
+      setAccent(0);
+      syncClock();
+      readLikes();
+      drawScenery();
+      if (config.images.background) {
+        const custom = new Image();
+        custom.onload = () => { backgroundImage = custom; drawScenery(); };
+        custom.src = config.images.background;
+      }
+      setSnow();
+      interactiveSurfaces();
+      updateLevel();
+      chooseTrack(0);
+      illustration($('#banner'), 'banner', 460, 177, 2);
+      rendering();
+      prepareTapes();
+      if ('ResizeObserver' in window) new ResizeObserver(marquee).observe($('.track-window'));
+      document.fonts?.ready.then(marquee);
+      function prepareExtras() {
+        $$('canvas.tile-art').forEach((canvas, i) => {
+          illustration(canvas, ['lake', 'city', 'banner', 'twilight'][i % 4], 540, i === 0 ? 363 : 195, 1.42);
+        });
+      }
+      if ('requestIdleCallback' in window) requestIdleCallback(prepareExtras, { timeout: 1000 });
+      else setTimeout(prepareExtras, 150);
+    })();
+  </script>
 </body>
 </html>
