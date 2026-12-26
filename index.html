@@ -213,16 +213,17 @@
     .cue { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; position: absolute; left: 50%; bottom: 24px; translate: -50% 0; padding: 8px; color: #e0dce7; }
     .cue span { font-size: 10px; letter-spacing: .28em; text-transform: uppercase; margin-right: -.28em; }
     .cue .i { width: 23px; height: 19px; animation: nudge 2.7s ease-in-out infinite; }
-    .more { padding: clamp(82px, 14vh, 165px) 0 clamp(66px, 12vh, 140px); }
+    .more { padding: clamp(48px, 8vh, 100px) 0 clamp(52px, 8vh, 90px); }
     .section-title { display: flex; align-items: center; gap: .38em; font-weight: 700; font-size: clamp(34px, 4.2vw, 65px); letter-spacing: -.06em; line-height: 1.3; }
     .section-title .star { width: .5em; }
-    .highlights { display: grid; grid-template-columns: 1.15fr 1fr; gap: 19px; margin-top: 34px; }
-    .highlight { min-height: 170px; overflow: hidden; align-items: flex-end; padding: 27px; gap: 18px; border-radius: 22px; background: #100e14a1; }
+    .highlights { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 19px; margin-top: 34px; }
+    .highlight { min-height: clamp(142px, 21vh, 170px); overflow: hidden; align-items: flex-end; padding: 27px; gap: 18px; border-radius: 22px; background: #100e14a1; }
     .highlight:first-child { grid-row: span 2; }
-    .highlight:nth-child(4) { grid-column: span 2; }
+    .highlight:nth-child(even):last-child { grid-column: 1 / -1; }
     .tile-art { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: transform .75s var(--ease); mask-image: linear-gradient(35deg, #0002, black 100%); }
     .highlight:first-child .tile-art { mask-image: linear-gradient(0deg, #0001, #000d 65%); }
-    .highlight:nth-child(3) .tile-art { object-position: 80% center; }
+    .tile-art[data-scene="banner"] { object-position: 80% center; }
+    .tile-art[data-scene="lanterns"], .tile-art[data-scene="meteors"] { object-position: 66% center; }
     .tile-content { display: flex; align-items: center; gap: 15px; text-shadow: 0 2px 14px #050508; }
     .tile-content .i { font-size: 28px; }
     .tile-content strong { display: block; font-size: 21px; font-weight: 600; letter-spacing: -.035em; }
@@ -352,7 +353,6 @@
       .highlights { grid-template-columns: 1fr; gap: 15px; margin-top: 23px; }
       .highlight { min-height: 145px; padding: 21px; }
       .highlight:first-child { min-height: 232px; grid-row: auto; }
-      .highlight:nth-child(4) { grid-column: auto; }
       .contact { position: relative; display: block; padding: 38px 0 57px; }
       .copy-links { margin-top: 22px; gap: 9px 26px; }
       .copy-links button { font-size: 14px; }
@@ -447,6 +447,9 @@
       </symbol>
       <symbol id="facebook" viewBox="0 0 24 24">
         <path d="M23.5 12.06A11.5 11.5 0 1 0 10.2 23.43v-8.05H7.29v-3.32h2.91V9.53c0-2.88 1.71-4.47 4.34-4.47 1.26 0 2.58.22 2.58.22v2.83h-1.46c-1.43 0-1.87.89-1.87 1.8v2.15h3.19l-.51 3.32h-2.68v8.05a11.5 11.5 0 0 0 9.71-11.37Z"/>
+      </symbol>
+      <symbol id="tiktok" viewBox="0 0 24 24">
+        <path d="M12.25 1.1h3.86c.23 3.08 2.28 5.37 5.64 5.64v3.84a9.92 9.92 0 0 1-5.64-1.82v7.35A6.94 6.94 0 1 1 9.17 9.2c.46 0 .9.04 1.34.13v3.99a3.08 3.08 0 1 0 1.74 2.77Z"/>
       </symbol>
       <symbol id="speaker" viewBox="0 0 24 24"><path d="m11.5 4-6 5H2.7v6h2.8l6 5Z"/><path d="M15.4 8.7a4.8 4.8 0 0 1 0 6.6M18.65 5.5a9.22 9.22 0 0 1 0 13"/></symbol>
       <symbol id="silent" viewBox="0 0 24 24"><path d="m11.5 4-6 5H2.7v6h2.8l6 5ZM16 9.3l5.4 5.4m0-5.4L16 14.7"/></symbol>
@@ -625,9 +628,11 @@
       discord: { tag: 'nguyen_dzz', bio: '', status: 'player' },
       highlightsTitle: 'Elsewhere',
       highlights: [
-        { social: 'github', title: 'GitHub', description: '', url: '', image: '' },
-        { social: 'instagram', title: 'Instagram', description: '', url: '', image: '' },
-        { social: 'locket', title: 'Locket', description: '', url: '', image: '' }
+        { social: 'github', title: 'GitHub', description: '', url: '', image: '', scene: 'lake' },
+        { social: 'instagram', title: 'Instagram', description: '', url: '', image: '', scene: 'city' },
+        { social: 'locket', title: 'Locket', description: '', url: '', image: '', scene: 'banner' },
+        { social: 'facebook', title: 'Facebook', description: '', url: '', image: '', scene: 'lanterns' },
+        { social: 'tiktok', title: 'TikTok', description: '', url: 'https://www.tiktok.com/', image: '', scene: 'meteors' }
       ],
       accents: [
         { color: '#FFAFC7', bright: '#FF8EB8', name: 'Hồng pastel' },
@@ -769,7 +774,7 @@
         $$('.avatar').forEach(node => picture(node, config.images.avatar));
         picture($('.site-mark'), config.images.logo);
         picture($('.banner'), config.images.discordBanner);
-        const labels = { discord: 'Discord', locket: 'Locket', github: 'GitHub', instagram: 'Instagram', facebook: 'Facebook' };
+        const labels = { discord: 'Discord', locket: 'Locket', github: 'GitHub', instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' };
         Object.entries(config.social).forEach(([id, url]) => {
           if (!url) return;
           const link = external(el('a', 'round magnetic'), url);
@@ -784,10 +789,11 @@
           const link = external(el('a', 'glass highlight'), url);
           link.dataset.reveal = '';
           const art = el('canvas', 'tile-art');
+          art.dataset.scene = item.scene || 'twilight';
           art.setAttribute('aria-hidden', 'true');
           const text = el('span', 'tile-content');
           const handle = link.pathname.split('/').filter(Boolean).pop();
-          const description = item.description || (item.social && handle ? '@' + handle : link.hostname);
+          const description = item.description || (item.social && handle ? '@' + handle.replace(/^@/, '') : link.hostname.replace(/^www\./, ''));
           const lines = el('span');
           lines.append(el('strong', '', item.title), el('small', '', description));
           text.append(icon(labels[item.social] ? item.social : 'globe'), lines);
@@ -1444,10 +1450,64 @@
         c.fillRect(0, h * .6, w, h * .4);
         flyingPetals(c, w, h, 32, random);
       }
+      function festivalSky(c, w, h, scene, random) {
+        const lanterns = scene === 'lanterns';
+        const sky = lanterns ? ['#22192c', '#67344e', '#ea95a9'] : ['#13142e', '#48416a', '#da83a6'];
+        const horizon = h * .78;
+        c.fillStyle = ramp(c, 0, 0, 0, horizon, sky);
+        c.fillRect(0, 0, w, h);
+        glow(c, w * .7, h * .6, w * .53, h * .63, '#ffc2d4', .32);
+        starField(c, w, horizon, random, lanterns ? 190 : 510, 1.4, '#fff0f7');
+        if (!lanterns) {
+          for (const [u, v, length] of [[.26, .39, 69], [.47, .32, 96], [.6, .49, 196], [.76, .42, 83], [.9, .53, 115]]) {
+            const x = w * u, y = h * v, tailX = x + length, tailY = y - length * .48;
+            const streak = ramp(c, x, y, tailX, tailY, ['#fff9ff', '#ffbbdd98', '#ffbbdd00']);
+            shape(c, [x, y - 1.25, tailX, tailY, x, y + 1.25], streak);
+            glow(c, x, y, 17, 17, '#ffbcd9', .7);
+            disc(c, x, y, 1.6, '#fff7fa');
+          }
+        }
+        const mountains = lanterns ? ['#964d69', '#502a46', '#28192c'] : ['#6c527b', '#3e3155', '#211c35'];
+        mountains.forEach((color, i) => {
+          const line = u => h * (.46 + i * .11 + .27 * fractal(u * 5.8, 18 + 6 * i) + .075 * Math.cos(u * 12 + i));
+          ridge(c, w, h, line, color, i * 5, random);
+          glow(c, w * .64, h * (.59 + i * .12), w * .52, h * .15, '#ffc5dd', .24);
+        });
+        if (lanterns) {
+          c.fillStyle = ramp(c, 0, horizon, 0, h, ['#63324c', '#2a182c', '#170f1d']);
+          c.fillRect(0, horizon, w, h - horizon);
+          for (let i = 0; i < 38; i++) {
+            const near = i >= 35;
+            const x = w * (near ? [.55, .84, .71][i - 35] : random(.09, .97));
+            const y = h * (near ? [.37, .48, .305][i - 35] : random(.03, .74));
+            const r = near ? [8, 10, 15][i - 35] : random(1.1, 4.8);
+            glow(c, x, y, r * 3.4, r * 3.7, '#ff9daa', .65);
+            c.save();
+            c.translate(x, y);
+            c.rotate(random(-.2, .2));
+            c.scale(r, r);
+            fillPath(c, 'M-.59.82Q-1-.13-.76-.96Q0-1.24.76-.96Q1-.13.59.82Q0 1.03-.59.82Z', ramp(c, 0, -1, 0, .9, ['#d95682', '#ff96a6', '#ffe5ce']));
+            shape(c, [0, -1, 0, .86], '#ffe4cb6e', .065);
+            glow(c, 0, .64, .63, .78, '#fff3d6');
+            c.restore();
+            for (let j = 0; j < r * 2; j++) {
+              c.fillStyle = random() < .25 ? '#ffb1bf7d' : '#ff8dbf42';
+              c.fillRect(x + random(-r, r) - 3, random(horizon, h), random(1, r), random(.4, 1.27));
+            }
+          }
+          sakuraBranch(c, [w + 5, -2, w * .92, h * .085, w * .86, h * .05, w * .8, h * .12], 8, 7.1, 1, random, true);
+        } else {
+          for (let i = 0; i < 120; i++) {
+            const u = random();
+            pine(c, u * w, h * 1.04, h * random(.14, .44) * (.33 + Math.abs(u - .6) * 2.8), '#120f20', random);
+          }
+        }
+      }
       function illustration(canvas, scene, w, h, scale = 1.6) {
         const random = seededRandom(9691);
         const c = paper(canvas, w, h, scale);
         if (scene === 'banner') drawBanner(c, w, h, random);
+        else if (scene === 'lanterns' || scene === 'meteors') festivalSky(c, w, h, scene, random);
         else if (scene === 'lake') {
           nightScene(c, w, h, random);
           c.fillStyle = '#b49be32b';
@@ -2581,8 +2641,9 @@
       if ('ResizeObserver' in window) new ResizeObserver(marquee).observe($('.track-window'));
       document.fonts?.ready.then(marquee);
       function prepareExtras() {
-        $$('canvas.tile-art').forEach((canvas, i) => {
-          illustration(canvas, ['lake', 'city', 'banner', 'twilight'][i % 4], 540, i === 0 ? 363 : 195, 1.42);
+        $$('canvas.tile-art').forEach(canvas => {
+          const large = canvas.parentElement.matches(':first-child');
+          illustration(canvas, canvas.dataset.scene, 540, large ? 363 : 195, 1.42);
         });
       }
       if ('requestIdleCallback' in window) requestIdleCallback(prepareExtras, { timeout: 1000 });
