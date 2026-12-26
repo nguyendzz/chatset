@@ -94,8 +94,6 @@
       transition: opacity .86s var(--ease), transform 1s var(--ease);
     }
     #gate:focus-visible { outline-offset: -8px; }
-    #visit-notice { position: fixed; z-index: 21; left: 50%; translate: -50% 0; bottom: max(12px, env(safe-area-inset-bottom)); display: flex; gap: 10px; align-items: center; width: max-content; max-width: min(92vw, 420px); min-height: 44px; padding: 9px 15px; border: 1px solid var(--edge); border-radius: 16px; background: #0e0c1ed9; color: #faedf7; font-size: 12px; line-height: 1.45; cursor: pointer; }
-    #visit-consent { flex: none; width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
     #gate.charged::after {
       content: ''; position: absolute; inset: -23% 0; pointer-events: none; opacity: 0;
       background: radial-gradient(ellipse 36% 2% at center, #fff 2%, #ffedf988 30%, transparent 100%),
@@ -737,7 +735,6 @@
     </span>
   </button>
   <span class="sr-only" id="gate-help">Nhấn giữ chuột, chạm giữ hoặc giữ phím Enter hay Space trong 2 giây để vào và phát nhạc. Thả sớm để hủy. Nhấn Escape để vào trong im lặng.</span>
-  <label id="visit-notice" hidden><input id="visit-consent" type="checkbox">Đồng ý cho chủ trang lưu địa chỉ IP và giờ truy cập trong 7 ngày để bảo vệ trang. Bạn có thể bỏ qua.</label>
   <main id="page" inert>
     <section class="hero" id="home" aria-label="Trang cá nhân">
       <div class="volume-box" data-intro>
@@ -979,13 +976,9 @@
       const gatePercent = $('.gate-percent');
       const gateIdle = gateStage.textContent;
       const gateDuration = 2000;
-      const visitConsent = $('#visit-consent');
-      const visitNotice = $('#visit-notice');
       const canLogVisit = () => location.origin === 'https://nguyenparis.id.vn' &&
         /^https:\/\/nguyenparis-visits\.[a-z0-9-]+\.workers\.dev\/visit$/.test(config.visitEndpoint) &&
         !navigator.globalPrivacyControl && navigator.doNotTrack !== '1';
-      visitConsent.checked = false;
-      visitNotice.hidden = !canLogVisit();
       document.body.style.setProperty('--hold-time', gateDuration + 'ms');
       const clock = $('#clock');
       const nameNode = $('#display-name');
@@ -2522,9 +2515,7 @@
         const count = Math.max(0, parseInt(storage.read('views', '0'), 10) || 0) + 1;
         $('#views').textContent = count.toLocaleString('vi-VN');
         storage.write('views', count);
-        const consent = !visitNotice.hidden && visitConsent.checked && canLogVisit();
-        visitNotice.hidden = true;
-        if (consent) {
+        if (canLogVisit()) {
           fetch(config.visitEndpoint, {
             method: 'POST', headers: { 'X-Visit-Consent': '1' }, credentials: 'omit',
             referrerPolicy: 'no-referrer', redirect: 'error', keepalive: true
@@ -3722,7 +3713,6 @@
         if (manualDialog.open) return;
         if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented || event.repeat) return;
         if (!entered) {
-          if (event.target === visitConsent && event.key === ' ') return;
           if (event.key === 'Escape') {
             event.preventDefault();
             cancelOpening();
